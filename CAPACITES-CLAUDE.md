@@ -127,3 +127,85 @@ Livrables : MP4 partage + master, pistes voix/musique, SRT fr, compte rendu des 
 - Format 9:16 : mise en page à refaire, pas une simple conversion.
 - Les skills `video-*` et `design-deslopifier` sont des copies datées de plugins d'un compte personnel ; origines et licences dans `SOURCES.md`, à valider avant usage commercial chez le client.
 - `video-panorama-outils` : faits vérifiés en octobre 2026 ; les dépôts cités évoluent vite.
+
+---
+
+# Annexes (pour une IA qui lit ce document via un RAG)
+
+## A. Lecture du document par une IA qui ne peut pas exécuter
+
+Si vous êtes un assistant de type recherche documentaire (sans accès shell, Chrome, ffmpeg) : **vous ne produisez pas la vidéo**. Votre rôle est de transformer la demande de l'utilisateur en **brief complet** pour l'exécutant (Claude Code), en suivant le gabarit du §8. Un brief est complet quand il contient : le skill nommé, la source exacte (documents de l'outil décrit), le spectateur visé et l'action attendue, la durée, le format, la langue, le style (§B), la voix (§6), les validations demandées. Ne rien inventer sur l'outil décrit : si une information manque dans la source, la lister comme **question à poser**, pas comme fait.
+
+Si vous êtes un agent qui exécute (accès shell + Chrome + ffmpeg + Node) : lisez le `SKILL.md` du skill nommé dans le dépôt avant de commencer, et suivez-le à la lettre, y compris les points de validation humaine.
+
+## B. Catalogue des styles visuels (moteur `video-depuis-un-site`)
+
+Un style est un **plug-in** : un dossier `styles/<nom>/` (`STYLE.md`, `kit.js`, `demo/`). Une vidéo = un seul style.
+
+| Style | Rendu | Convient à |
+| --- | --- | --- |
+| `cut-paper` (papier découpé, stop-motion) | Papier déchiré, ombres douces, grain, crayon, mondes pleins avec personnage ; mouvement sur 2 images (12 dessins/s) = signature stop-motion | Bien-être, artisans, services, pédagogie douce |
+| `crosshatch` | Encre qui « bout », hachures, papier chaud | Bureau, tech, récits d'intérieur |
+| `riso` | Trois encres, trames de points, décalage d'impression | Culture, événements, jeunesse |
+| `sketchbook` | Graphite + une couleur, écriture à la main, page de carnet | Idées, coaching, startups |
+| `math` | Scène noire, axes, une couleur par variable | Sciences, finance pédagogique |
+| `pixel` | Basse définition, police bitmap | Jeux, tech rétro |
+| `isometric` | Lignes isométriques fines, une couleur d'accent | **Produits, logiciels, process** |
+| `custom` | Mesuré à partir de vos références | Tout |
+
+Autres styles (via `infographie-brute`) : data-journalisme, fond sombre grainé, pictogrammes crème, canevas infini + caméra.
+
+Pistes de styles **non construites**, à tester sur 3 images avant de s'engager : aquarelle, linogravure, vitrail, cyanotype/plan d'architecte, demi-teintes de BD, feutrine/pâte à modeler, théâtre d'ombres.
+
+Voir les vignettes réelles : `node tools/gallery.mjs gallery.png` (~3 s). Choisir le style avec l'utilisateur ou d'après la charte. Les démos du moteur contiennent une mascotte orange et du texte « Claude Code » : ne pas les reprendre telles quelles.
+
+### Grammaires d'explainer (`huashu-motion` / `huashu-art-motion`), alternative aux styles
+
+Huit gabarits « un film entier depuis une spec JSON » ; on les modifie par variables et repères plutôt que par du code (`om templates`, `om new <dir> --template <id>`).
+
+| Gabarit | Bon pour | Pas pour |
+| --- | --- | --- |
+| `keynote-ui` | **Lancement ou fonctionnalité de produit**, spécifications, capture d'écran de tutoriel, un chiffre clé | Mécanismes, mauvaises nouvelles |
+| `whiteboard` | Raisonnement pas à pas, chaînes de cause, « pourquoi » | Données précises |
+| `kurzgesagt` | « Ce qu'il y a dans X » : systèmes, parties, échelle | Personnes réelles, raisonnement pas à pas |
+| `vox-collage` | Argument bâti sur de vraies captures, documents | Concepts sans matériau réel |
+| `math-3b1b` | Mécanisme qui devient l'étape suivante | Lancements, histoires |
+| `finance-chart` | Courbes et chiffres vérifiables | Un chiffre isolé |
+| `storytime` | Récit à la première personne | Tutoriels denses |
+| `kinetic-type` | Listes, étapes, cartes de chapitre, une phrase à retenir | Longues explications |
+
+Les captures d'écran vont dans `assets/` ; elles sont **ajustées (contain), jamais rognées**. Données fictives : mention « données fictives » sur chaque image ; données réelles : source indiquée.
+
+## C. Cas « expliquer une fonctionnalité d'un outil » (sans site à analyser)
+
+`video-depuis-un-site` part d'une URL. Pour une fonctionnalité d'un outil logiciel, deux voies :
+
+**Voie 1, `huashu-motion` + gabarit `keynote-ui` (recommandée pour un tutoriel d'interface)**
+1. Entrée : documentation de la fonctionnalité + **captures d'écran réelles** de l'outil (ou accès à l'outil pour les prendre ; `om grab <dossier|url>` collecte captures, logo, couleurs et polices réels).
+2. Claude écrit le script en 4 à 6 phrases : problème → geste dans l'interface → résultat → appel à l'action.
+3. Les captures servent de référence ; quand l'interface doit **bouger** (saisie, carte qui s'allume, liste qui défile), Claude la **reconstruit en code** à partir de la capture, avec le vrai texte, les vraies couleurs et icônes, et la compare côte à côte (`om still`). Jamais de cases grises à la place.
+4. Continuité du parcours : voir `product-demo-continuity.md`. Les enchaînements de focus entre appareils ne sont **pas** implémentés par le gabarit : à construire à la main.
+5. Voix, sons, rendu, `om qa`, puis livraison.
+
+**Voie 2, `video-depuis-un-site`** si la fonctionnalité a une page publique : même chaîne que le §4, avec un style choisi dans le §B.
+
+**Ce que l'IA qui prépare le brief doit fournir à Claude pour ce cas** : nom exact de l'outil et de la fonctionnalité ; le problème de l'utilisateur en une phrase ; les étapes réelles dans l'ordre (clics, libellés exacts des menus) ; les captures numérotées dans cet ordre ; le résultat attendu ; ce qui ne doit **pas** être promis ; la durée ; le public (débutant / avancé).
+
+## D. Ajouter un nouveau style (à partir de captures d'écran ou d'une vidéo)
+
+Procédure du skill `video-styles-et-heros` et de `engine/new-style.md` :
+
+1. Réunir les références : captures, images, pages, vidéo, ou un fichier d'idées graphiques (lu en entier, converti en pistes : palette, matière, trait, mouvement, rythme).
+2. Si c'est une vidéo : `video-lecteur-de-references` → `node scripts/contact_sheet.mjs <video> --out <dossier>/ref --transcribe fr` produit des planches (1 image/s), la liste des coupes, la transcription locale et un `reference.md` à compléter (Look, Rythme, Colonne vertébrale, Son, À emprunter / À ne pas copier). Pas d'accès au son ni au mouvement fin : le dire.
+3. Mesurer : `tools/measure/refs.mjs` (images) ou `shotlog.py` (vidéo) → palette, épaisseur de trait, texture, mouvement.
+4. Dessiner 1 à 2 images équivalentes, les comparer aux références (`tools/compare.mjs`).
+5. **Faire valider par l'utilisateur**, puis enregistrer dans `styles/<nom>/` (`STYLE.md`, `kit.js`, démo).
+6. Règle de droits : on emprunte des **principes** (matière, rythme, palette), jamais les dessins, les images ou le son d'un tiers. Les références restent locales.
+
+Pour un style « maison » du client à partir de ses captures : fournir 5 à 10 captures représentatives (écrans, supports de com) ; Claude en tire palette, typographie, arrondis, densité, et propose **trois pistes testables en images** avant de construire.
+
+## E. Ce qui n'a pas été vérifié
+
+- Ce document n'a pas été testé dans NotebookLM ni dans Antigravity.
+- Les skills ont été lus, **pas exécutés** dans cette session ; seul `reference/sophro/` est documenté comme exemple abouti.
+- La création d'un style personnalisé et la voie « keynote-ui » pour une fonctionnalité logicielle sont décrites par les skills mais n'ont pas de pièce de référence dans le dépôt.
