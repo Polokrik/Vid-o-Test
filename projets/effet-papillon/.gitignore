@@ -1,0 +1,4 @@
+*.wav
+voix/voix.js
+voix/incruste.ass
+son/__pycache__/

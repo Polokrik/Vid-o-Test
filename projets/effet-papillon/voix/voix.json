@@ -1,0 +1,973 @@
+{
+ "duree": 96.584,
+ "lignes": [
+  {
+   "id": "geste",
+   "t0": 4.2,
+   "t1": 5.928,
+   "texte": "Tout commence par un geste anodin.",
+   "mots": [
+    {
+     "m": "Tout",
+     "t": 4.2
+    },
+    {
+     "m": "commence",
+     "t": 4.32
+    },
+    {
+     "m": "par",
+     "t": 4.68
+    },
+    {
+     "m": "un",
+     "t": 4.94
+    },
+    {
+     "m": "geste",
+     "t": 5.08
+    },
+    {
+     "m": "anodin.",
+     "t": 5.44
+    }
+   ]
+  },
+  {
+   "id": "ebx",
+   "t0": 6.278,
+   "t1": 11.195,
+   "texte": "Une journée chargée, une mise à jour en masse… et dans EBX, un champ reste vide.",
+   "mots": [
+    {
+     "m": "Une",
+     "t": 6.278
+    },
+    {
+     "m": "journée",
+     "t": 6.458
+    },
+    {
+     "m": "chargée,",
+     "t": 6.738
+    },
+    {
+     "m": "une",
+     "t": 7.558
+    },
+    {
+     "m": "mise",
+     "t": 7.658
+    },
+    {
+     "m": "à",
+     "t": 7.858
+    },
+    {
+     "m": "jour",
+     "t": 7.978
+    },
+    {
+     "m": "en",
+     "t": 8.138
+    },
+    {
+     "m": "masse…",
+     "t": 8.338
+    },
+    {
+     "m": "et",
+     "t": 8.698
+    },
+    {
+     "m": "dans",
+     "t": 8.958
+    },
+    {
+     "m": "EBX,",
+     "t": 9.078
+    },
+    {
+     "m": "un",
+     "t": 9.978
+    },
+    {
+     "m": "champ",
+     "t": 10.058
+    },
+    {
+     "m": "reste",
+     "t": 10.258
+    },
+    {
+     "m": "vide.",
+     "t": 10.558
+    }
+   ]
+  },
+  {
+   "id": "apres_tout",
+   "t0": 11.595,
+   "t1": 16.033,
+   "texte": "Le code protocole. 45 études. Après tout, qu'est-ce qu'un petit blanc ?",
+   "mots": [
+    {
+     "m": "Le",
+     "t": 11.595
+    },
+    {
+     "m": "code",
+     "t": 11.755
+    },
+    {
+     "m": "protocole.",
+     "t": 11.995
+    },
+    {
+     "m": "Quarante-cinq",
+     "t": 12.577
+    },
+    {
+     "m": "études.",
+     "t": 13.335
+    },
+    {
+     "m": "Après",
+     "t": 14.335
+    },
+    {
+     "m": "tout,",
+     "t": 14.575
+    },
+    {
+     "m": "qu'est-ce",
+     "t": 14.786
+    },
+    {
+     "m": "qu'un",
+     "t": 15.124
+    },
+    {
+     "m": "petit",
+     "t": 15.335
+    },
+    {
+     "m": "blanc",
+     "t": 15.535
+    }
+   ]
+  },
+  {
+   "id": "isole",
+   "t0": 17.933,
+   "t1": 20.565,
+   "texte": "Sauf que dans la data, rien ne reste isolé.",
+   "mots": [
+    {
+     "m": "Sauf",
+     "t": 17.933
+    },
+    {
+     "m": "que",
+     "t": 18.273
+    },
+    {
+     "m": "dans",
+     "t": 18.413
+    },
+    {
+     "m": "la",
+     "t": 18.553
+    },
+    {
+     "m": "data,",
+     "t": 18.693
+    },
+    {
+     "m": "rien",
+     "t": 19.313
+    },
+    {
+     "m": "ne",
+     "t": 19.553
+    },
+    {
+     "m": "reste",
+     "t": 19.733
+    },
+    {
+     "m": "isolé.",
+     "t": 19.913
+    }
+   ]
+  },
+  {
+   "id": "nuit",
+   "t0": 20.865,
+   "t1": 25.786,
+   "texte": "Chaque nuit, la Data Platform ingère les données sources, et alimente les Business Views.",
+   "mots": [
+    {
+     "m": "Chaque",
+     "t": 20.865
+    },
+    {
+     "m": "nuit,",
+     "t": 21.185
+    },
+    {
+     "m": "la",
+     "t": 21.625
+    },
+    {
+     "m": "Data",
+     "t": 21.705
+    },
+    {
+     "m": "Platform",
+     "t": 21.885
+    },
+    {
+     "m": "ingère",
+     "t": 22.345
+    },
+    {
+     "m": "les",
+     "t": 22.805
+    },
+    {
+     "m": "données",
+     "t": 22.905
+    },
+    {
+     "m": "sources,",
+     "t": 23.235
+    },
+    {
+     "m": "et",
+     "t": 23.565
+    },
+    {
+     "m": "alimente",
+     "t": 24.125
+    },
+    {
+     "m": "les",
+     "t": 24.605
+    },
+    {
+     "m": "Business",
+     "t": 24.745
+    },
+    {
+     "m": "Views.",
+     "t": 25.065
+    }
+   ]
+  },
+  {
+   "id": "voyage",
+   "t0": 26.136,
+   "t1": 30.604,
+   "texte": "Alors le vide voyage. De table en table, il se multiplie. En silence.",
+   "mots": [
+    {
+     "m": "Alors",
+     "t": 26.136
+    },
+    {
+     "m": "le",
+     "t": 26.376
+    },
+    {
+     "m": "vide",
+     "t": 26.541
+    },
+    {
+     "m": "voyage.",
+     "t": 26.816
+    },
+    {
+     "m": "De",
+     "t": 27.656
+    },
+    {
+     "m": "table",
+     "t": 27.816
+    },
+    {
+     "m": "en",
+     "t": 28.096
+    },
+    {
+     "m": "table,",
+     "t": 28.236
+    },
+    {
+     "m": "il",
+     "t": 28.916
+    },
+    {
+     "m": "se",
+     "t": 28.976
+    },
+    {
+     "m": "multiplie.",
+     "t": 29.136
+    },
+    {
+     "m": "En",
+     "t": 29.756
+    },
+    {
+     "m": "silence.",
+     "t": 29.876
+    }
+   ]
+  },
+  {
+   "id": "jourj",
+   "t0": 33.354,
+   "t1": 35.302,
+   "texte": "Le jour J, l'impact est massif.",
+   "mots": [
+    {
+     "m": "Le",
+     "t": 33.354
+    },
+    {
+     "m": "jour",
+     "t": 33.534
+    },
+    {
+     "m": "J,",
+     "t": 33.734
+    },
+    {
+     "m": "l'impact",
+     "t": 33.898
+    },
+    {
+     "m": "est",
+     "t": 34.554
+    },
+    {
+     "m": "massif.",
+     "t": 34.654
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "t0": 35.702,
+   "t1": 39.129,
+   "texte": "Sur le tableau de bord, 45 études sans protocole.",
+   "mots": [
+    {
+     "m": "Sur",
+     "t": 35.702
+    },
+    {
+     "m": "le",
+     "t": 35.922
+    },
+    {
+     "m": "tableau",
+     "t": 36.042
+    },
+    {
+     "m": "de",
+     "t": 36.422
+    },
+    {
+     "m": "bord,",
+     "t": 36.522
+    },
+    {
+     "m": "quarante-cinq",
+     "t": 36.805
+    },
+    {
+     "m": "études",
+     "t": 37.542
+    },
+    {
+     "m": "sans",
+     "t": 38.122
+    },
+    {
+     "m": "protocole.",
+     "t": 38.262
+    }
+   ]
+  },
+  {
+   "id": "degats",
+   "t0": 39.429,
+   "t1": 43.504,
+   "texte": "Des décisions retardées. Des rapports faussés. Une IA qui n'est plus fiable.",
+   "mots": [
+    {
+     "m": "Des",
+     "t": 39.429
+    },
+    {
+     "m": "décisions",
+     "t": 39.589
+    },
+    {
+     "m": "retardées.",
+     "t": 40.089
+    },
+    {
+     "m": "Des",
+     "t": 40.789
+    },
+    {
+     "m": "rapports",
+     "t": 40.849
+    },
+    {
+     "m": "faussés.",
+     "t": 41.453
+    },
+    {
+     "m": "Une",
+     "t": 41.989
+    },
+    {
+     "m": "IA",
+     "t": 42.129
+    },
+    {
+     "m": "qui",
+     "t": 42.369
+    },
+    {
+     "m": "n'est",
+     "t": 42.52
+    },
+    {
+     "m": "plus",
+     "t": 42.709
+    },
+    {
+     "m": "fiable.",
+     "t": 42.869
+    }
+   ]
+  },
+  {
+   "id": "cause",
+   "t0": 44.204,
+   "t1": 46.722,
+   "texte": "La cause ? Une simple case vide, à la source.",
+   "mots": [
+    {
+     "m": "La",
+     "t": 44.204
+    },
+    {
+     "m": "cause",
+     "t": 44.404
+    },
+    {
+     "m": "Une",
+     "t": 44.924
+    },
+    {
+     "m": "simple",
+     "t": 45.024
+    },
+    {
+     "m": "case",
+     "t": 45.324
+    },
+    {
+     "m": "vide,",
+     "t": 45.584
+    },
+    {
+     "m": "à",
+     "t": 45.844
+    },
+    {
+     "m": "la",
+     "t": 46.004
+    },
+    {
+     "m": "source.",
+     "t": 46.084
+    }
+   ]
+  },
+  {
+   "id": "rembobine",
+   "t0": 47.722,
+   "t1": 49.002,
+   "texte": "Et si on rembobinait ?",
+   "mots": [
+    {
+     "m": "Et",
+     "t": 47.722
+    },
+    {
+     "m": "si",
+     "t": 47.862
+    },
+    {
+     "m": "on",
+     "t": 48.162
+    },
+    {
+     "m": "rembobinait",
+     "t": 48.242
+    }
+   ]
+  },
+  {
+   "id": "meme_nuit",
+   "t0": 52.002,
+   "t1": 55.419,
+   "texte": "Même nuit, même champ vide. Mais cette fois, Sifflet veille.",
+   "mots": [
+    {
+     "m": "Même",
+     "t": 52.002
+    },
+    {
+     "m": "nuit,",
+     "t": 52.302
+    },
+    {
+     "m": "même",
+     "t": 52.742
+    },
+    {
+     "m": "champ",
+     "t": 52.862
+    },
+    {
+     "m": "vide.",
+     "t": 53.102
+    },
+    {
+     "m": "Mais",
+     "t": 53.882
+    },
+    {
+     "m": "cette",
+     "t": 53.982
+    },
+    {
+     "m": "fois,",
+     "t": 54.142
+    },
+    {
+     "m": "Sifflet",
+     "t": 54.522
+    },
+    {
+     "m": "veille.",
+     "t": 54.822
+    }
+   ]
+  },
+  {
+   "id": "scan",
+   "t0": 55.919,
+   "t1": 62.39,
+   "texte": "Après chaque rafraîchissement, il contrôle les Business Views, détecte l'anomalie, et alerte le Data Manager.",
+   "mots": [
+    {
+     "m": "Après",
+     "t": 55.919
+    },
+    {
+     "m": "chaque",
+     "t": 56.179
+    },
+    {
+     "m": "rafraîchissement,",
+     "t": 56.439
+    },
+    {
+     "m": "il",
+     "t": 57.639
+    },
+    {
+     "m": "contrôle",
+     "t": 57.739
+    },
+    {
+     "m": "les",
+     "t": 58.159
+    },
+    {
+     "m": "Business",
+     "t": 58.419
+    },
+    {
+     "m": "Views,",
+     "t": 58.719
+    },
+    {
+     "m": "détecte",
+     "t": 59.399
+    },
+    {
+     "m": "l'anomalie,",
+     "t": 59.826
+    },
+    {
+     "m": "et",
+     "t": 60.359
+    },
+    {
+     "m": "alerte",
+     "t": 60.759
+    },
+    {
+     "m": "le",
+     "t": 61.239
+    },
+    {
+     "m": "Data",
+     "t": 61.319
+    },
+    {
+     "m": "Manager.",
+     "t": 61.519
+    }
+   ]
+  },
+  {
+   "id": "dm",
+   "t0": 63.69,
+   "t1": 71.317,
+   "texte": "En quelques clics, le Data Manager isole les lignes en échec, remonte à la cause, et fait corriger la donnée dans EBX.",
+   "mots": [
+    {
+     "m": "En",
+     "t": 63.69
+    },
+    {
+     "m": "quelques",
+     "t": 63.85
+    },
+    {
+     "m": "clics,",
+     "t": 64.11
+    },
+    {
+     "m": "le",
+     "t": 64.641
+    },
+    {
+     "m": "Data",
+     "t": 64.907
+    },
+    {
+     "m": "Manager",
+     "t": 65.35
+    },
+    {
+     "m": "isole",
+     "t": 65.73
+    },
+    {
+     "m": "les",
+     "t": 66.27
+    },
+    {
+     "m": "lignes",
+     "t": 66.43
+    },
+    {
+     "m": "en",
+     "t": 66.77
+    },
+    {
+     "m": "échec,",
+     "t": 66.89
+    },
+    {
+     "m": "remonte",
+     "t": 67.61
+    },
+    {
+     "m": "à",
+     "t": 68.05
+    },
+    {
+     "m": "la",
+     "t": 68.13
+    },
+    {
+     "m": "cause,",
+     "t": 68.21
+    },
+    {
+     "m": "et",
+     "t": 68.57
+    },
+    {
+     "m": "fait",
+     "t": 69.13
+    },
+    {
+     "m": "corriger",
+     "t": 69.31
+    },
+    {
+     "m": "la",
+     "t": 69.81
+    },
+    {
+     "m": "donnée",
+     "t": 69.97
+    },
+    {
+     "m": "dans",
+     "t": 70.33
+    },
+    {
+     "m": "EBX.",
+     "t": 70.45
+    }
+   ]
+  },
+  {
+   "id": "source",
+   "t0": 72.017,
+   "t1": 75.163,
+   "texte": "Pas de bricolage en aval : une correction à la source.",
+   "mots": [
+    {
+     "m": "Pas",
+     "t": 72.017
+    },
+    {
+     "m": "de",
+     "t": 72.137
+    },
+    {
+     "m": "bricolage",
+     "t": 72.297
+    },
+    {
+     "m": "en",
+     "t": 72.897
+    },
+    {
+     "m": "aval",
+     "t": 73.017
+    },
+    {
+     "m": "une",
+     "t": 73.737
+    },
+    {
+     "m": "correction",
+     "t": 73.857
+    },
+    {
+     "m": "à",
+     "t": 74.237
+    },
+    {
+     "m": "la",
+     "t": 74.457
+    },
+    {
+     "m": "source.",
+     "t": 74.517
+    }
+   ]
+  },
+  {
+   "id": "passe",
+   "t0": 75.763,
+   "t1": 78.583,
+   "texte": "Au rafraîchissement suivant, le contrôle est validé.",
+   "mots": [
+    {
+     "m": "Au",
+     "t": 75.763
+    },
+    {
+     "m": "rafraîchissement",
+     "t": 75.903
+    },
+    {
+     "m": "suivant,",
+     "t": 76.623
+    },
+    {
+     "m": "le",
+     "t": 77.263
+    },
+    {
+     "m": "contrôle",
+     "t": 77.423
+    },
+    {
+     "m": "est",
+     "t": 77.843
+    },
+    {
+     "m": "validé.",
+     "t": 78.023
+    }
+   ]
+  },
+  {
+   "id": "carburant",
+   "t0": 80.283,
+   "t1": 85.274,
+   "texte": "La qualité des données, c'est le carburant de nos innovations, et de la santé de nos patients.",
+   "mots": [
+    {
+     "m": "La",
+     "t": 80.283
+    },
+    {
+     "m": "qualité",
+     "t": 80.483
+    },
+    {
+     "m": "des",
+     "t": 80.863
+    },
+    {
+     "m": "données,",
+     "t": 81.123
+    },
+    {
+     "m": "c'est",
+     "t": 81.628
+    },
+    {
+     "m": "le",
+     "t": 81.943
+    },
+    {
+     "m": "carburant",
+     "t": 82.043
+    },
+    {
+     "m": "de",
+     "t": 82.603
+    },
+    {
+     "m": "nos",
+     "t": 82.703
+    },
+    {
+     "m": "innovations,",
+     "t": 82.823
+    },
+    {
+     "m": "et",
+     "t": 83.363
+    },
+    {
+     "m": "de",
+     "t": 83.883
+    },
+    {
+     "m": "la",
+     "t": 84.023
+    },
+    {
+     "m": "santé",
+     "t": 84.123
+    },
+    {
+     "m": "de",
+     "t": 84.443
+    },
+    {
+     "m": "nos",
+     "t": 84.603
+    },
+    {
+     "m": "patients.",
+     "t": 84.703
+    }
+   ]
+  },
+  {
+   "id": "gardiens",
+   "t0": 85.774,
+   "t1": 89.067,
+   "texte": "Data Managers, Data Owners : vous en êtes les gardiens.",
+   "mots": [
+    {
+     "m": "Data",
+     "t": 85.774
+    },
+    {
+     "m": "Managers,",
+     "t": 86.181
+    },
+    {
+     "m": "Data",
+     "t": 86.914
+    },
+    {
+     "m": "Owners",
+     "t": 87.331
+    },
+    {
+     "m": "vous",
+     "t": 87.914
+    },
+    {
+     "m": "en",
+     "t": 87.994
+    },
+    {
+     "m": "êtes",
+     "t": 88.194
+    },
+    {
+     "m": "les",
+     "t": 88.334
+    },
+    {
+     "m": "gardiens.",
+     "t": 88.474
+    }
+   ]
+  },
+  {
+   "id": "bienvenue",
+   "t0": 89.767,
+   "t1": 91.984,
+   "texte": "Bienvenue dans l'aventure Data Quality.",
+   "mots": [
+    {
+     "m": "Bienvenue",
+     "t": 89.767
+    },
+    {
+     "m": "dans",
+     "t": 90.287
+    },
+    {
+     "m": "l'aventure",
+     "t": 90.532
+    },
+    {
+     "m": "Data",
+     "t": 91.022
+    },
+    {
+     "m": "Quality.",
+     "t": 91.267
+    }
+   ]
+  }
+ ]
+}
