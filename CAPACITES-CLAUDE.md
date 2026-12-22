@@ -433,3 +433,73 @@ unset GEMINI_API_KEY GOOGLE_API_KEY OPENAI_API_KEY ELEVENLABS_API_KEY FIGMA_TOKE
 3. Lire le code de `om voice` avant de l'autoriser.
 4. Tester Kokoro et OpenVoice en local si un clonage de voix est nécessaire.
 5. Faire valider par le DPO : sous-traitance du modèle de langage, localisation des données, durée de conservation, base légale, éventuel transfert hors UE.
+
+---
+
+# Annexe I. Avant de lancer un projet vidéo : avertissement et déroulé avec points de contrôle
+
+Contexte : compte personnel, donc pas d'exigence RGPD client. Cette annexe sert à **savoir ce qui va se passer** et **garder la main** à chaque étape. Les durées et tailles viennent des skills (ordres de grandeur, pas des promesses).
+
+## I.1 Avertissement que l'agent doit afficher AVANT de commencer
+
+À copier tel quel dans le brief : « Avant toute action, affiche ce récapitulatif et attends mon OK. »
+
+```text
+AVANT DE COMMENCER, voici ce qui va se passer :
+1. Je lis : [documents / URL / captures fournis].
+2. J'installe (une fois, réseau) : Node, Chromium (~120 Mo), paquets npm/pip, modèle de transcription (~480 Mo), voix locale (~60 Mo).
+3. Je fabrique : [type de film, durée, format, style].
+4. Voix : [locale Piper | enregistrement fourni | service cloud nommé → le texte part chez lui].
+5. Services payants ou cloud prévus : [aucun | liste + coût estimé]. Je n'en utilise aucun sans ton OK écrit.
+6. Temps et coût : rendu ≈ 1 à 2 min par film de 50 s ; construction = plusieurs échanges ; film « studio » complet ≈ 0,4 à 0,7 M de jetons et 1 à 2 h.
+7. Ce qui sort de la machine : [liste, ou « rien sauf les téléchargements d'installation »].
+8. Je m'arrête et je te demande ton accord aux points ✋ ci-dessous.
+Dis « stop » ou « modifie l'étape N » à tout moment.
+```
+
+## I.2 Déroulé en étapes (✋ = l'agent s'arrête et attend votre feu vert)
+
+Chaîne type `video-depuis-un-site` ; `anidoodle` et `take-one` suivent la même logique avec leurs propres points d'arrêt (voir I.3).
+
+| # | Étape | Ce qui se passe | Sort de la machine ? | Vous voyez / décidez |
+| --- | --- | --- | --- | --- |
+| 0 | **Cadrage** | Questions : URL ou documents, appel à l'action, durée (30–60 s), format 16:9 ou 9:16, langue, voix | Non | ✋ Vous répondez ; l'agent n'avance pas sans les réponses clés |
+| 1 | **Préparation (une fois)** | `setup.mjs` : copie du moteur, Playwright + Chromium, `pip` (piper-tts, faster-whisper, numpy), téléchargement d'un modèle de voix | Téléchargements seulement (npm, pip, Hugging Face) ; aucune donnée à vous | ✋ Vous validez l'installation (taille et durée annoncées) |
+| 2 | **Lecture de la source** | Lecture de l'URL ou des documents, capture de l'accueil, relevé des textes, couleurs, contacts | Requêtes vers l'URL visée | Vous voyez la capture et la fiche (identité, services, ton) |
+| 3 | **Marque, concept, héros, style** | Concept en une phrase et une image ; choix du style (catalogue F.3 / B) ; héros sans lookalike du logo Claude | Non | ✋ **Vous choisissez le style** ; l'agent recommande 2 ou 3 options |
+| 4 | **Script parlé et storyboard** | `voice/script.json` (lignes, ≤ 3,5 mots/s), tableau scène / mots / image / son | Non | ✋ **Vous validez script et storyboard** avant toute construction |
+| 5 | **Voix** | Une prise par ligne (Piper local par défaut), assemblage, minutage de chaque mot | Non (voix locale) ; cloud seulement si vous l'avez autorisé | Vous pouvez écouter les prises et demander une autre voix ou vos propres enregistrements |
+| 6 | **Test visuel (un seul)** | Une image test du plan le plus difficile, critiquée par écrit | Non | ✋ **Un OK sur le look** avant de construire le film entier |
+| 7 | **Construction** | Scène par scène : écrire, construire, regarder, corriger ; musique et bruitages générés en code | Non | Vous pouvez demander des captures intermédiaires ; vérifier que rien n'est inventé (textes, chiffres, tarifs) |
+| 8 | **Rendu et contrôles** | `export` puis `review.mjs` (coupes, densité de voix, loudness, texte coupé, plans figés) ; images regardées à taille réelle | Non | Rapport chiffré ; l'agent dit ce qu'il **ne** peut **pas** vérifier (le son) |
+| 9 | **Écoute humaine** | L'agent ne peut pas entendre la voix ni la musique | Non | ✋ **Vous écoutez** avant toute diffusion |
+| 10 | **Livraison** | Dossier `livraison/` : MP4 partage + master, pistes voix et musique, sous-titres SRT/VTT, page HTML autonome | Non : rien n'est publié ni envoyé sans votre accord | ✋ Vous décidez de la diffusion |
+
+Pour `huashu-motion` : l'étape 7 devient interactive (`om studio`, vous pointez une image et commentez, l'agent modifie **cet endroit seulement**, chaque version est conservée et `om undo` revient en arrière).
+
+## I.3 Points d'arrêt propres à chaque skill
+
+| Skill | Où il s'arrête |
+| --- | --- |
+| `video-depuis-un-site` | Script + storyboard ; si un retour du client est attendu, il **n'avance pas** ; aucun envoi sans accord ; « fini » = contrôles passés **et** images vues |
+| `anidoodle` | Entretien d'une question à la fois ; **3 approbations maximum** : image test (look), échantillon musical de 8 s, version finale ; **demande avant tout travail de partition** et avant tout téléchargement (pack sonore 233 à 373 Mo) ; relecture par un sous-agent « frais » (3 tours maximum) |
+| `take-one` | Pitch avec **prix** ; question unique sur les services payants (accord par service, plafond de dépense) ; il **demande avant tout crédit ou usage lourd** ; tient un fichier `spend.md` ; estimation de l'usage (≈ 0,4 à 0,7 M de jetons, 1 à 2 h par film de 30 s) |
+| `huashu-motion` | Trois directions en image clé ; document `treatment.md` avant le film complet ; studio interactif ; relecture « à froid » par un autre agent |
+| `huashu-art-motion` | Questions ciblées pour la voix et les images ; `status --explain` pour voir la configuration ; aucune action cloud ou payante sans drapeau explicite |
+
+## I.4 Phrases pour garder la main
+
+- « **Montre-moi le plan avant d'exécuter**, une étape à la fois, et attends mon OK. »
+- « **Annonce toute commande qui touche le réseau, installe quelque chose ou coûte de l'argent**, avant de la lancer. »
+- « Ne génère **rien** avec un service cloud ou payant sans ma réponse écrite pour ce service. »
+- « **Stop après l'étape N** et résume ce qui est fait et ce qui reste. »
+- « Résume en trois lignes ce que tu **n'as pas vérifié** (le son, la voix, les chiffres). »
+- « Reviens à la version précédente » (`om undo` pour `huashu-motion`) ; sinon : « garde chaque version dans un dossier daté ».
+- « Écris dans un fichier `journal.md` : ce que tu as lancé, ce qui a été téléchargé, ce qui a été dépensé ».
+
+## I.5 Ce qu'il reste à surveiller même sur un compte personnel
+
+- **Coûts** : les services payants de `take-one` (images, vidéo, voix, musique) et le cloud de `huashu-art-motion` (Volcano Engine) facturent à l'usage ; le plafond doit être donné **avant**.
+- **Exécution de code tiers** : un skill est du code exécuté avec vos droits ; `om` (huashu-motion) télécharge un paquet npm à chaque usage.
+- **Droits d'auteur** : on emprunte des principes de style, jamais les images, le son ou les personnages d'un tiers ; les voix Piper ont chacune leur licence.
+- **Voix d'une personne réelle** : cloner ou imiter une voix demande son accord, même sur un compte personnel.
