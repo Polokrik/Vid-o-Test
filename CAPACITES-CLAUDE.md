@@ -80,12 +80,16 @@ Particularités à connaître :
 
 ### Confidentialité : où la donnée peut sortir
 
-| Étape | Risque | Alternative |
+**État corrigé** : la voix est désormais **locale par défaut** (Piper), le moteur cloud est **refusé** sans `ALLOW_CLOUD_VOICE=1`. Inventaire complet et checklist : **annexe H**. Attention : une voix locale ne rend pas le flux « local » tant que le modèle de langage qui pilote tout (l'agent) est un service cloud : voir H.1.
+
+| Étape | Risque | Réponse |
 | --- | --- | --- |
-| Voix par défaut `edge-tts` | **Le texte est envoyé aux serveurs Microsoft** | Enregistrement fourni, service validé, ou voix locale (Piper/Kokoro : non testé) |
-| Voice Studio (serveur MCP `voicestudio`) | Dépend de l'hébergement du serveur ; **absent de la session actuelle**, a déjà refusé la connexion | À vérifier chez le client avant de le compter |
-| Installation (`setup.mjs`) | npm, Chromium (~120 Mo), pip, modèle whisper (~480 Mo) : réseau requis | Prévoir un miroir ou une installation préalable |
-| Lecture d'un site / d'une référence | Requêtes sortantes | Fournir les documents en local |
+| Voix par défaut | Aucun : Piper tourne hors ligne (testé : voix française, MP3, minutage) | `node tools/gen_voice.mjs pieces/<nom>` |
+| Voix `edge-tts` | Le texte part chez Microsoft | Refusé par défaut ; `VOICE_ENGINE=edge` + `ALLOW_CLOUD_VOICE=1` seulement avec accord écrit |
+| Voice Studio (`voicestudio`) | Dépend de l'hébergement ; **absent de la session actuelle** | Autorisé seulement s'il est auto-hébergé chez le client |
+| Clonage de voix | Donnée personnelle de la personne imitée | Accord écrit de la personne ; local (OpenVoice, non testé) ; jamais le cloud sans DPA |
+| Installation (`setup.mjs`) | Téléchargements (npm, Chromium, pip, modèles) : aucune donnée client envoyée, mais exécution de code tiers | Installer sur un poste préparé, miroir interne si possible |
+| Lecture d'un site / d'une référence | Requêtes sortantes vers les sites visés | Fournir les documents en local |
 | Transcription (`faster-whisper`) | Local une fois le modèle téléchargé | OK |
 
 Un skill est du code exécuté avec les droits de l'utilisateur : le relire avant installation.
@@ -295,7 +299,7 @@ Règle de droits : ne jamais décalquer ni reprendre sujet, composition, personn
 ## F.5 Points d'attention (confidentialité et exploitation)
 
 - Le plugin déclare : aucune télémétrie, aucun compte, aucune clé ; il lit les fichiers qu'on lui indique et écrit dans le projet. **Réseau** : 1er rendu = dépendances npm + Chromium (Playwright).
-- **Narration** : Kokoro (local, sans licence restrictive) ; `say` macOS pour brouillons seulement ; voix cloud (Gemini, OpenAI, ElevenLabs) = **le texte du script part chez le prestataire**, avec clé et frais ; il ne doit tourner que sur accord explicite. Pour des données client : Kokoro local ou voix enregistrée.
+- **Narration** : fournisseurs `kokoro` (local), `say` (macOS, brouillons seulement), `files` (vos enregistrements) = locaux ; `gemini`, `openai`, `elevenlabs` = **le texte du script part chez le prestataire** (clé API + frais). La voix n'est choisie que par le champ `provider` du script (pas d'option en ligne de commande). **Règle à imposer** : `provider` ∈ {`kokoro`, `files`} pour des données client ; refuser toute clé `GEMINI_API_KEY` / `OPENAI_API_KEY` / `ELEVENLABS_API_KEY` dans l'environnement. Le plugin signale lui-même que les modules kokoro, openai et elevenlabs **n'ont pas encore été testés** contre le vrai service : tester une ligne avant un script entier.
 - Pack sonore optionnel (233 Mo piano, 373 Mo total) : **téléchargé seulement sur accord**.
 - Ses limites déclarées : il **ne peut pas entendre** la musique ni la voix ; un humain doit écouter avant livraison. Un « OK vert » est une affirmation à revérifier.
 - Jusqu'à trois points d'approbation humaine par film (image test, échantillon musical, version finale) ; une relecture critique par un sous-agent « frais » est prévue.
@@ -353,3 +357,79 @@ Son entièrement synthétisé dans le navigateur : nappe d'accords qui gonfle pe
 - **Moteur** : l'original est un fichier unique en **WebGL2 pur** avec son synthétisé ; `anidoodle` dessine via un cœur canvas déterministe (3D via three.js). Les deux approches ne sont pas équivalentes : à trancher entre « livrer en HTML WebGL2 autonome » et « porter dans anidoodle en style maison ». Non vérifié que le contrat de `anidoodle` accepte du WebGL2 brut.
 - **Preuve avant adoption** (règle du plugin) : **un seul still** du mur d'or avec une figure en vol, critiqué par écrit, avant tout film complet.
 - **Droits** : le prompt vient d'un tiers ; ne reprendre que le principe (tesselles libres, figure = essaim), pas une copie plan par plan.
+
+---
+
+# Annexe H. Audit des sorties de données (confidentialité, RGPD)
+
+Date de l'audit : 2026-12-22. Méthode : recherche des appels réseau et des services tiers dans le code et les consignes de `skills/`, `plugins/` et du plugin `anidoodle`, puis lecture des fichiers concernés. **Limites** : recherche par motifs (pas une revue de code complète) ; le binaire npm `huashu-motion` n'est pas dans le dépôt (donc non audité) ; le plugin `anidoodle` n'a été lu que partiellement. **Ceci n'est pas une certification de conformité RGPD** : la qualification juridique (sous-traitants, transferts hors UE, base légale) relève du DPO ou d'un juriste.
+
+## H.1 Le point le plus important : l'agent lui-même
+
+Quel que soit le moteur de voix, **tout ce que l'agent lit ou écrit (scripts, textes, captures, documents du client) est traité par le modèle de langage**, un service cloud. Passer la voix en local ne rend donc pas le flux local. Pour des données client :
+- soit un compte **professionnel** du client (contrat de sous-traitance / DPA, localisation, durée de conservation à vérifier dans le contrat réel) ;
+- soit un modèle **hébergé par le client**, auquel cas les skills de ce dépôt sont à tester, car ils ont été écrits pour Claude.
+Le compte personnel utilisé dans cette session n'offre pas ces garanties. C'est la raison même de votre démarche, mais elle ne se règle pas par le choix de la voix.
+
+## H.2 Inventaire par composant
+
+Légende : **BLOQUÉ** = corrigé dans ce dépôt ; **CLOUD** = le texte ou les fichiers peuvent partir chez un tiers ; **TÉLÉCHARGEMENT** = récupère du code ou des modèles, sans envoyer de donnée client.
+
+| Composant | Sortie constatée | Statut | Action |
+| --- | --- | --- | --- |
+| `video-depuis-un-site` : voix `edge-tts` | Texte de chaque ligne → Microsoft | **BLOQUÉ** : Piper local par défaut ; `VOICE_ENGINE=edge` refusé sans `ALLOW_CLOUD_VOICE=1` | Aucune si on garde le défaut |
+| `video-depuis-un-site` : installation | `npm`, Chromium (~120 Mo), `pip` (piper-tts, faster-whisper), modèle whisper (~480 Mo) | TÉLÉCHARGEMENT | Installer sur poste préparé ; miroir interne |
+| `video-depuis-un-site` : `capture.mjs`, lecture du site | Requêtes vers le site du client | Voulu (site du client) | Rien si c'est son propre site |
+| `video-lecteur-de-references` | Transcription locale (faster-whisper), `ffmpeg` | Local | OK |
+| `huashu-art-motion` : `koubo.py`, `capabilities.py say --mode clone` | **Volcano Engine (ByteDance, « Doubao »)** : texte + entraînement d'une voix clonée, **payant** ; l'échantillon de voix part chez le prestataire | **CLOUD** (verrouillé par `--allow-cloud`, `--allow-paid-api`, `--allow-voice-training`) | Poser `policy.* = deny` (H.4) ; transfert hors UE : juriste |
+| `huashu-art-motion` : génération d'images (`image-plan`, `accept-image`) | Outil d'image de l'hôte ; option d'**envoi d'images de référence** (`--allow-reference-upload`) | **CLOUD** (verrouillé) | `policy.image_generation = deny`, `reference_upload = deny` |
+| `huashu-art-motion` : `fetch_reference.py` | Mots-clés de recherche → Wikimedia Commons (œuvres du domaine public) | Requêtes sortantes (mots-clés seulement) | Ne pas y mettre de nom de client |
+| `huashu-art-motion` : voix système macOS | Local | OK | |
+| `huashu-motion` : commande `om` | Si le CLI n'est pas à côté du skill (cas de ce dépôt : **pas de dossier `cli/`**), `om` lance `npx --yes huashu-motion` = **télécharge et exécute un paquet npm au moment de l'usage** | TÉLÉCHARGEMENT + exécution de code non figé | Épingler la version, ou installer le CLI à la main et l'auditer |
+| `huashu-motion` : contrôle de version | `git ls-remote` vers GitHub (adresse IP visible) | Requête sortante (aucune donnée client) | Écrire `off` dans `.last-update-check` |
+| `huashu-motion` : `om voice` | Moteur de voix **non vérifié** (code du CLI absent du dépôt) | **INCONNU** | Ne pas l'utiliser pour des données client avant lecture du code ; préférer `--audio` (enregistrement) |
+| `huashu-motion` : `om grab <url>`, `om samples build` | Requêtes vers l'URL visée ; téléchargement d'un pack d'instruments | Selon l'usage | À encadrer |
+| `take-one` : services payants | Higgsfield, Seedance, Kling, ElevenLabs, Suno, Nano Banana / GPT image via Codex : **images, texte, voix, musique envoyés aux prestataires** | **CLOUD** (le skill demande un accord par service ; un « non » désactive le service) | Répondre « non » à tous ; imposer la règle « code seul » |
+| `take-one` : pages d'aperçu et références | Polices **Google Fonts** et **three.js via CDN** (`jsdelivr`) chargés à l'ouverture des pages | **CLOUD** (adresse IP du visiteur → Google / jsDelivr) | Auto-héberger polices et bibliothèques |
+| `design/algorithmic-art` : `templates/viewer.html` | Charge **p5.js depuis cdnjs (Cloudflare)** et **polices Google Fonts** | **CLOUD** (IP du visiteur) | Remplacer par des fichiers locaux avant livraison (voir H.5) |
+| `design/web-artifacts-builder` | `npm install` de paquets (`pnpm`, `tailwindcss`, `radix`, `lucide`…) | TÉLÉCHARGEMENT | Poste préparé / miroir |
+| `plugins/design/.mcp.json` | Déclare des connecteurs **Slack, Figma, Linear, Asana, Atlassian, Notion, Intercom, Gmail, Google Calendar…** | **CLOUD** une fois autorisés ; `install.sh` ne copie **que** les skills, pas ce fichier | Ne pas installer le plugin sous forme de plugin ; supprimer `.mcp.json` pour un client |
+| `anidoodle` : narration | `gemini`, `openai`, `elevenlabs` → texte chez le prestataire ; `kokoro`, `files`, `say` locaux | **CLOUD** si le `provider` du script les nomme | Imposer `kokoro` ou `files` (F.5) |
+| `anidoodle` : `brand.mjs import --figma` | API REST Figma, lecture seule, jeton `FIGMA_TOKEN` | **CLOUD** si utilisé | Exporter les SVG à la main |
+| `anidoodle` : `soundfetch.mjs`, pack sonore | Téléchargement depuis GitHub (hash épinglé), seulement sur accord | TÉLÉCHARGEMENT | Refuser ou pré-installer |
+| `anidoodle` : `track.mjs` | Grille de prix « lyria-3.5 » : génération de musique chez un fournisseur ; la commande `prompt` n'envoie rien selon la doc | Selon l'usage | Ne pas utiliser de piste générée |
+| `anidoodle` : télémétrie | Déclarée **absente** (`PRIVACY.md`) ; recherche d'appels réseau : seuls les outils ci-dessus ressortent | Auto-déclaré + vérifié partiellement | Revue complète si exigence contractuelle |
+| `rossark`, `reanimate`, `infographie-brute`, `paint`, `canvas-design`, `slack-gif-creator`, `theme-factory`, `frontend-design` | Aucun appel réseau repéré dans le code | Local (sous réserve de la recherche par motifs) | |
+| Connecteurs de la session (Gmail, Drive, Calendar, Vercel, Docs, GitHub) | Comptes personnels, accès à des données privées | **CLOUD** | **Ne jamais les activer** dans une session client |
+| Outils web de l'agent (`WebSearch`, `WebFetch`) | Les requêtes quittent la machine | **CLOUD** | Désactiver pour une session confidentielle |
+
+## H.3 Ce qui est maintenant garanti dans ce dépôt, et testé
+
+- `node tools/gen_voice.mjs pieces/<nom>` utilise **Piper en local** (aucun appel réseau pendant la génération).
+- Test réalisé le 2026-12-22 : installation de `piper-tts`, téléchargement de la voix `fr_FR-siwis-medium` (63 Mo), génération de deux lignes, MP3 valide, assemblage et minutage par `voice.mjs` (les temps de mots étaient **estimés**, faute de faster-whisper installé dans ce test).
+- Le moteur cloud est **refusé** tant que `ALLOW_CLOUD_VOICE=1` n'est pas posé (test : message de refus, code de sortie non nul).
+- Non testés : OpenVoice et Kokoro ; qualité d'écoute de la voix (je ne peux pas l'écouter) ; fonctionnement hors ligne complet sur une machine sans réseau (les téléchargements initiaux ont eu lieu).
+
+## H.4 Configuration « mode confidentiel » à imposer
+
+```bash
+export VOICE_ENGINE=piper            # défaut ; ne jamais poser ALLOW_CLOUD_VOICE
+unset GEMINI_API_KEY GOOGLE_API_KEY OPENAI_API_KEY ELEVENLABS_API_KEY FIGMA_TOKEN
+```
+
+`~/.config/huashu/media.json` (ou `<projet>/.huashu/media.json`, qui n'accepte que des politiques `deny`) :
+
+```json
+{ "policy": { "cloud": "deny", "paid_api": "deny", "voice_training": "deny",
+              "image_generation": "deny", "reference_upload": "deny" } }
+```
+
+À donner aussi à l'agent, dans le brief : « Aucun service cloud, aucune clé, aucun connecteur, pas de WebSearch/WebFetch ; voix Piper ; polices et bibliothèques locales ; réponds *non* à toute demande d'autorisation de service payant. »
+
+## H.5 Reste à faire (non fait)
+
+1. Rendre **locaux** les chargements Google Fonts et CDN de `algorithmic-art/viewer.html` et des pages `take-one` (télécharger, placer dans le projet, remplacer les URL). Un chargement distant de polices expose l'IP du visiteur : la jurisprudence allemande l'a sanctionné (LG München, 2022) ; à faire confirmer par le juriste.
+2. Figer ou auditer le CLI `huashu-motion` (aujourd'hui téléchargé à chaud par `npx`).
+3. Lire le code de `om voice` avant de l'autoriser.
+4. Tester Kokoro et OpenVoice en local si un clonage de voix est nécessaire.
+5. Faire valider par le DPO : sous-traitance du modèle de langage, localisation des données, durée de conservation, base légale, éventuel transfert hors UE.
