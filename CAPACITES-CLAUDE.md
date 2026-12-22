@@ -209,3 +209,147 @@ Pour un style « maison » du client à partir de ses captures : fournir 5 à 10
 - Ce document n'a pas été testé dans NotebookLM ni dans Antigravity.
 - Les skills ont été lus, **pas exécutés** dans cette session ; seul `reference/sophro/` est documenté comme exemple abouti.
 - La création d'un style personnalisé et la voie « keynote-ui » pour une fonctionnalité logicielle sont décrites par les skills mais n'ont pas de pièce de référence dans le dépôt.
+
+---
+
+# Annexe F. Plugin de styles `anidoodle` (32 styles, 2D et 3D)
+
+Plugin ajouté sur le compte (v0.10.2, Apache-2.0, auteur Alex Greenshpun, https://github.com/alexgreensh/anidoodle). Il vit dans `~/.claude/plugins/` du compte, **pas dans ce dépôt** (≈ 59 Mo avec médias, moteur 14 Mo) : le client doit l'installer lui-même (`/plugin install anidoodle@alexgreensh-anidoodle` dans Claude Code ; Codex et Grok sont aussi cités par son README). Appel : `/anidoodle` ou nommer le skill.
+
+## F.1 Ce qu'il produit
+
+Illustrations fixes, boucles et stickers, images qui se dessinent elles-mêmes, films de toute durée, explainers et infographies, vidéos de lancement produit, animations web interactives, art de site, leçons de dessin, personnages cohérents, films de marque, films 3D (three.js). Tout est **dessiné en code**, déterministe (mêmes pixels et même son sur toute machine), rendu par Chrome (Playwright) + ffmpeg. Musique composée en code, bruitages, narration et sous-titres inclus.
+
+Il **complète** les skills du §3 : `video-depuis-un-site` et `huashu-motion` ont des styles propres (§B) ; `anidoodle` apporte 32 « mains » de dessin et des workflows par type de pièce.
+
+## F.2 Démarrage d'un projet : l'entretien (« intake »)
+
+Le skill pose **une question à la fois**, sa recommandation en premier, et remplit chaque trou par un défaut annoncé. Ordre : (1) quoi (still, boucle, film, explainer, lancement produit, interactif…) ; (2) dessiné ou 3D (un seul médium par film) ; (3) **quel style** : il montre la planche des 32 styles et en recommande 2 ou 3 avec une raison ; (4) format (`1x1`, `9x16`, `16x9`, `4x5` ou W×H) ; (5) durée (jamais plafonnée) ; (6) son ; (7) narration. Réponses consignées dans un court brief **avant** de dessiner.
+
+→ **Brief à préparer en amont** : donner d'office sujet, public, style visé (ou « tu choisis »), format, durée, son, narration, pour éviter 7 allers-retours.
+
+Routage selon la demande (extrait de son `SKILL.md`) :
+
+| Besoin | Workflow |
+| --- | --- |
+| Explainer / infographie / machine qui se démonte pour expliquer une idée | `references/workflows/explainer.md`, `machines.md` |
+| **Vidéo de lancement ou démo produit** (captures d'écran bienvenues) | `launch-video.md`, `motion-film.md`, `launch-video-kit.md` ; allégations factuelles : `facts.md` |
+| Film aux couleurs d'une marque (logos, polices exacts) | `brand-film.md` |
+| Style repris d'une image fournie | `adapt-a-style.md` |
+| Narration, sous-titres | `narration.md` |
+| Film 3D | `three-d.md` |
+| Pièce interactive / art de site | `interactive.md`, `site-art.md` |
+
+## F.3 Catalogue des 32 styles (médium → rendu)
+
+| # | Style (id) | Médium |
+| --- | --- | --- |
+| 1 | Crayon de cire (`balloon`) | Cire sur papier à grain, hachures en va-et-vient, contour épais repassé |
+| 2 | Cyanotype / plan d'architecte (`blueprint`) | Encre blanche au tire-ligne et compas sur bleu de Prusse |
+| 3 | Touches rompues (`brokenColour`) | Touches d'huile opaques, couleurs côte à côte mélangées par l'œil |
+| 4 | Fusain effacé et redessiné (`charcoalErasure`) | Fusain estompé, gomme mie de pain, redessin sur les résidus |
+| 5 | Crayons de couleur (`colouredPencil`) | Cire hachurée en diagonale sur papier crème |
+| 6 | Glacis onirique (`dreamGlaze`) | Glacis d'huile très fins, aucun coup de pinceau visible, une seule lumière basse |
+| 7 | Broderie main (`embroidery`) | Fil mouliné sur lin, cerceau de hêtre |
+| 8 | Vecteur plat (`flatVector`) | Tracés plume, aplats, ombres longues, grain raster |
+| 9 | Conte populaire (`folkTale`) | Gouache + aquarelle sur dessin au crayon, de l'opaque au lavis pâle au crayon nu |
+| 10 | Collage papier découpé (`fox`) | Aucun trait : papiers déchirés (bord fibreux) et coupés, ombres portées |
+| 11 | Trame de journal (`halftone`) | Impression offset, trame à 45° + un orange, encre qui gonfle |
+| 12 | Coupe isométrique (`isometric`) | Plans plats sur grille 2:1, trois tons par matière |
+| 13 | BD au marqueur (`koi`) | Aplats marqueur, ombre dure, contour qui s'épaissit à l'opposé de la lumière |
+| 14 | Risographie (`lighthouse`) | Une couche par tambour, recalage décalé, surimpressions, blanc = papier nu |
+| 15 | Low-poly (`lowPoly`) | Triangles projetés à la main, facettes plates, un soleil bas, sans moteur 3D |
+| 16 | Gravure à ligne unique (`mellan`) | Un trait continu dont la largeur suit le ton |
+| 17 | Gouache années 50 (`midCentury`) | Gouache mate, brosse sèche, trait d'encre décalé |
+| 18 | Tableau noir (`moonPhases`) | Craie à plat sur ardoise, poussière, fantômes d'anciennes leçons |
+| 19 | Huile sur toile (`paintedOil`) | Pâte à la brosse de soie, de l'ébauche maigre à l'empâtement |
+| 20 | Théâtre de papier (`paperCraft`) | Carton, papiers à motifs découpés, silhouettes gouachées avec marge blanche |
+| 21 | Pixel art (`pixelArt`) | Grille 120×120, 16 couleurs déclarées, sans lissage |
+| 22 | Stylo bille (`pocketWatch`) | Un bleu sur papier crème, ton obtenu par la seule densité des hachures |
+| 23 | Crayon + aquarelle (`ranunculus`) | Lavis qui ne remplissent jamais le contour, graphite par-dessus |
+| 24 | Rubber hose (`rubberHose`) | Encre de Chine sur cellulo, gris plats, rendu film noir et blanc |
+| 25 | Album d'archives (`scrapbook`) | Page d'album piquée, cartes déchirées, scotch, gravures teintées, machine à écrire |
+| 26 | Carte à gratter (`scratchboard`) | Argile blanche sous encre noire, tout trait est de l'encre grattée |
+| 27 | Pointillisme à l'encre (`stipple`) | Stylo technique 0,25 mm, ton = densité de points |
+| 28 | Livre d'enfants (`storybook`) | Graphite + aquarelle douce, pour un personnage récurrent |
+| 29 | Sumi-e (`sumiE`) | Un pinceau d'encre, cinq dilutions, papier absorbant, sceau cinabre |
+| 30 | Briques de jouet (`toyBrick`) | ABS moulé, vue orthographique, tenons, ombre douce |
+| 31 | Estampe ukiyo-e (`woodcut`) | Planches gravées imprimées au baren, aplats, dégradés bokashi |
+| 32 | Encre et lavis (`wren`) | Lavis qui débordent la ligne, plume souple pleins et déliés |
+
+Trois **styles maison** déjà enregistrés (`styles/house/`) : `almond-blossom`, `pastel-blotch`, `quiet-scrapbook`.
+Règle du skill : « un style est une façon de faire des marques » ; **recolorer un style n'est pas un nouveau style** (échec explicite).
+
+**Recommandation de choix pour un projet explicatif** (mon avis, à valider) : `isometric` ou `flatVector` pour un logiciel ; `fox` / `paperCraft` pour une pédagogie chaleureuse ; `blueprint` pour un process technique ; `halftone` ou `lighthouse` pour un ton éditorial ; `pixelArt` pour du rétro. Choix final avec l'utilisateur.
+
+## F.4 Ajouter un style dans anidoodle
+
+Workflow `adapt-a-style.md` : **emprunter la main, jamais l'image**.
+1. `node tools/analyze-style.mjs <image> --json <dossier>/profile.json` (palette, valeurs, direction des traits, trame…). `--exclude`/`--crop` pour écarter l'interface.
+2. Regarder l'image en grand **et** un détail ×3 ; écrire ce qu'on voit **avant** de lire les chiffres.
+3. Rédiger la **recette du médium** en mots : **MARK** (ce qui touche le support), **EDGE** (bord), **ORDER** (ordre de pose), **PAPER** (support), **PALETTE**, plus ce que le style **n'est pas**.
+4. Partir du style voisin et changer le MARK ; dessiner un **autre sujet** dans cette main ; comparer côte à côte (`tools/compare.mjs`) ; itérer 2–3 tours.
+5. Enregistrer en `styles/house/<nom>.json` (recette, paramètres, sha256 de la référence, date, auteur, `embedded: false`, ce qui n'a **pas** été pris).
+Règle de droits : ne jamais décalquer ni reprendre sujet, composition, personnages, motifs signature ou texte de la référence.
+
+## F.5 Points d'attention (confidentialité et exploitation)
+
+- Le plugin déclare : aucune télémétrie, aucun compte, aucune clé ; il lit les fichiers qu'on lui indique et écrit dans le projet. **Réseau** : 1er rendu = dépendances npm + Chromium (Playwright).
+- **Narration** : Kokoro (local, sans licence restrictive) ; `say` macOS pour brouillons seulement ; voix cloud (Gemini, OpenAI, ElevenLabs) = **le texte du script part chez le prestataire**, avec clé et frais ; il ne doit tourner que sur accord explicite. Pour des données client : Kokoro local ou voix enregistrée.
+- Pack sonore optionnel (233 Mo piano, 373 Mo total) : **téléchargé seulement sur accord**.
+- Ses limites déclarées : il **ne peut pas entendre** la musique ni la voix ; un humain doit écouter avant livraison. Un « OK vert » est une affirmation à revérifier.
+- Jusqu'à trois points d'approbation humaine par film (image test, échantillon musical, version finale) ; une relecture critique par un sous-agent « frais » est prévue.
+- Je n'ai **pas exécuté** ce plugin dans cette session : tout ce qui précède vient de ses fichiers (`SKILL.md`, index des styles, workflows, vie privée).
+
+---
+
+# Annexe G. Style « mosaïque de tesselles libres » (verre et feuille d'or), déduit
+
+**Statut : description déduite d'un prompt et du retour de son auteur, non appliquée, non rendue, non testée.** Le texte source est un prompt complet de film (80 s, carré, un seul fichier HTML, WebGL2 et JavaScript sans bibliothèque, sans image, police ni fichier audio) accompagné des corrections faites par son auteur après visionnage image par image.
+
+## G.1 Le style, au format « recette de médium »
+
+| Axe | Description déduite |
+| --- | --- |
+| **Idée** | Un mur de mosaïque en verre et feuille d'or dont les tesselles **n'ont jamais été collées** : elles peuvent se soulever, se retourner, voler et se reclipser en place. |
+| **MARK** (l'unité de marque) | La **tesselle**, petite pièce de verre ou d'or, retournable (deux faces : jour / nuit). Une **figure** (poisson, grue, colombe) n'est pas dessinée : c'est un **vol de tesselles** qui prend sa forme. |
+| **EDGE** (bords) | Bords nets de pièces rapportées ; joints de plâtre entre tesselles ; reflets de lumière mobile sur les facettes. |
+| **ORDER** (ordre de pose) | Le mur au repos d'abord (lumière qui balaie, ondulations) ; puis les tesselles d'une figure se détachent, volent en essaim, retombent à leur place avec un petit **clic** ; vagues qui retournent tout le mur ; spirale qui lâche tout puis se referme du centre vers l'extérieur. |
+| **MATIÈRE / SUPPORT** | Fond de **plâtre** à rayures discrètes (contraste volontairement atténué) ; or en feuille, verre translucide. |
+| **PALETTE** | Jour : or, verre cuivré/orange, contour bleu pour détacher le poisson de l'or ; nuit : verre bleu marine, étoiles argentées, croissant de lune ; mer de nuit à teinter plus de sarcelle (teal). |
+| **Ce que ce n'est pas** | Pas un collage papier (`fox`, `paperCraft`) : la matière est **vitreuse, réfléchissante et dynamique**, pas plate. Pas un pixel art : les tesselles se déplacent et se retournent en 3D. |
+
+## G.2 Séquence du film d'origine (80 s, à garder comme exemple de rythme)
+
+| Temps | Événement |
+| --- | --- |
+| 0–8 s | Une lumière balaie le mur d'or, ondulations dans les tesselles |
+| 8–21 s | Les tesselles du poisson se soulèvent, nagent en banc, bondissent, plongent dans la mer, retombent en place |
+| ~21–34 s | Deux grues et une colombe sortent du mur de la même façon |
+| 34–40 s | Une vague retourne chaque tesselle sur sa face de nuit (verre marine, étoiles argent, croissant) |
+| 40–58 s | Les étoiles se détachent et forment une constellation |
+| 58 s | Seconde vague : retour au jour |
+| 63–72 s | Tout le mur lâche en spirale, puis se referme du centre vers l'extérieur |
+| 75 s | Dernière tesselle retournée, fondu, **boucle** |
+
+Son entièrement synthétisé dans le navigateur : nappe d'accords qui gonfle pendant la spirale, scintillement, petit clic à chaque atterrissage de tesselle.
+
+## G.3 Leçons de l'auteur à conserver comme règles du style
+
+1. **Contraste de teinte** : un poisson doré sur un mur doré devient une tache → corps cuivre/orange avec contour bleu.
+2. **Formes tenues** : tesselles d'une figure plus serrées, moins de battement, pour que la silhouette survive au vol.
+3. **Reflets** : la lumière mobile ne doit pas écraser soleil et lune → reflets plus serrés et moins intenses.
+4. **Plâtre** : rayures de fond à faible contraste.
+5. **Spirale lisible** : les tesselles proches du centre tournent plus vite que celles de l'extérieur.
+
+## G.4 Défauts connus déclarés par l'auteur
+
+- Le ciel paraît **pâle environ une seconde** pendant la bascule jour → nuit (tesselles de chant) ; cela se résorbe une fois posées.
+- La mer de nuit est **presque noire** ; ajouter un peu de sarcelle.
+
+## G.5 Ce qui reste à décider pour l'intégrer comme style disponible
+
+- **Style vs contenu** : dans le prompt, le style (tesselles libres, figures en essaims) est mélangé au scénario (poisson, grues, colombe, cycle jour/nuit). Pour en faire un style réutilisable : garder le **mécanisme** (tout sujet = silhouette échantillonnée en cibles de tesselles ; vague de retournement ; spirale ; clic à l'atterrissage) et traiter poissons et oiseaux comme un exemple.
+- **Moteur** : l'original est un fichier unique en **WebGL2 pur** avec son synthétisé ; `anidoodle` dessine via un cœur canvas déterministe (3D via three.js). Les deux approches ne sont pas équivalentes : à trancher entre « livrer en HTML WebGL2 autonome » et « porter dans anidoodle en style maison ». Non vérifié que le contrat de `anidoodle` accepte du WebGL2 brut.
+- **Preuve avant adoption** (règle du plugin) : **un seul still** du mur d'or avec une figure en vol, critiqué par écrit, avant tout film complet.
+- **Droits** : le prompt vient d'un tiers ; ne reprendre que le principe (tesselles libres, figure = essaim), pas une copie plan par plan.
