@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Sets up a video workspace on any computer (Windows, macOS, Linux): copies the bundled engine, installs Playwright + Chromium,
-// finds a Python that has pip and installs edge-tts + faster-whisper. The engine is vendored (MIT, cth9191/animate, with our patches):
+// finds a Python that has pip and installs piper-tts (local voice) + faster-whisper. The engine is vendored (MIT, cth9191/animate, with our patches):
 // no clone from GitHub is needed. Network is needed for npm, Chromium, pip and the first whisper model download.
 //   usage: node scripts/setup.mjs [workspace-dir] [--update]      (default workspace: ./video-studio; --update re-copies the engine over an existing one)
 import { spawnSync } from 'node:child_process';
@@ -41,9 +41,10 @@ if (!fs.existsSync(path.join(ENG, 'package.json'))) fs.writeFileSync(path.join(E
 if (!fs.existsSync(path.join(ENG, 'node_modules', 'playwright'))) { sh('npm', ['i', 'playwright'], { cwd: ENG }); }
 sh('npx', ['playwright', 'install', 'chromium'], { cwd: ENG });
 // ---- python deps
-const pip = sh(py, pyArgs(['-m', 'pip', 'install', '-q', 'edge-tts', 'faster-whisper', 'numpy']));
+const pip = sh(py, pyArgs(['-m', 'pip', 'install', '-q', 'piper-tts', 'faster-whisper', 'numpy']));
 const resolved = ok(py, pyArgs(['-c', 'import sys; print(sys.executable)'])) || py;
 fs.writeFileSync(path.join(ENG, 'python.txt'), resolved);
-const check = ok(py, pyArgs(['-c', 'import edge_tts, faster_whisper, numpy; print("python deps ok")']));
-console.log(check || 'python deps: install failed, run pip manually: pip install edge-tts faster-whisper numpy');
+const check = ok(py, pyArgs(['-c', 'import piper, faster_whisper, numpy; print("python deps ok")']));
+console.log(check || 'python deps: install failed, run pip manually: pip install piper-tts faster-whisper numpy');
+console.log('\nvoix locale : télécharger UNE fois un modèle (réseau, aucune donnée client envoyée) :\n  ' + resolved + ' -m piper.download_voices --download-dir "' + path.join(ENG, 'models') + '" fr_FR-siwis-medium');
 console.log(`\nready. workspace: ${ENG}\n  python for voice tools: ${resolved}\n  new piece:  cd "${ENG}" && node tools/newpiece.mjs <name>`);

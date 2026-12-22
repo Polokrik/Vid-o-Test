@@ -1,18 +1,21 @@
 ---
 name: video-voix-off
-description: "Produire et minuter la voix off d'une vidéo, sans clé API : écrire le script parlé, générer une prise par ligne (edge-tts gratuit, Voice Studio, ou enregistrement de l'utilisateur), obtenir les temps de chaque mot avec faster-whisper, régler la densité, compenser les durées, vérifier par retranscription. À utiliser pour « voix off », « text-to-speech », « TTS français », « timing de la voix », « synchroniser l'image sur la voix », ou quand la skill video-depuis-un-site demande la voix."
+description: "Produire et minuter la voix off d'une vidéo, sans clé API et sans service tiers : écrire le script parlé, générer une prise par ligne (Piper local par défaut, enregistrement de l'utilisateur, Voice Studio auto-hébergé ; edge-tts cloud seulement avec accord explicite), obtenir les temps de chaque mot avec faster-whisper, régler la densité, compenser les durées, vérifier par retranscription. À utiliser pour « voix off », « text-to-speech », « TTS français », « timing de la voix », « synchroniser l'image sur la voix », ou quand la skill video-depuis-un-site demande la voix."
 ---
 
 # Voix off : la voix est l'horloge
 
 Principe : on génère **une prise par ligne**, on les assemble avec des pauses (`voice.wav`) et on mesure l'heure de chaque mot (`voice.json`). Ensuite toute l'image se cale sur ces mots (`VW('id', 'mot')`), donc changer le texte ou la voix déplace automatiquement le montage.
 
-## Choisir la voix (ordre de préférence)
-1. **Voice Studio** (serveur MCP `voicestudio` de l'utilisateur : voix choisie ou clonée, 646 langues, doublage). À essayer d'abord s'il est connecté : charger ses outils avec `ToolSearch` (`select:mcp__voicestudio__check_health,list_voices,generate_speech,list_languages,clone_voice,transcribe`), appeler `check_health`, lister les voix, **faire écouter/choisir 2–3 voix sur une seule ligne avant de tout générer**. Il a répondu « connexion refusée » (serveur arrêté) à plusieurs reprises ; ne pas conclure qu'il n'existe pas : le dire à l'utilisateur. Jamais de clonage de voix sans l'accord de la personne. Non testé dans nos essais : vérifier les schémas à l'usage.
-2. **edge-tts** (Microsoft, gratuit, sans clé, internet requis, texte envoyé au service) : `node tools/gen_voice.mjs pieces/<nom> [voix] [rate] [pitch] [ids]`. Défauts : `fr-FR-VivienneMultilingualNeural -12% -3Hz` (douce, bien-être). Autres : `fr-FR-RemyMultilingualNeural` (homme), `fr-FR-DeniseNeural`, `en-US-AvaMultilingualNeural`, `es-ES-ElviraNeural` ; liste complète : `python -m edge_tts --list-voices`.
-3. **Enregistrement de l'utilisateur** : un fichier par ligne dans `voice/` (le nom doit correspondre à `file`).
-4. Hors ligne (non testé) : Piper ou Kokoro en local, si la confidentialité du texte l'exige.
-Pour du texte confidentiel : ne pas utiliser edge-tts (le texte part chez Microsoft).
+## Choisir la voix (RÈGLE : local d'abord, cloud interdit sans accord écrit)
+Principe de confidentialité : **aucun texte de client ne part vers un service tiers** tant que le client n'a pas donné un accord explicite (et qu'un contrat de sous-traitance RGPD n'a pas été vérifié). Le texte d'un script de voix off contient souvent des noms, contacts et offres : c'est une donnée du client.
+
+1. **Piper, 100 % local (défaut, TESTÉ)** : synthèse neuronale hors ligne, aucune clé, aucun appel réseau pendant la génération. Une seule fois, obtenir un modèle de voix (réseau, aucune donnée client envoyée) : `python -m piper.download_voices --download-dir <moteur>/models fr_FR-siwis-medium` ; sur un poste sans réseau, copier les deux fichiers `<voix>.onnx` et `<voix>.onnx.json`. Puis : `node tools/gen_voice.mjs pieces/<nom>` (une prise par ligne ; `rate` par ligne respecté, `pitch` ignoré). Vérifié : voix française `fr_FR-siwis-medium`, MP3 produit, minutage `voice.mjs` OK. **Licence** : le code de Piper est MIT, mais **chaque voix a sa propre licence** : lire la fiche du modèle avant un usage commercial.
+2. **Enregistrement de l'utilisateur** : un fichier par ligne dans `voice/` (le nom doit correspondre à `file`). Meilleur choix pour une personne qui parle en son nom.
+3. **Autre moteur local (non testé ici)** : Kokoro (code et poids Apache-2.0) ou OpenVoice (MIT) pour du clonage de timbre. Un **clonage de voix** traite une donnée personnelle de la personne imitée : accord écrit de cette personne, finalité limitée, conservation limitée. Ne jamais cloner sans accord.
+4. **Voice Studio** (serveur MCP `voicestudio` de l'utilisateur) : acceptable **seulement si le serveur est hébergé sur la machine ou l'infrastructure du client** ; vérifier où il tourne avant d'y envoyer du texte. S'il est connecté : `ToolSearch` (`select:mcp__voicestudio__check_health,list_voices,generate_speech,list_languages,clone_voice,transcribe`), `check_health`, lister les voix, faire choisir 2–3 voix sur une ligne. Il a déjà répondu « connexion refusée » : ne pas conclure qu'il n'existe pas, le dire. Non testé.
+5. **edge-tts (CLOUD, déconseillé)** : le texte de chaque ligne est envoyé aux serveurs Microsoft. Le moteur **refuse** de tourner sans `VOICE_ENGINE=edge` **et** `ALLOW_CLOUD_VOICE=1`. À réserver à des textes publics, avec l'accord du client.
+Hors ligne aussi : `voice.mjs --scratch` utilise la voix du système (espeak, `say`, SAPI) pour minuter avant la vraie voix : jamais à livrer.
 
 ## Écrire le script (`voice/script.json`)
 ```json
@@ -27,7 +30,7 @@ Pour du texte confidentiel : ne pas utiliser edge-tts (le texte part chez Micros
 
 ## Générer, assembler, minuter
 ```bash
-node tools/gen_voice.mjs pieces/<nom>                          # une prise par ligne (ou : ... "fr-FR-VivienneMultilingualNeural" -12% -3Hz ligne1,ligne2)
+node tools/gen_voice.mjs pieces/<nom>                          # une prise par ligne, voix locale Piper (ou : ... fr_FR-siwis-medium -10% -3Hz ligne1,ligne2)
 node tools/voice.mjs pieces/<nom> --model small --lang fr       # voice/voice.wav + voice.json (temps de chaque ligne et de chaque mot)
 ```
 `voice.mjs` écrit le tableau « ligne / début-fin / mots par seconde ». Le modèle `small` (≈ 480 Mo) se télécharge à la première utilisation. Sans faster-whisper les temps de mots sont estimés (moins précis). L'outil utilise le Python choisi par `setup.mjs` (`python.txt`) ou `$PYTHON`.

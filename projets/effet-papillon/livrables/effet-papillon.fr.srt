@@ -1,0 +1,112 @@
+1
+00:00:04,200 --> 00:00:06,238
+Tout commence par un geste anodin.
+
+2
+00:00:06,278 --> 00:00:09,938
+Une journée chargée,
+une mise à jour en masse… et dans EBX,
+
+3
+00:00:09,978 --> 00:00:11,555
+un champ reste vide.
+
+4
+00:00:11,595 --> 00:00:16,483
+Le code protocole. 45 études.
+Après tout, qu'est-ce qu'un petit blanc ?
+
+5
+00:00:17,933 --> 00:00:20,825
+Sauf que dans la data,
+rien ne reste isolé.
+
+6
+00:00:20,865 --> 00:00:23,525
+Chaque nuit, la Data Platform
+ingère les données sources,
+
+7
+00:00:23,565 --> 00:00:26,096
+et alimente les Business Views.
+
+8
+00:00:26,136 --> 00:00:31,054
+Alors le vide voyage.
+De table en table, il se multiplie. En silence.
+
+9
+00:00:33,354 --> 00:00:35,662
+Le jour J, l'impact est massif.
+
+10
+00:00:35,702 --> 00:00:39,389
+Sur le tableau de bord,
+45 études sans protocole.
+
+11
+00:00:39,429 --> 00:00:43,954
+Des décisions retardées. Des rapports faussés.
+Une IA qui n'est plus fiable.
+
+12
+00:00:44,204 --> 00:00:47,172
+La cause ?
+Une simple case vide, à la source.
+
+13
+00:00:47,722 --> 00:00:49,452
+Et si on rembobinait ?
+
+14
+00:00:52,002 --> 00:00:55,869
+Même nuit, même champ vide.
+Mais cette fois, Sifflet veille.
+
+15
+00:00:55,919 --> 00:00:59,359
+Après chaque rafraîchissement,
+il contrôle les Business Views,
+
+16
+00:00:59,399 --> 00:01:02,840
+détecte l'anomalie,
+et alerte le Data Manager.
+
+17
+00:01:03,690 --> 00:01:07,570
+En quelques clics,
+le Data Manager isole les lignes en échec,
+
+18
+00:01:07,610 --> 00:01:11,767
+remonte à la cause,
+et fait corriger la donnée dans EBX.
+
+19
+00:01:12,017 --> 00:01:15,613
+Pas de bricolage en aval :
+une correction à la source.
+
+20
+00:01:15,763 --> 00:01:19,033
+Au rafraîchissement suivant,
+le contrôle est validé.
+
+21
+00:01:20,283 --> 00:01:23,323
+La qualité des données,
+c'est le carburant de nos innovations,
+
+22
+00:01:23,363 --> 00:01:25,724
+et de la santé de nos patients.
+
+23
+00:01:25,774 --> 00:01:29,517
+Data Managers, Data Owners :
+vous en êtes les gardiens.
+
+24
+00:01:29,767 --> 00:01:32,434
+Bienvenue dans l'aventure Data Quality.

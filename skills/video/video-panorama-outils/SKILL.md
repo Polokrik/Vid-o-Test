@@ -26,7 +26,7 @@ Dernière vérification des faits : octobre 2026. Les repos bougent vite : revé
 Contre-pied : le titre « ingénieurs Netflix » du post d'origine est faux ; ce sont des créateurs indépendants et HeyGen.
 
 ## Leçons du thread Reddit « comment font-ils ces motions »
-- La « méthode pro » du commentaire le plus voté : prompt « animation JavaScript pure, collage dessiné, audio adapté… », avec une clé OpenRouter + budget (≈ 3 $/vidéo) pour générer assets, musique, voix et utiliser un second modèle comme critique. **Nous avons fait sans clé** (voix edge-tts, musique en code, photo du site) : plafond plus bas sur la musique et les illustrations uniques.
+- La « méthode pro » du commentaire le plus voté : prompt « animation JavaScript pure, collage dessiné, audio adapté… », avec une clé OpenRouter + budget (≈ 3 $/vidéo) pour générer assets, musique, voix et utiliser un second modèle comme critique. **Nous avons fait sans clé** (voix locale ou edge-tts selon accord, musique en code, photo du site) : plafond plus bas sur la musique et les illustrations uniques.
 - Donner des **références** (images, planches d'une vidéo) et itérer ; faire valider un **storyboard par scène**.
 - Compétence clé : des **ancres/cues nommées** pour la musique, les événements, les transitions, recalées automatiquement quand on change une durée (nous le faisons avec `VW()` sur la voix).
 - Claude ne « regarde » pas une vidéo : planches d'images + transcription (skill `video-lecteur-de-references`).
