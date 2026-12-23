@@ -132,7 +132,8 @@ function cell(i, j) {
   const key = i * 4096 + j; let c = MC.get(key); if (c) return c;
   const x0 = i * U, y0 = j * U, h = hash(i, j), g = hash(i + 991, j - 77), dr = .5 + .5 * Math.sin(x0 * .0031 + Math.sin(y0 * .004) * 1.7) * Math.cos(y0 * .0043 + x0 * .0011);
   let pan = false, d = mixc(C.clairL, C.clairD, clamp(dr * .55 + h * .5)), n = mixc(C.royalD, C.royalL, clamp(dr * .4 + h * .5 - .05)), em = 0;
-  if (g < .035) d = C.blanc; else if (g > .982) d = C.royalL; if (g < .02) { n = C.clairL; em = .35; } else if (g > .97) n = C.navy;
+  if (g < .035) d = C.blanc; else if (g > .982 && !(EN && Math.abs(x0 - XT) < 900 && y0 > 195 && y0 < 430)) d = C.royalL;   // pas de carreau bleu autour du titre anglais : on lisait « BÜTTERFLY »
+  if (g < .02) { n = C.clairL; em = .35; } else if (g > .97) n = C.navy;
   for (const r of REG) if (x0 > r[0] && x0 < r[2] && y0 > r[1] && y0 < r[3]) { const a = .93 + h * .07; d = r[4] ? [.955 * a, .98 * a, 1.0 * a] : mixc(C.royal, C.royalD, h * .7); n = mixc(C.navy, C.royalD, h * .45); em = 0; if (!r[4]) d = mixc(d, C.clairD, .12); pan = true; }
   c = { pan, x: x0 + 5 * Math.sin(y0 * .008 + x0 * .0021), y: y0 + 7 * Math.sin(x0 * .0061 + 1) + 3 * Math.sin(x0 * .017), d, n, em, s: U * (.86 + g * .09), r: (hash(i, j + 501) - .5) * .11, h, tx: (hash(i + 7, j) - .5) * .09, ty: (hash(i, j + 7) - .5) * .09 };
   MC.set(key, c); return c;
