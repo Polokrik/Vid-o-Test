@@ -5,9 +5,9 @@ from scipy.signal import butter, sosfilt
 from scipy.signal import fftconvolve
 from scipy.ndimage import maximum_filter1d, minimum_filter1d
 def gaussian_filter1d(a,s): k=np.arange(-int(4*s),int(4*s)+1); k=np.exp(-.5*(k/s)**2); return np.maximum(0,fftconvolve(a,k/k.sum(),'same'))   # par FFT : 100 fois plus rapide
-H=os.path.dirname(os.path.abspath(__file__)); SR=48000; I=json.load(open(H+'/info.json'))['T']; L=int(I['end']*SR)
+H=os.path.dirname(os.path.abspath(__file__))+('-en' if os.environ.get('LANGUE')=='en' else ''); VX=os.path.join(os.path.dirname(H),os.path.basename(H).replace('son','voix')); SR=48000; I=json.load(open(H+'/info.json'))['T']; L=int(I['end']*SR)
 fit=lambda a:np.pad(a[:L],((0,max(0,L-len(a))),(0,0)))
-v,_=sf.read(H+'/../voix/voix.wav',dtype='float64'); v=sosfilt(butter(2,85,'high',fs=SR,output='sos'),v); v=v+.22*sosfilt(butter(1,[2500,6000],'band',fs=SR,output='sos'),v)
+v,_=sf.read(VX+'/voix.wav',dtype='float64'); v=sosfilt(butter(2,85,'high',fs=SR,output='sos'),v); v=v+.22*sosfilt(butter(1,[2500,6000],'band',fs=SR,output='sos'),v)
 env=np.sqrt(gaussian_filter1d(v**2,SR*.012)); th=.07; gain=np.where(env>th,(np.maximum(env,1e-6)/th)**(-.42),1); v=v*gain
 act=env>.012; v*=10**(-19/20)/np.sqrt(np.mean(v[act]**2)); v=fit(np.stack([v,v],1)*.98)
 m,_=sf.read(H+'/musique.wav',dtype='float64'); b,_=sf.read(H+'/bruitages.wav',dtype='float64'); m,b=fit(m),fit(b)
@@ -22,7 +22,7 @@ def lufs(f): r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','
 f=H+'/mix.wav'; g=1
 for _ in range(3): sf.write(f,lim(x*g).astype(np.float32),SR); l=lufs(f); g*=10**((-16-l[0])/20)
 print('intégré %.1f LUFS, crête vraie %.1f dB, LRA %.1f'%l)
-db=lambda a:20*np.log10(np.sqrt(np.mean(a**2))+1e-9); V=json.load(open(H+'/../voix/voix.json'))
+db=lambda a:20*np.log10(np.sqrt(np.mean(a**2))+1e-9); V=json.load(open(VX+'/voix.json'))
 for q in V['lignes']:
     s=slice(int(q['t0']*SR),int(q['t1']*SR)); print(f"{q['id']:<11} voix {db(v[s]):6.1f}  musique {db(M[s]):6.1f}  bruits {db(B[s]):6.1f}  marge {db(v[s])-db((M+B)[s]):5.1f} dB")
 for n in ('voix','musique'): sf.write(f'{H}/piste-{n}.wav',(v if n=='voix' else lim((m*10**(.3/20)+b*10**(-3.5/20))*1.0)).astype(np.float32),SR)

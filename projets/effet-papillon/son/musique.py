@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf, mido
 from concurrent.futures import ThreadPoolExecutor
-H=os.path.dirname(os.path.abspath(__file__)); SFD=sys.argv[1]; TMP=sys.argv[2] if len(sys.argv)>2 else '/tmp/ep-stems'; os.makedirs(TMP,exist_ok=True)
+H=os.path.dirname(os.path.abspath(__file__))+('-en' if os.environ.get('LANGUE')=='en' else ''); SFD=sys.argv[1]; TMP=sys.argv[2] if len(sys.argv)>2 else '/tmp/ep-stems'; os.makedirs(TMP,exist_ok=True)
 I=json.load(open(H+'/info.json')); T=I['T']; END=T['end']; SR=48000; rng=np.random.default_rng(7)
 N={n:i for i,n in enumerate(['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'])}; N['G#']=8
 def m(s): return N[s[:-1]]+12*(int(s[-1])+1)

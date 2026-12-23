@@ -1,4 +1,6 @@
 *.wav
-voix/voix.js
-voix/incruste.ass
-son/__pycache__/
+voix*/voix.js
+voix*/incruste.ass
+__pycache__/
+livrables/*-sous-titre.mp4
+livrables/*-subtitled.mp4

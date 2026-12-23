@@ -2,9 +2,11 @@
 'use strict';
 const C = { royal: hex('#2B4FCF'), royalD: hex('#1B37A6'), royalL: hex('#4A72E8'), navy: hex('#14246B'), clair: hex('#A9D6F5'), clairL: hex('#CFE8FB'), clairD: hex('#7FBBEA'), blanc: hex('#F6FAFF'), tang: hex('#F28500'), tangD: hex('#C96400'), tangL: hex('#FFB04D') };
 const css = { royal: '#2B4FCF', navy: '#14246B', blanc: '#F6FAFF', clair: '#A9D6F5', tang: '#F28500', gris: '#5470B8' };
+const EN = VOIX.langue === 'en', X_ = (fr, en) => EN ? en : fr;   // X_ : texte à l'écran, REP : mots-repères de la voix
+const REP = { mise: 'bulk', vide: 'empty', quarante: 'forty', apres: 'after', cette: 'this', controle: 'checks', detecte: 'detects', alerte: 'alerts', clics: 'clicks', isole: 'isolates', remonte: 'traces', corriger: 'fixed', valide: 'passes', carburant: 'fuel', sante: 'health', retardees: 'delayed', fausses: 'skewed', fiable: 'trust', protocole: 'protocol', sources: 'source', tableau: 'dashboard' };
 const L = {}; VOIX.lignes.forEach(l => L[l.id] = l);
 const nrm = s => s.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
-const M = (id, mot, n = 0) => { const w = L[id].mots.filter(x => nrm(x.m).includes(nrm(mot))); if (!w[n]) throw new Error('mot absent : ' + id + '/' + mot); return w[n].t; };
+const M = (id, mot, n = 0) => { if (EN) mot = id === 'voyage' ? 'blank' : REP[mot] || mot; const w = L[id].mots.filter(x => nrm(x.m).includes(nrm(mot))); if (!w[n]) throw new Error('mot absent : ' + id + '/' + mot); return w[n].t; };
 const XT = -2400, XA = 0, XG = 1390, XB = 2720, XS = 4520, XC = 6400, XD = 8320;
 // ---------- horloge
 const T = {
@@ -12,8 +14,8 @@ const T = {
   envol: L.isole.t0 + .15, nuit: L.nuit.t0 - .1, arrB: M('voyage', 'vide') + .1, inf1: L.voyage.t1 - .55, dep: L.voyage.t1 + .25, imp: L.jourj.t0 - .55,
   r0: L.rembobine.t1 + .1, r1: L.meme_nuit.t0 - .15, sB: L.apres_tout.t1 + .35,
   n2: L.meme_nuit.t0 + .1, envol2: M('meme_nuit', 'cette') - .1, siff: M('meme_nuit', 'sifflet') - .75, scan0: M('scan', 'controle'), det: M('scan', 'detecte'), alerte: M('scan', 'alerte'),
-  clic: M('dm', 'clics'), isole: M('dm', 'isole'), remonte: M('dm', 'remonte'), corr: M('dm', 'corriger') + .55, dom: L.source.t0 + .1, aube: L.passe.t0 - .5, pass: M('passe', 'valide') - .15,
-  carb: M('carburant', 'carburant') - .25, sante: M('carburant', 'sante'), gard: L.gardiens.t0, dm: M('gardiens', 'data', 0), dow: M('gardiens', 'data', 1), fin: L.bienvenue.t0 - .15, titre: M('bienvenue', 'data') - .5, clicF: L.bienvenue.t1 + 1.25, end: VOIX.duree
+  clic: M('dm', 'clics'), isole: M('dm', 'isole'), remonte: M('dm', 'remonte'), corr: M('dm', 'corriger') + X_(.55, .25), dom: L.source.t0 + .1, aube: L.passe.t0 - .5, pass: M('passe', 'valide') - .15,
+  carb: M('carburant', 'carburant') - .25, sante: M('carburant', 'sante'), gard: L.gardiens.t0, dm: M('gardiens', 'data', 0), dow: M('gardiens', 'data', 1), fin: L.bienvenue.t0 - .15, titre: Math.max(M('bienvenue', 'data') - .5, L.bienvenue.t0 + .5), clicF: L.bienvenue.t1 + 1.25, end: VOIX.duree
 };
 T.arrC = L.passe.t1 + 1.05;
 const DUR = T.end;
@@ -34,7 +36,7 @@ function modele(k, pitch, fin) {   // aile droite, charnière en x=0 ; deux pale
 const petit = modele(1, 15.5, false), grand = modele(4.7, 19, true);
 const OEIL = [52 * 4.7, -46 * 4.7]; for (let i = grand.length - 1; i >= 0; i--) if (Math.hypot(grand[i].x - OEIL[0], grand[i].y - OEIL[1]) < 47) grand.splice(i, 1);
 const txtFig = (s, w, h, px, pitch, col, wt = 800) => mosaic(w, h, pitch, c => { c.font = FT(px, wt); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 0, px * .04); }, { min: .4, jitter: .06 });
-const fTitre = txtFig('L’EFFET PAPILLON', 1720, 210, 196, 11.5, css.royal), fDQ = txtFig('DATA QUALITY', 1560, 230, 216, 12, css.royal);
+const fTitre = EN ? txtFig('THE BUTTERFLY EFFECT', 1780, 200, 158, 10.5, css.royal) : txtFig('L’EFFET PAPILLON', 1720, 210, 196, 11.5, css.royal), fDQ = txtFig('DATA QUALITY', 1560, 230, 216, 12, css.royal);
 const fEBX = txtFig('EBX', 420, 170, 168, 11, css.royal), f45 = txtFig('45', 260, 190, 190, 12, css.tang);
 const fOK = mosaic(230, 200, 12, c => { c.strokeStyle = css.royal; c.lineWidth = 42; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-75, 5); c.lineTo(-22, 58); c.lineTo(78, -58); c.stroke(); });
 const fSif = mosaic(680, 470, 15, c => {   // sifflet blanc
@@ -81,23 +83,23 @@ const colW = [236, 400, 190, 292], colX = []; { let x = -770; for (const w of co
 const RY = r => -262 + r * 74, NR = 8, HR = 3, HC = 1;
 const tete = ['study_id', 'study_protocol_code', 'phase', 'site_opening'].map((s, i) => lb(s, colW[i], 62, { bg: C.royal, c: css.blanc, f: FM(i === 1 ? 27 : 25, 700), al: 'left', k: 2.4 }));
 const PRT = r => 'PRT-' + (88213 + r * 137 + (r * r * 31) % 90), rows = [], prtOK = [];
-for (let r = 0; r < NR; r++) { rows.push([`CL-20${41 + r}`, PRT(r), ['Phase I', 'Phase II', 'Phase III'][(r * 2 + 1) % 3], `${String(3 + (r * 5) % 24).padStart(2, '0')}/0${1 + r % 8}/2026`].map((s, i) => lb(s, colW[i], 62, { f: FM(27, 600), al: 'left', c: i === 0 ? css.navy : css.royal, k: 2.4 }))); prtOK.push(lb(PRT(r), colW[1], 62, { f: FM(27, 700), al: 'left', bg: C.royal, c: css.blanc, k: 2.4 })); }
-const orange = lb('(vide)', colW[1], 62, { f: FM(27, 600), al: 'left', bg: C.tang, c: css.navy, k: 2.4 });
-const pRef = lb('Référentiel des études', 480, 64, { px: 33 }), pFict = lb('Données fictives', 236, 44, { px: 23, wt: 600, bg: C.clairL, c: css.navy });
+for (let r = 0; r < NR; r++) { rows.push([`CL-20${41 + r}`, PRT(r), ['Phase I', 'Phase II', 'Phase III'][(r * 2 + 1) % 3], X_(`${String(3 + (r * 5) % 24).padStart(2, '0')}/0${1 + r % 8}/2026`, `2026-0${1 + r % 8}-${String(3 + (r * 5) % 24).padStart(2, '0')}`)].map((s, i) => lb(s, colW[i], 62, { f: FM(27, 600), al: 'left', c: i === 0 ? css.navy : css.royal, k: 2.4 }))); prtOK.push(lb(PRT(r), colW[1], 62, { f: FM(27, 700), al: 'left', bg: C.royal, c: css.blanc, k: 2.4 })); }
+const orange = lb(X_('(vide)', '(empty)'), colW[1], 62, { f: FM(27, 600), al: 'left', bg: C.tang, c: css.navy, k: 2.4 });
+const pRef = lb(X_('Référentiel des études', 'Study master data'), 480, 64, { px: 33 }), pFict = lb(X_('Données fictives', 'Fictitious data'), 236, 44, { px: 23, wt: 600, bg: C.clairL, c: css.navy });
 const cpt = []; for (let i = 0; i <= 45; i++) cpt.push(lb(String(i), 250, 190, { f: FT(165, 800), bg: i ? C.tang : C.royal, c: i ? css.navy : css.blanc, k: i % 45 ? .7 : 1.3 }));
-const pSans = lb('études sans protocole', 330, 58, { px: 28 }), pDP = lb('Data Platform', 470, 92, { px: 54, wt: 800 });
-const pBV = ['Études', 'Sites', 'Rapports'].map(s => lb('Business View · ' + s, 500, 62, { px: 31, bg: C.royalL, c: css.blanc }));
+const pSans = lb(X_('études sans protocole', 'studies without protocol'), 330, 58, { px: X_(28, 25) }), pDP = lb('Data Platform', 470, 92, { px: 54, wt: 800 });
+const pBV = X_(['Études', 'Sites', 'Rapports'], ['Studies', 'Sites', 'Reports']).map(s => lb('Business View · ' + s, 500, 62, { px: 31, bg: C.royalL, c: css.blanc }));
 const barres = []; for (let i = 0; i < 6; i++) barres.push(label(92, 44, (c, w, h) => { c.fillStyle = i % 2 ? '#7FBBEA' : '#4A72E8'; c.beginPath(); c.roundRect(14, h / 2 - 6, 24 + i * 8, 12, 6); c.fill(); }, 1.6));
-const pTB = lb('Tableau de bord stratégique', 700, 78, { px: 44, wt: 800, bg: C.royal, c: css.blanc });
-const pBlank = lb('Protocol : (Blank)', 400, 72, { f: FM(33, 700), bg: C.tang, c: css.navy }), pLeg = ['Protocole A', 'Protocole B', 'Protocole C'].map((s, i) => lb(s, 212, 48, { px: 25, bg: [C.royal, C.clairD, C.navy][i], c: i === 1 ? css.navy : css.blanc }));
-const pan = [['Décisions cliniques', 'Validées', 'Retardées'], ['Rapports réglementaires', 'Conformes', 'Faussés'], ['Modèle d’IA', 'Fiable', 'Biaisé']].map(a => ({ t: lb(a[0], 470, 62, { px: 34, al: 'left', bg: C.clairL }), ok: lb(a[1], 260, 62, { px: 33, bg: C.royal, c: css.blanc }), ko: lb(a[2], 260, 62, { px: 33, bg: C.tang, c: css.navy }) }));
-const carte = { w: 900, h: 250, bg: C.blanc, uv: label(900, 250, (c) => { c.fillStyle = css.royal; c.fillRect(0, 0, 900, 70); c.fillStyle = css.blanc; c.font = FT(33, 700); c.textBaseline = 'middle'; c.fillText('Teams  ·  Alerte Sifflet', 34, 37); c.fillStyle = css.navy; c.font = FM(34, 700); c.fillText('[SOD] [NULLS]', 34, 122); c.font = FM(34, 600); c.fillText('study_protocol_code', 34, 178); c.fillStyle = css.gris; c.font = FT(24, 600); c.fillText('Business View · Études', 34, 222); }, 2) };
+const pTB = lb(X_('Tableau de bord stratégique', 'Strategic dashboard'), 700, 78, { px: 44, wt: 800, bg: C.royal, c: css.blanc });
+const pBlank = lb(X_('Protocol : (Blank)', 'Protocol: (Blank)'), 400, 72, { f: FM(33, 700), bg: C.tang, c: css.navy }), pLeg = X_(['Protocole A', 'Protocole B', 'Protocole C'], ['Protocol A', 'Protocol B', 'Protocol C']).map((s, i) => lb(s, 212, 48, { px: 25, bg: [C.royal, C.clairD, C.navy][i], c: i === 1 ? css.navy : css.blanc }));
+const pan = X_([['Décisions cliniques', 'Validées', 'Retardées'], ['Rapports réglementaires', 'Conformes', 'Faussés'], ['Modèle d’IA', 'Fiable', 'Biaisé']], [['Clinical decisions', 'Approved', 'Delayed'], ['Regulatory reports', 'Compliant', 'Skewed'], ['AI model', 'Reliable', 'Biased']]).map(a => ({ t: lb(a[0], 470, 62, { px: 34, al: 'left', bg: C.clairL }), ok: lb(a[1], 260, 62, { px: 33, bg: C.royal, c: css.blanc }), ko: lb(a[2], 260, 62, { px: 33, bg: C.tang, c: css.navy }) }));
+const carte = { w: 900, h: 250, bg: C.blanc, uv: label(900, 250, (c) => { c.fillStyle = css.royal; c.fillRect(0, 0, 900, 70); c.fillStyle = css.blanc; c.font = FT(33, 700); c.textBaseline = 'middle'; c.fillText(X_('Teams  ·  Alerte Sifflet', 'Teams  ·  Sifflet alert'), 34, 37); c.fillStyle = css.navy; c.font = FM(34, 700); c.fillText('[SOD] [NULLS]', 34, 122); c.font = FM(34, 600); c.fillText('study_protocol_code', 34, 178); c.fillStyle = css.gris; c.font = FT(24, 600); c.fillText(X_('Business View · Études', 'Business View · Studies'), 34, 222); }, 2) };
 const pFail = lb('FAILING', 300, 96, { f: FT(54, 800), bg: C.tang, c: css.navy }), pPass = lb('PASSING', 300, 96, { f: FT(54, 800), bg: C.royal, c: css.blanc });
-const pBtn = lb('Show failing rows', 420, 76, { px: 38, bg: C.royal, c: css.blanc }), pEch = lb('45 lignes en échec', 400, 76, { px: 36, bg: C.clairL, c: css.navy });
-const fail = []; for (let r = 0; r < 4; r++) fail.push([lb(`CL-20${41 + r}`, 230, 60, { f: FM(28, 600), c: css.navy }), lb('(vide)', 400, 60, { f: FM(28, 600), bg: C.tang, c: css.navy }), lb('EBX', 170, 60, { f: FM(28, 700), bg: C.clairL, c: css.royal })]);
-const failOK = [0, 1, 2, 3].map(r => lb(PRT(r), 400, 60, { f: FM(28, 700), bg: C.royal, c: css.blanc })), pEch0 = lb('0 ligne en échec', 400, 76, { px: 36, bg: C.royal, c: css.blanc });
+const pBtn = lb('Show failing rows', 420, 76, { px: 38, bg: C.royal, c: css.blanc }), pEch = lb(X_('45 lignes en échec', '45 failing rows'), 400, 76, { px: 36, bg: C.clairL, c: css.navy });
+const fail = []; for (let r = 0; r < 4; r++) fail.push([lb(`CL-20${41 + r}`, 230, 60, { f: FM(28, 600), c: css.navy }), lb(X_('(vide)', '(empty)'), 400, 60, { f: FM(28, 600), bg: C.tang, c: css.navy }), lb('EBX', 170, 60, { f: FM(28, 700), bg: C.clairL, c: css.royal })]);
+const failOK = [0, 1, 2, 3].map(r => lb(PRT(r), 400, 60, { f: FM(28, 700), bg: C.royal, c: css.blanc })), pEch0 = lb(X_('0 ligne en échec', '0 failing rows'), 400, 76, { px: 36, bg: C.royal, c: css.blanc });
 const pDM = lb('Data Manager', 340, 72, { px: 41, wt: 800, bg: C.royal, c: css.blanc }), pDO = lb('Data Owner', 340, 72, { px: 41, wt: 800, bg: C.royal, c: css.blanc });
-const pSous = lb('Du système source à la décision stratégique', 860, 66, { px: 35, wt: 600 }), pCom = lb('Servier · Data Platform · SharePoint de la communauté Data Quality', 1180, 66, { px: 35, wt: 600 }), pSiff = lb('Sifflet', 230, 72, { px: 44, wt: 800, c: css.navy });
+const pSous = lb(X_('Du système source à la décision stratégique', 'From source system to strategic decision'), 860, 66, { px: 35, wt: 600 }), pCom = lb(X_('Servier · Data Platform · SharePoint de la communauté Data Quality', 'Servier · Data Platform · Data Quality community SharePoint'), 1180, 66, { px: 35, wt: 600 }), pSiff = lb('Sifflet', 230, 72, { px: 44, wt: 800, c: css.navy });
 uploadAtlas();
 
 // ---------- état du récit : u = horloge de la 1re version, v = horloge de la 2de (ou -1)

@@ -2,7 +2,7 @@
 import json, os
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-H=os.path.dirname(os.path.abspath(__file__)); I=json.load(open(H+'/info.json')); T=I['T']; SR=48000; L=int((T['end']+.5)*SR); out=np.zeros((L,2)); wet=np.zeros((L,2)); R=np.random.default_rng(11)
+H=os.path.dirname(os.path.abspath(__file__))+('-en' if os.environ.get('LANGUE')=='en' else ''); I=json.load(open(H+'/info.json')); T=I['T']; SR=48000; L=int((T['end']+.5)*SR); out=np.zeros((L,2)); wet=np.zeros((L,2)); R=np.random.default_rng(11)
 def put(t,a,g=1,pan=0,rv=.25):
     i=int(t*SR); a=a[:max(0,L-i)]
     if i<0 or not len(a): return

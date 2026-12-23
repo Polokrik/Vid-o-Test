@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><title>L'Effet Papillon</title>
 <style>@font-face{font-family:Brico;src:url(polices/bricolage.woff2);font-weight:200 800;font-stretch:75% 100%}@font-face{font-family:Mono;src:url(polices/jetbrains.woff2);font-weight:100 800}
 body{margin:0;background:#edf6ff;overflow:hidden}canvas{display:block}</style>
-<canvas id="c"></canvas><script src="../voix/voix.js"></script>
+<canvas id="c"></canvas><script>document.write('<script src="../voix'+(location.search==='?en'?'-en':'')+'/voix.js"></'+'script>')</script>
 <script>window.pret=Promise.all(['800 40px Brico','600 40px Brico','700 40px Brico','600 40px Mono','700 40px Mono'].map(f=>document.fonts.load(f,'Aéô’'))).then(async()=>{for(const s of ['engine.js','film.js'])await new Promise((ok,ko)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=ko;document.body.append(e)});return INFO})</script></html>

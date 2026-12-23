@@ -1,16 +1,32 @@
 # L'Effet Papillon de la donnée
 
-Film d'onboarding Data Quality, 1 min 36, 1920 × 1080, 30 i/s, en français.
+Film d'onboarding Data Quality, 1920 × 1080, 30 i/s. Deux versions : française (1 min 36) et anglaise (1 min 40).
 Style : mosaïque de tesselles libres. Tout est dessiné par du code, sans image ni vidéo générée par IA.
 
 ## Livrables (`livrables/`)
 
-| Fichier | Usage |
+| Français | Anglais | Usage |
+|---|---|---|
+| `effet-papillon.mp4` | `effet-papillon-en.mp4` | Film, voix, musique et bruitages |
+| `effet-papillon-sous-titre.mp4` | `effet-papillon-en-subtitled.mp4` | Le même, sous-titres incrustés |
+| `effet-papillon.fr.srt`, `.vtt` | `effet-papillon.en.srt`, `.vtt` | Sous-titres à activer dans un lecteur (Stream, SharePoint, Teams) |
+| `piste-voix.m4a`, `piste-musique.m4a` | `piste-voix-en.m4a`, `piste-musique-en.m4a` | Pistes séparées, pour un doublage ou un remontage |
+
+Les deux films à sous-titres incrustés ne sont pas dans le dépôt, pour ne pas l'alourdir : `monter.sh` les refabrique.
+
+## La version anglaise
+
+Ce n'est pas un doublage : l'image, la musique et les bruitages sont recalés sur la voix anglaise, et tous les textes à l'écran sont traduits.
+Choix de traduction à faire relire :
+
+| Français | Anglais |
 |---|---|
-| `effet-papillon.mp4` | Film, voix, musique et bruitages |
-| `effet-papillon-sous-titre.mp4` | Le même, sous-titres français incrustés |
-| `effet-papillon.fr.srt`, `.vtt` | Sous-titres à activer dans un lecteur (Stream, SharePoint, Teams) |
-| `piste-voix.m4a`, `piste-musique.m4a` | Pistes séparées, pour un doublage ou un remontage |
+| Référentiel des études | Study master data |
+| `(vide)` | `(empty)` |
+| Validées / Retardées | Approved / Delayed |
+| Conformes / Faussés | Compliant / Skewed |
+| Fiable / Biaisé | Reliable / Biased |
+| 03/01/2026 | 2026-01-03 (format ISO, sans ambiguïté jour/mois) |
 
 ## Le code couleur
 
@@ -51,8 +67,11 @@ node moteur/rendre.mjs film film.mp4
 python3 voix/sous_titres.py livrables
 ```
 
+Pour l'anglais, ajouter `LANGUE=en` devant chaque commande. Les fichiers vont dans `voix-en/` et `son-en/`.
+`monter.sh film-muet.mp4 "" DOSSIER_POLICE` assemble les MP4 (`-en` à la place de `""` pour l'anglais).
+
 Les animations se recalent sur les mots de la voix : changer une phrase décale l'image, la musique et les sous-titres ensemble.
-Les textes à l'écran sont dans `moteur/film.js`, section « libellés ». Le moteur de tesselles (`moteur/engine.js`) est réutilisable pour un autre film.
+Les textes à l'écran sont dans `moteur/film.js`, section « libellés », sous la forme `X_('français', 'anglais')`. Si vous changez un mot sur lequel une animation est calée, mettez aussi à jour la table `REP` en tête du fichier. Le moteur de tesselles (`moteur/engine.js`) est réutilisable pour un autre film.
 
 Dépendances : Node et Playwright (Chromium), ffmpeg, FluidSynth, Python avec `kokoro-onnx`, `faster-whisper`, `mido`, `scipy`, `soundfile`, `matplotlib`.
 
@@ -62,7 +81,7 @@ Voix, musique, bruitages, transcription de contrôle et rendu tournent en local 
 
 ## Crédits et licences
 
-- Voix : Kokoro-82M (Apache 2.0), voix `ff_siwis`, entraînée sur le corpus SIWIS (CC BY 4.0, Université d'Édimbourg). Voix de synthèse.
+- Voix : Kokoro-82M (Apache 2.0), voix française `ff_siwis`, entraînée sur le corpus SIWIS (CC BY 4.0, Université d'Édimbourg), voix anglaise `af_heart`. Voix de synthèse.
 - Musique : composition originale, jouée sur des échantillons VCSL et VSCO 2 CE (CC0).
 - Bruitages : synthétisés.
 - Polices : Bricolage Grotesque et JetBrains Mono (OFL 1.1, textes dans `moteur/polices/`).
