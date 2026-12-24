@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr" data-om-signature="off"><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><script src="vendor/om.js"></script></head><body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="16.75" data-track-index="8" data-volume="1"></audio><section id="s" style="position:absolute;inset:0;background:#2348d6"></section></div>
+<script type="text/vnd.abc" id="om-score">
+X:1
+T:Un garage, une plage
+M:4/4
+L:1/8
+Q:1/4=120
+K:F
+V:UK inst=uke gain=0.75
+!mf! z [FAc] z [FAc] z [FAc] [FAc] z | !f! [CEGc]2 z [CEG] z [CEGc] [CEG] [CEGc] | z [FAc] z [FAc] z [FAc] [FAc] z | z [B,DF] z [B,DF] z4 | !f! z [FAc] z [FAc] z [FAc] [FAc] [FAc] | z [DFA] z [DFA] z [B,DF] z2 | z4 [CEGc]2 [CEG]2 | !f! [FAc]2 z [FAc] z [FAc] [FAc] [FAc] | [FAcf]4 z4 |
+V:MA inst=marimba role=melody gain=0.95
+!mf! f z c f a z g f | !f! e g c' g e' c' g e | f z c f a g f c | d f b f z4 | !f! f a c' a f a c' d' | d' a f d b z z2 | z4 c d e g | !f! f a c' f' a c' f' c' | f'4 z4 |
+V:BS inst=bass gain=0.85
+!mf! F,,2 z F,, C,2 F,,2 | !f! C,2 z C, G,,2 C,2 | F,,2 z F,, C,2 F,,2 | B,,2 z B,, z4 | !f! F,,2 F,,F,, C,2 F,,2 | D,2 z D, B,,2 z2 | z4 C,C, C,C, | !f! F,,2 F,,F,, C,2 C,2 | F,,4 z4 |
+V:GL inst=glock gain=0.4
+z8 | !mf! z2 c'2 z2 e'2 | z8 | z8 | z4 z2 c'2 | z8 | z8 | !f! c'2 f'2 a'2 f'2 | f'4 z4 |
+V:DR inst=drums kit=acoustic gain=0.8
+!mf! C,,2 z2 D,,2 z C,, | !f! C,,2 z C,, D,,2 C,,2 | C,,2 z2 D,,2 z C,, | C,,2 z C,, z4 | !f! C,,2 z C,, D,,2 C,,2 | C,,2 z C,, D,, z z2 | z4 D,,D,,D,,D,, | !f! C,,2 z C,, D,,2 C,,D,, | C,,2 z2 z4 |
+V:HT inst=drums kit=acoustic gain=0.45
+^F,,^F,,^F,,^F,,^F,,^F,,^F,,^F,, | ^F,,^F,,^F,,^F,,^F,,^F,,^F,,^F,, | ^F,,^F,,^F,,^F,,^F,,^F,,^F,,^F,, | ^F,,^F,,^F,,^F,, z4 | ^F,,^F,,^F,,^F,,^F,,^F,,^F,,^F,, | ^F,,^F,,^F,,^F,,^F,, z z2 | z8 | ^F,,^F,,^F,,^F,,^F,,^F,,^F,,^F,, | z8 |
+</script>
+<script>
+const tl=gsap.timeline({paused:true});tl.addLabel('scene:a',0);tl.fromTo('#s',{opacity:1},{opacity:1,duration:16.75},0);
+OM.sfx('thud',2.02);OM.sfx('stamp',5.21);OM.sfx('stamp',6.47);OM.sfx('pop',7.1,{note:0});[0,1,2,3].forEach(i=>OM.sfx('pop',7.22+i*.06,{note:i+1,gain:.5}));
+OM.sfx('ding',10.07,{gain:.6});OM.sfx('ding',11.25,{note:3,gain:.6});OM.sfx('impact',13.08);OM.sfx('ding',13.7,{note:2,gain:.5});OM.sfx('ding',13.85,{note:4,gain:.5});OM.sfx('chime',14.6);
+window.__timelines=window.__timelines||{};window.__timelines['film']=tl;
+</script></body></html>

@@ -17,10 +17,14 @@ La scène est la même partout pour comparer : c'est le style qu'on reprend, pas
 
 Les styles d'artistes ou de studios récents (Haring, Kusama, Kirby, Ghibli, Pixar, South Park, Rick & Morty…) sont à garder pour l'inspiration : prudence avant un usage commercial.
 
-## 2. Styles faits main : 7
+## 2. Styles faits main : 8
 Skill `video-depuis-un-site`, dossier [`engine/styles/`](skills/video/video-depuis-un-site/engine/styles/). De gauche à droite : `cut-paper`, `crosshatch`, `riso`, `sketchbook`, puis `math`, `pixel`, `isometric`.
 
 ![7 styles](apercus/styles-moteur.jpg)
+
+Le huitième, `papier-ciseaux` : papiers imprimés à motifs, lettres taillées aux ciseaux, décors qui se déchirent.
+
+![Papier ciseaux](apercus/papier-ciseaux.jpg)
 
 Ne pas reprendre la mascotte orange des démos (trop proche du logo Claude).
 
@@ -50,4 +54,5 @@ Skill `theme-factory`, pour slides, documents et pages.
 | | |
 | --- | --- |
 | ![Forge](projets/forge-des-mots/apercu.jpg) | **[La Forge des Mots](projets/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
+| ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |

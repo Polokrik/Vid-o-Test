@@ -1,0 +1,9 @@
+{
+  "name": "garage-plage",
+  "title": "Un garage, une plage",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120, "duration": 16.75, "frames": 402 },
+  "storyFormat": "cut",
+  "style": "papier-ciseaux",
+  "build": ["src/head.html", "kit/core.js", "styles/papier-ciseaux/lettres.js", "style", "src/scenes.js", "kit/morph.js", "kit/board.js", "kit/score-head.js", "src/score.js", "kit/score-tail.js"],
+  "review": { "safe": { "top": 200, "bottom": 300, "right": 100 }, "refs": {} }
+}

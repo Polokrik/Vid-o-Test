@@ -24,6 +24,7 @@ Créer un nouveau héros = une fonction avec la même signature (corps en `cut(.
 | `math` | scène noire, axes, couleurs par variable | sciences, finance pédagogique |
 | `pixel` | basse définition, police bitmap, jeu rétro | jeux, tech rétro |
 | `isometric` | lignes isométriques fines, une couleur d'accent | produits, logiciels, process |
+| `papier-ciseaux` | papiers imprimés à motifs, lettres taillées aux ciseaux, décors qui se déchirent ; pas de héros, coupes franches | clips courts, langues, jeux, jeunesse |
 | **custom** | mesuré à partir de vos références | tout |
 Voir toutes les vignettes : `node tools/gallery.mjs gallery.png` (≈ 3 s). Choisir le style **avec** l'utilisateur ou sur la base de la marque ; les démos du moteur contiennent la mascotte orange et du texte « Claude Code » : ne pas les reprendre telles quelles.
 

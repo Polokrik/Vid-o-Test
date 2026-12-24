@@ -16,6 +16,8 @@ Copie effectuée le 2026-11-25 depuis l'environnement Claude Code cloud. Les fic
 | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), installé par `npx skills add` le 2026-11-29 | 2.5.1 | À vérifier sur le dépôt d'origine ; les photos fournies ont leurs propres crédits |
 | Plugin `design` | Plugin Anthropic « design » synchronisé depuis le compte | 1.2.0 | Aucun fichier de licence dans le dossier copié : à vérifier avant toute diffusion |
 
+Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papier-ciseaux`) et Bricolage Grotesque (`projets/garage-plage`), toutes deux SIL OFL 1.1, licences jointes. Les images du mineur et du lingot viennent de l'appli La Forge des Mots.
+
 Le dépôt est privé. Avant de le rendre public, vérifiez les lignes « à vérifier » et « non précisée ».
 
 Modifications locales (2026-12-24) : GIF de démonstration retirés de `huashu-art-motion/assets/showcase/` et `rossark-motion-skill/demo/` ; leurs README pointent encore vers ces images, visibles sur les dépôts d'origine.

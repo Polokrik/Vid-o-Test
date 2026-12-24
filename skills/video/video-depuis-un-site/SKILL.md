@@ -73,6 +73,13 @@ Dossier `livraison/` : `<nom>.mp4` (partage) et `-master.mp4` ; `pistes/voix-off
 - Une légende écrite à la main met ~0,03 s par lettre : l'afficher ≥ 1,25 s.
 - Doubler dans une autre langue : les cues `VW('id','mot-français')` ne suivent pas ; voir `video-sous-titres` (limite connue).
 
+### Leçons du clip « Un garage, une plage » (16,75 s, style `papier-ciseaux`)
+- Texte et public d'abord : les scènes se règlent sur les mots de la voix, pas l'inverse. Compter 16 s, pas 8, pour une règle et son exception.
+- Une seule règle de couleur, tenue partout, remplace une explication à l'écran.
+- Un décor réduit pour un écran partagé doit être dessiné bien au-delà du cadre, sinon des bandes vides apparaissent.
+- Ne pas afficher une réponse avant la voix : les cartes gardent « __ page » jusqu'au mot qui révèle le genre.
+- Grain sur une image détourée : le limiter à la forme de l'image, sinon un rectangle gris l'entoure.
+
 ## Fichiers de la skill
 | chemin | rôle |
 |---|---|
