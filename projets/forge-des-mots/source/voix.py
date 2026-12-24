@@ -1,12 +1,11 @@
-import asyncio,edge_tts,json,sys
-L=[("a","Un problème… ou une problème ?"),("b","Le français est plein de pièges."),("c","Ici, chaque piège devient un lingot."),("d","Tu réponds. Tu frappes. Tu forges."),("e","Trois minutes par leçon. Et ce qui est fragile revient au feu."),("f","Du français, jusqu'au niveau B2. Et les quatorze notions de l'examen civique."),("g","La Forge des Mots. Ta forge est prête.")]
-o=sys.argv[1]
-async def one(k,t):
-  c=edge_tts.Communicate(t,"fr-FR-RemyMultilingualNeural",rate="+8%",boundary="WordBoundary");w=[];f=open(f"{o}/{k}.mp3","wb")
-  async for x in c.stream():
-    if x["type"]=="audio":f.write(x["data"])
-    elif x["type"]=="WordBoundary":w.append([x["text"],round(x["offset"]/1e7,2),round((x["offset"]+x["duration"])/1e7,2)])
-  return k,w
+import asyncio,edge_tts,sys,os
+o=sys.argv[1];os.makedirs(o,exist_ok=True)
+FR="fr-FR-RemyMultilingualNeural"
+EN={"andrew":"en-US-AndrewMultilingualNeural","ava":"en-US-AvaMultilingualNeural"}
+fr=[("a","Un problème… ou une problème ?"),("b1","Un garage. Une plage."),("g1","La Forge des Mots."),("g2","Allez, c'est parti !")]
+en=[("b2","Go figure."),("c","In this app, every trap like that is an ingot you forge."),("d","Get it right, swing the hammer, and the ingot is yours."),("e","A lesson takes three minutes. When an ingot cools down, you put it back in the fire."),("f","It goes all the way to B2, and you can practise for the French civics exam too.")]
+async def one(k,t,v,r):
+  await edge_tts.Communicate(t,v,rate=r).save(f"{o}/{k}.mp3")
 async def m():
-  for k,w in await asyncio.gather(*[one(*l) for l in L]):print(k,w[-1][2],w)
+  await asyncio.gather(*[one(k,t,FR,"+5%") for k,t in fr],*[one(f"{n}_{k}",t,v,"+5%") for n,v in EN.items() for k,t in en])
 asyncio.run(m())
