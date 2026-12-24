@@ -1,0 +1,30 @@
+# Vid-o-Test : bibliothèque d'identités graphiques et de skills vidéo / design
+
+Pour choisir un style : `IDENTITES.md`. Pour un outil ou un asset externe : `skills/design/ressources-design/references/catalogue.md`.
+Ne pas supposer un goût ou un style par défaut : la variété est le but du dépôt.
+
+## Branches : une seule référence, `skills-design-video`
+
+1. **Au début** : `git fetch origin`, puis partir de `origin/skills-design-video`. Lister les branches `claude/*` non fusionnées (`git branch -r --no-merged origin/skills-design-video`) et les signaler à l'utilisateur si elles touchent au même sujet.
+2. **Pendant** : une seule branche par session, celle qui est attribuée. N'en créer aucune autre.
+3. **À la fin** : intégrer `origin/skills-design-video` dans la branche, vérifier, pousser, puis proposer la fusion dans `skills-design-video`. Fusionner seulement après accord. Ne pas laisser un travail terminé sur une branche sans le dire.
+4. **Après la fusion** : proposer de supprimer la branche ; ne jamais supprimer une branche non fusionnée ou peut-être utilisée par une autre session.
+
+## Fichiers : une seule place par chose
+
+| Quoi | Où |
+| --- | --- |
+| Vidéo ou création produite | `projets/<nom>/` (README, sources, livrable) |
+| Skill vidéo ou design | `skills/video/` ou `skills/design/` |
+| Skill installé par `npx skills` | `.agents/skills/` (suivi par `skills-lock.json`), sans copie dans `skills/` |
+| Nouveau style visuel | une entrée dans `IDENTITES.md`, avec aperçu dans `apercus/` |
+| Outil, site ou bibliothèque externe | une ligne dans le catalogue, pas un nouveau fichier |
+
+- Avant d'ajouter un skill, chercher s'il existe déjà ici ou dans le compte. S'il existe, le modifier au lieu de le copier.
+- Mettre à jour `README.md` et `SOURCES.md` dans le même commit que l'ajout ou le retrait d'un skill.
+- Ne pas commiter `node_modules`, les rendus intermédiaires ni les fichiers de plus de 100 Mo (refusés par GitHub).
+
+## Règles
+
+- **Voix** : locale (Piper) par défaut. Une voix cloud (edge-tts, etc.) envoie le texte à un tiers : demander l'accord avant.
+- **Secrets** : jamais de clé dans le dépôt ; utiliser une variable d'environnement.

@@ -4,7 +4,7 @@ Ce dépôt rassemble les skills de **création vidéo** et de **design** utilis�
 
 Guide d'utilisation (méthode, styles, prompts, Voice Studio) : [Créer des vidéos animées avec Claude Code — guide pratique](https://claude.ai/artifact/XhTHgM9VqPRhZiqXy8EJQE).
 
-**Pour choisir un style : [IDENTITES.md](IDENTITES.md)**, l'index visuel. Vidéos déjà faites : [`realisations/`](realisations/). Outils et assets externes : [catalogue](skills/design/ressources-design/references/catalogue.md).
+**Pour choisir un style : [IDENTITES.md](IDENTITES.md)**, l'index visuel. Vidéos déjà faites : [`projets/`](projets/). Outils et assets externes : [catalogue](skills/design/ressources-design/references/catalogue.md).
 
 ## Contenu
 
@@ -20,6 +20,9 @@ Guide d'utilisation (méthode, styles, prompts, Voice Studio) : [Créer des vid�
 | `infographie-brute` | Style data-journalisme : fond sombre grainé, pictogrammes, canevas infini + caméra | Créé pour ce projet | — |
 | `video-depuis-un-site` | Vidéo animée de 30 à 60 s à partir d'un site (collage papier, voix off, musique, sous-titres) | Plugin du compte | voir `SOURCES.md` |
 | `video-styles-et-heros` | Choisir ou créer le style visuel et le héros d'une vidéo en code | Plugin du compte | voir `SOURCES.md` |
+| `video-voix-off` | Écrire, générer et minuter la voix off, sans clé d'API | Plugin du compte | voir `SOURCES.md` |
+| `video-sous-titres` | Transcriptions et sous-titres multilingues (SRT, VTT, pistes MP4) | Plugin du compte | voir `SOURCES.md` |
+| `video-panorama-outils` | Choisir les outils pour fabriquer une vidéo avec Claude | Plugin du compte | voir `SOURCES.md` |
 
 ### Design — `skills/design/` et `plugins/design/`
 
@@ -32,6 +35,7 @@ Guide d'utilisation (méthode, styles, prompts, Voice Studio) : [Créer des vid�
 | `algorithmic-art` | Art génératif avec p5.js | Anthropic | Apache 2.0 |
 | `slack-gif-creator` | GIF animés optimisés pour Slack | Anthropic | Apache 2.0 |
 | `paint` | Peindre une image façon aquarelle en code | Anthropic | Apache 2.0 |
+| `design-taste-frontend` | Sites vitrines et pages d'entreprise, avec contrôle automatique (dans `.agents/skills/`) | Leonxlnx/taste-skill | voir `SOURCES.md` |
 | `ressources-design` | Index des outils, bibliothèques, assets et sources d'inspiration (UX Pilot Motion, Backgrounds Supply, Mobbin, Recraft, tegaki…) : quelle ressource ouvrir pour quel besoin | Créé pour ce projet | — |
 | Plugin `design` (7 skills) | `accessibility-review`, `design-critique`, `design-handoff`, `design-system`, `research-synthesis`, `user-research`, `ux-copy` | Anthropic | voir `SOURCES.md` |
 
@@ -84,4 +88,5 @@ Tapez `/nom-du-skill` suivi de la demande, par exemple `/huashu-motion Explainer
 
 - Un skill est du code exécuté avec vos droits. Relisez un skill tiers avant de le mettre à jour.
 - Le plugin `design` contient un `.mcp.json` qui déclare des connecteurs (Slack, Figma, Linear, Asana, Atlassian, Notion…). Ils ne fonctionnent qu'après autorisation dans les réglages de connecteurs de claude.ai.
-- `video-depuis-un-site` et `video-styles-et-heros` sont des copies datées de plugins de votre compte claude.ai, gardées pour leurs styles. Sept autres plugins du compte (`design-deslopifier`, `video-assets-comfyui`, `video-controles-qualite`, `video-lecteur-de-references`, `video-panorama-outils`, `video-sous-titres`, `video-voix-off`) ne sont plus copiés ici : Claude les charge depuis le compte. Pour les retrouver : `git checkout 541aebe -- skills/`.
+- `video-depuis-un-site`, `video-styles-et-heros`, `video-voix-off`, `video-sous-titres` et `video-panorama-outils` viennent de plugins de votre compte claude.ai. Certains sont modifiés ici (voix locale par défaut) : la version du dépôt fait foi. Quatre autres (`design-deslopifier`, `video-assets-comfyui`, `video-controles-qualite`, `video-lecteur-de-references`) étaient des copies exactes et ne sont plus dans le dépôt : Claude les charge depuis le compte. Pour les retrouver : `git checkout 541aebe -- skills/`.
+- `design-taste-frontend` est dans `.agents/skills/` et se charge seul dans ce dépôt ; `install.sh` ne le copie pas. Il lance un contrôle local en fin de tour quand une page est en construction.

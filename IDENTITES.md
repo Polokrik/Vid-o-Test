@@ -49,4 +49,5 @@ Skill `theme-factory`, pour slides, documents et pages.
 
 | | |
 | --- | --- |
-| ![Forge](realisations/forge-des-mots/apercu.jpg) | **[La Forge des Mots](realisations/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
+| ![Forge](projets/forge-des-mots/apercu.jpg) | **[La Forge des Mots](projets/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
+| ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |
