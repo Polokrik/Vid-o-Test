@@ -17,7 +17,7 @@ La scène est la même partout pour comparer : c'est le style qu'on reprend, pas
 
 Les styles d'artistes ou de studios récents (Haring, Kusama, Kirby, Ghibli, Pixar, South Park, Rick & Morty…) sont à garder pour l'inspiration : prudence avant un usage commercial.
 
-## 2. Styles faits main : 8
+## 2. Styles faits main : 9
 Skill `video-depuis-un-site`, dossier [`engine/styles/`](skills/video/video-depuis-un-site/engine/styles/). De gauche à droite : `cut-paper`, `crosshatch`, `riso`, `sketchbook`, puis `math`, `pixel`, `isometric`.
 
 ![7 styles](apercus/styles-moteur.jpg)
@@ -25,6 +25,10 @@ Skill `video-depuis-un-site`, dossier [`engine/styles/`](skills/video/video-depu
 Le huitième, `papier-ciseaux` : papiers imprimés à motifs, lettres taillées aux ciseaux, décors qui se déchirent.
 
 ![Papier ciseaux](apercus/papier-ciseaux.jpg)
+
+Le neuvième, `broderie` : laine cousue sur lin façon tapisserie de Bayeux, lettres au point de tige, frises de bêtes, une seule bande qui défile.
+
+![Broderie](apercus/broderie.jpg)
 
 Ne pas reprendre la mascotte orange des démos (trop proche du logo Claude).
 
@@ -70,6 +74,7 @@ Vidéo [`histoire-ia`](projets/histoire-ia/), un fichier par style dans [`source
 | | |
 | --- | --- |
 | ![Forge](projets/forge-des-mots/apercu.jpg) | **[La Forge des Mots](projets/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
+| ![You already speak French](projets/anglais-1066/apercu.jpg) | **[You already speak French](projets/anglais-1066/)** : 1066 en broderie, bleu pour l'anglais, rouge pour le français |
 | ![Can machines think?](projets/histoire-ia/apercu.jpg) | **[Can machines think?](projets/histoire-ia/)** : l'histoire de l'IA, chaque époque dans son graphisme |
 | ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |

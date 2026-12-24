@@ -1,0 +1,9 @@
+{
+  "name": "anglais-1066",
+  "title": "You already speak French",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120, "duration": 48, "frames": 1152 },
+  "storyFormat": "cut",
+  "style": "broderie",
+  "build": ["src/head.html", "kit/core.js", "src/polices.js", "style", "styles/broderie/figures.js", "src/scenes.js", "kit/morph.js", "kit/board.js", "kit/score-head.js", "src/score.js", "kit/score-tail.js"],
+  "review": { "safe": { "top": 200, "bottom": 420, "right": 100 }, "refs": {} }
+}

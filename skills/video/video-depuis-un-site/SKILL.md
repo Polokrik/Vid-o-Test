@@ -89,6 +89,12 @@ Dossier `livraison/` : `<nom>.mp4` (partage) et `-master.mp4` ; `pistes/voix-off
 - `frames … written` n'est pas la fin de l'export : attendre `wrote` avant de mixer, sinon les contrôles portent sur l'ancien fichier.
 - Foule ou recul de caméra : arrêter le zoom tant qu'un visage reste lisible.
 
+### Leçons du film « You already speak French » (48 s, style `broderie`)
+- Un décor continu : masquer chaque scène à sa zone, sinon les personnages qui attendent d'entrer se voient dans la scène d'avant.
+- Regarder une planche d'une image par seconde du film entier avant de mixer : les débordements ne se voient pas sur des images choisies.
+- Mots isolés et voix locale : les mettre dans une courte phrase (« Du bœuf, du mouton, du porc. »), un mot seul est mal prononcé.
+- Contrôle par transcription d'un film bilingue : transcrire chaque passage dans sa langue, le mode automatique saute des phrases.
+
 ## Fichiers de la skill
 | chemin | rôle |
 |---|---|

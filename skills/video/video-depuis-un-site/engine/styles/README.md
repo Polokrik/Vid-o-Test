@@ -14,6 +14,7 @@ Build the gallery of every style's sample: `node tools/gallery.mjs styles.png [<
 | [isometric](isometric/STYLE.md) | isometric product line art: constant hairlines, white faces, rounded slabs, one dark accent; light or dark ground | on 1s, spring settles | this demo (the first style made with new-style.md) |
 | [pixel](pixel/STYLE.md) | low-resolution eras: draw at the true resolution, upscale nearest-neighbour | on 1s or 2s | a fixed-stage history of AI video |
 | [papier-ciseaux](papier-ciseaux/STYLE.md) | printed papers cut with scissors or torn, one pattern per sheet, faceted cut-out letters, layered shadows | on 2s | a 17s clip (`projets/garage-plage`), hard cuts only |
+| [broderie](broderie/STYLE.md) | wool stitched on linen after the Bayeux Tapestry: laid-thread fills, rope outlines, sewn letters with a needle, animal friezes | figures on 3s, camera on 1s | a 48s film (`projets/anglais-1066`), one continuous strip |
 | custom | any other look: show it a video, stills or a web page and it measures the style, matches frames with you and saves `styles/<name>/` ([new-style.md](../new-style.md)) | either | woodblock prints, neon signs (test runs) |
 
 A new look gets made from the user's references with [new-style.md](../new-style.md), then saved as a style beside the project's pieces (`<project>/styles/<name>/`), where `build.mjs` finds it.
