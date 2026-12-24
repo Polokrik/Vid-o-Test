@@ -4,6 +4,8 @@ Ce dépôt rassemble les skills de **création vidéo** et de **design** utilis�
 
 Guide d'utilisation (méthode, styles, prompts, Voice Studio) : [Créer des vidéos animées avec Claude Code — guide pratique](https://claude.ai/artifact/XhTHgM9VqPRhZiqXy8EJQE).
 
+**Pour choisir un style : [IDENTITES.md](IDENTITES.md)**, l'index visuel. Vidéos déjà faites : [`realisations/`](realisations/). Outils et assets externes : [catalogue](skills/design/ressources-design/references/catalogue.md).
+
 ## Contenu
 
 ### Vidéo et motion design — `skills/video/`
@@ -18,18 +20,11 @@ Guide d'utilisation (méthode, styles, prompts, Voice Studio) : [Créer des vid�
 | `infographie-brute` | Style data-journalisme : fond sombre grainé, pictogrammes, canevas infini + caméra | Créé pour ce projet | — |
 | `video-depuis-un-site` | Vidéo animée de 30 à 60 s à partir d'un site (collage papier, voix off, musique, sous-titres) | Plugin du compte | voir `SOURCES.md` |
 | `video-styles-et-heros` | Choisir ou créer le style visuel et le héros d'une vidéo en code | Plugin du compte | voir `SOURCES.md` |
-| `video-voix-off` | Écrire, générer et minuter la voix off, sans clé d'API | Plugin du compte | voir `SOURCES.md` |
-| `video-sous-titres` | Transcriptions et sous-titres multilingues (SRT, VTT, pistes MP4) | Plugin du compte | voir `SOURCES.md` |
-| `video-controles-qualite` | Vérifier et améliorer une vidéo générée en code | Plugin du compte | voir `SOURCES.md` |
-| `video-lecteur-de-references` | Lire une vidéo de référence par planches contact | Plugin du compte | voir `SOURCES.md` |
-| `video-panorama-outils` | Choisir les outils pour fabriquer une vidéo avec Claude | Plugin du compte | voir `SOURCES.md` |
-| `video-assets-comfyui` | Générer des assets en local avec ComfyUI (expérimental, non testé) | Plugin du compte | voir `SOURCES.md` |
 
 ### Design — `skills/design/` et `plugins/design/`
 
 | Skill | À quoi il sert | Origine | Licence |
 | --- | --- | --- | --- |
-| `design-deslopifier` | Revoir et redessiner des interfaces, slides ou visuels qui font « générés par IA » | Plugin du compte | voir `SOURCES.md` |
 | `frontend-design` | Direction visuelle pour des interfaces : typographie, choix esthétiques non génériques | Anthropic | Apache 2.0 |
 | `canvas-design` | Créer des visuels en PNG ou PDF à partir d'une philosophie de design | Anthropic | Apache 2.0 |
 | `theme-factory` | Appliquer un thème à des slides, documents, pages HTML | Anthropic | Apache 2.0 |
@@ -89,4 +84,4 @@ Tapez `/nom-du-skill` suivi de la demande, par exemple `/huashu-motion Explainer
 
 - Un skill est du code exécuté avec vos droits. Relisez un skill tiers avant de le mettre à jour.
 - Le plugin `design` contient un `.mcp.json` qui déclare des connecteurs (Slack, Figma, Linear, Asana, Atlassian, Notion…). Ils ne fonctionnent qu'après autorisation dans les réglages de connecteurs de claude.ai.
-- Les skills `video-*` et `design-deslopifier` viennent de plugins de votre compte claude.ai ; ce dépôt en est une copie datée.
+- `video-depuis-un-site` et `video-styles-et-heros` sont des copies datées de plugins de votre compte claude.ai, gardées pour leurs styles. Sept autres plugins du compte (`design-deslopifier`, `video-assets-comfyui`, `video-controles-qualite`, `video-lecteur-de-references`, `video-panorama-outils`, `video-sous-titres`, `video-voix-off`) ne sont plus copiés ici : Claude les charge depuis le compte. Pour les retrouver : `git checkout 541aebe -- skills/`.

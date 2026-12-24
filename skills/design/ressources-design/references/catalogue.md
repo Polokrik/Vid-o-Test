@@ -1,21 +1,19 @@
-# Catalogue des ressources
+# Catalogue des ressources externes
 
-Statut : `à tester` = ajouté d'après la description de l'utilisateur, jamais ouvert ni essayé ici. Licences et conditions : à vérifier sur chaque site.
+Pages publiques lues le 2026-12-24. « Lu » = page consultée, outil non essayé : la plupart demandent un compte. Prix et licences changent : revérifier avant usage commercial.
 
-| # | Nom | Catégorie | Lien | À quoi ça sert | Accès | Statut |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | UX Pilot Motion | motion | https://uxpilot.ai/motion-graphics-software | Décrire une pièce de motion ou coller un site, puis l'exporter en vidéo | Web | à tester |
-| 2 | Backgrounds Supply | backgrounds | https://backgrounds.supply/ | Fonds et dégradés pour une page, une app ou un fond d'écran | Web | à tester |
-| 3 | Forever Components | bibliothèque | https://forevercomponents.com/connect/ | Composants utilisables dans Claude, Claude Code, Cursor et Codex via un MCP | MCP, déclaré dans `.mcp.json` ; clé dans la variable `FOREVER_COMPONENTS_KEY` | configuré, non testé |
-| 4 | HorizonX | assets | https://horizonx.so/ | Fonds animés, textures, mockups à intégrer dans un projet d'agent | Web | à tester |
-| 5 | Inspora | inspiration | https://www.inspora.design/ | Exemples triés de sites, logos et icônes d'app comme références | Web | à tester |
-| 6 | Recraft | images IA | https://www.recraft.ai/ | Générer images, vecteurs et mockups dans un style fixé | Web (compte) | à tester |
-| 7 | Mobbin | référence UI | https://mobbin.com/ | Chercher de vrais écrans d'apps mobiles et web pour un layout | Web (compte) | à tester |
-| 8 | pen.dev | canevas de design | https://www.pen.dev/ | Concevoir avec un agent sur un canevas, puis renvoyer le résultat vers le code | Web | à tester |
-| 9 | Bencho | composants | https://bencho.dev/ | Essayer des blocs UI React live et les copier dans un projet | Web | à tester |
-| 10 | tegaki | animation de texte | https://tegaki.ink/ | Animer n'importe quelle police en écriture manuscrite (React, Svelte, Vue, Solid, Astro, CLI SVG) | npm `tegaki` | installé (voir `docs/tegaki.md`) |
+| Nom | Pour quoi | Lien | Branchement à Claude | État |
+| --- | --- | --- | --- | --- |
+| tegaki | Texte en écriture manuscrite animée | https://tegaki.ink/ | npm, CLI `npx tegaki` | **testé** : génère un SVG |
+| Backgrounds Supply | Fonds, dégradés, grain, trames ; outils en ligne dont boucles animées | https://backgrounds.supply/ | non trouvé | lu ; dégradés gratuits annoncés ; [licence](https://backgrounds.supply/license-agreement) |
+| UX Pilot Motion | Motion depuis une description ou un site, export MP4 ou GIF | https://uxpilot.ai/motion-graphics-software | non trouvé | lu ; début gratuit annoncé |
+| Forever Components | Composants web animés, source MIT | https://forevercomponents.com/ | MCP dans `.mcp.json` | **bloqué** : clé refusée (`AUTH_REQUIRED`) |
+| HorizonX | Shaders, textures, mockups, composants, assets de jeu | https://horizonx.so/ | MCP : `claude mcp add --transport http horizonx https://horizonx.so/api/mcp` | lu ; **abonnement requis** |
+| Bencho | Blocs React interactifs | https://bencho.dev/ | MCP : https://bencho.dev/mcp | lu ; conditions non lisibles sans navigateur |
+| Mobbin | 600 000 écrans d'apps réelles | https://mobbin.com/ | MCP : https://mobbin.com/mcp | lu ; MCP **réservé aux offres Pro et Team** |
+| pen.dev | Canevas de design relié au code | https://www.pen.dev/ | MCP local, avec l'appli de bureau ou l'IDE ouverts | lu |
+| Recraft | Images, vecteurs, mockups par IA | https://www.recraft.ai/ | API et MCP annoncés | lu ; **les images de l'offre gratuite appartiennent à Recraft** |
+| Inspora | Références de sites, logos, icônes | https://www.inspora.design/ | non trouvé | lu ; inspiration seulement |
 
-## Notes
-
-- **Forever Components** : serveur `https://forevercomponents.com/mcp`, en-tête `Authorization: Bearer <clé>`. La clé n'est jamais écrite dans le repo : définir `FOREVER_COMPONENTS_KEY` (en local : variable d'environnement ; dans le cloud : variable de l'environnement). Outils : `search_components`, `get_component`, `get_component_code` (consomme le quota), `list_categories`. Quota compte gratuit : 3 designs copiés par jour ; membres : 20.
-- Les descriptions viennent de l'utilisateur, pas d'une lecture des sites.
+## Forever Components
+Définir `FOREVER_COMPONENTS_KEY` dans l'environnement ; ne jamais écrire la clé dans le repo. Quota gratuit : 3 designs copiés par jour (membres : 20).

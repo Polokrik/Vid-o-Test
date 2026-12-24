@@ -12,7 +12,8 @@ Ce skill est un index : il dit **quelle ressource ouvrir pour quel besoin**. Le 
 1. Identifier le besoin : fond, composant, inspiration, image, animation, vidéo, maquette, canevas.
 2. Lire le tableau « Besoin → ressource » ci-dessous, puis la fiche correspondante dans `references/catalogue.md`.
 3. Si la ressource a un MCP ou un paquet npm installé, l'utiliser directement. Sinon, donner le lien à l'utilisateur et dire ce qu'il doit y faire : ne pas inventer le contenu du site.
-4. Ne jamais copier un asset ou un composant sans vérifier sa licence sur le site d'origine (colonne « Licence » du catalogue : à compléter).
+4. Ne jamais copier un asset ou un composant sans vérifier sa licence sur le site d'origine.
+5. Pour un style visuel (et non un outil), consulter `IDENTITES.md` à la racine du dépôt Vid-o-Test.
 
 ## Besoin → ressource
 
@@ -31,4 +32,4 @@ Ce skill est un index : il dit **quelle ressource ouvrir pour quel besoin**. Le 
 
 ## Ajouter une ressource
 
-Ajouter une fiche à `references/catalogue.md` (nom, lien, catégorie, à quoi ça sert, accès : lien / MCP / npm, licence, statut) et une ligne au tableau ci-dessus. Statuts : `à tester`, `testé`, `installé`.
+Ajouter une ligne à `references/catalogue.md` et au tableau ci-dessus. État : `lu`, `testé` ou `bloqué`, jamais `testé` sans essai réel.

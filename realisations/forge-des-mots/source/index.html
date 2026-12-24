@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr" data-om-signature="off" data-composition-variables='[
+ {"id":"url","type":"string","label":"Adresse","default":"polokrik.github.io/Clicker"},
+ {"id":"tagline","type":"string","label":"Phrase de fin","default":"Ta forge est prête."}]'>
+<head><meta charset="utf-8"><title>La Forge des Mots</title>
+<script src="vendor/gsap.min.js"></script><script src="vendor/om.js"></script>
+<style>
+@font-face{font-family:Cinzel;src:url(assets/fonts/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Cinzel;src:url(assets/fonts/cinzel-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Plex;src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(assets/fonts/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b0e14}
+#film{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0e14;color:#fff;font-family:Plex;font-weight:500}
+#cam,.sc,canvas{position:absolute;inset:0}.sc{visibility:hidden;overflow:hidden}
+.a{position:absolute}.c{left:0;width:1080px;text-align:center}
+.cz{font-family:Cinzel;font-weight:900;line-height:1}
+.gold{color:#ffd166}
+.hot{background:linear-gradient(180deg,#fff6d0 8%,#ffd166 38%,#ff7a2b 72%,#d93d12 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.iron{color:#3b4254}
+.mine{width:1280px;height:1920px;left:-100px;top:0}
+img{display:block}
+/* cristaux */
+.cr{width:430px;height:210px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:58px;color:#2a0d02}
+.cr svg{position:absolute;inset:0;width:100%;height:100%}.cr span{position:relative}
+/* quiz */
+.card{left:54px;width:972px;box-sizing:border-box;border-radius:44px;padding:56px;background:#141a26;border:3px solid #263044}
+.opt{box-sizing:border-box;height:136px;margin-top:26px;border-radius:28px;border:3px solid #2c374d;background:#1b2332;font-size:54px;display:flex;align-items:center;padding:0 40px;position:relative;overflow:hidden}
+.opt i{position:absolute;inset:0;background:linear-gradient(90deg,#ff6b35,#ffb347);opacity:0}.opt span{position:relative}
+.row{left:60px;width:960px;height:250px;border-radius:36px;background:#141a26;border:3px solid #263044}
+.row b{position:absolute;left:340px;top:82px;font-size:62px}.row em{position:absolute;left:340px;top:134px;font-style:normal;font-size:42px;color:#aeb7c9}
+.row img{position:absolute;left:44px;top:-6px;width:250px}
+.chip{display:inline-block;padding:16px 34px;border-radius:60px;background:#1a0b04;color:#ffd166;font-weight:700;font-size:46px;margin:10px 8px}
+</style></head><body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="29.6" data-track-index="8" data-volume="1"></audio>
+<div id="cam">
+
+<section class="sc" id="s1" style="visibility:visible">
+  <div class="a" style="inset:0;background:radial-gradient(900px 900px at 50% 78%,#7a2a0a,#2a1008 55%,#0b0e14 100%)"></div>
+  <div class="a c cz" style="top:150px;font-size:330px" data-om-id="un"><span id="un0" class="iron">UN</span></div>
+  <div class="a c cz hot" id="un1" style="top:150px;font-size:330px">UN</div>
+  <div class="a c" style="top:478px;font-size:64px;color:#e9c9a8">ou</div>
+  <div class="a c cz" style="top:560px;font-size:330px"><span class="iron">UNE</span></div>
+  <div class="a c cz hot" id="une1" style="top:560px;font-size:330px">UNE</div>
+  <div class="a c" id="pb" data-om-id="probleme" style="top:900px;font-size:150px;font-weight:700;line-height:1.1">problème&nbsp;?</div>
+  <img class="a" id="m1" data-om-id="mineur" src="assets/img_miner_oops.webp" style="width:760px;left:160px;top:1070px">
+</section>
+
+<section class="sc" id="s2">
+  <img class="a mine" id="mine2" src="assets/img_forge_hero.webp">
+  <div class="a" style="inset:0;background:linear-gradient(180deg,#0b0e1400 45%,#0b0e14e8 74%)"></div>
+  <div id="crs"></div>
+  <div class="a c" id="t2a" style="top:1375px;font-size:84px;font-weight:700">Le français est plein de</div>
+  <div class="a c cz hot" id="t2b" data-om-id="pieges" style="top:1540px;font-size:250px">pièges</div>
+</section>
+
+<section class="sc" id="s3">
+  <div class="a" id="bg3" style="inset:0;background:radial-gradient(800px 800px at 50% 52%,#a83a0c,#3a1408 60%,#120a0c 100%)"></div>
+  <div class="a c" id="t3a" style="top:250px;font-size:110px;font-weight:700">Chaque piège</div>
+  <div class="a c" id="t3b" style="top:385px;font-size:110px;font-weight:700">devient</div>
+  <div class="a cr" id="big" style="left:140px;top:760px;width:800px;height:420px;font-size:104px"></div>
+  <img class="a" id="ing3" data-om-id="lingot" src="assets/img_ingot.webp" style="width:980px;left:50px;top:560px">
+  <div class="a c cz hot" id="t3c" style="top:1490px;font-size:176px">un lingot</div>
+</section>
+
+<section class="sc" id="s4" style="background:#0b0e14">
+  <div class="a cz gold" style="left:60px;top:150px;font-size:50px;font-weight:700;letter-spacing:4px">LA FORGE DES MOTS</div>
+  <div class="a gold" style="right:60px;top:146px;font-size:56px;font-weight:700"><svg width="40" height="40" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10" fill="#ffd166"/></svg> <span id="pts">0</span></div>
+  <div class="a cz gold" id="act" style="left:0;width:1080px;text-align:center;top:300px;font-size:120px"></div>
+  <div class="a card" id="q" data-om-id="question" style="top:520px">
+    <div style="font-size:36px;letter-spacing:4px;color:#aeb7c9">QUELLE FORME COMPLÈTE LA PHRASE ?</div>
+    <div style="font-size:64px;font-weight:700;line-height:1.3;margin:26px 0 34px">Il y a <span id="blank" style="display:inline-block;width:390px;text-align:center;border-bottom:8px solid #ff6b35;height:80px;vertical-align:bottom"><span id="fill" class="gold">un problème</span></span><br>avec ma réservation.</div>
+    <div class="opt"><span>une problème</span></div><div class="opt"><span>la problème</span></div>
+    <div class="opt" id="ok"><i></i><span>un problème</span></div><div class="opt"><span>des problème</span></div>
+  </div>
+  <div class="a card" id="win" data-om-id="bien-frappe" style="top:480px;height:1180px;background:#12240f;border-color:#3f7a35;text-align:center">
+    <img id="m4" src="assets/img_miner_happy.webp" style="width:500px;margin:-40px auto 0">
+    <div class="cz" style="font-size:112px;margin-top:0">Bien frappé !</div>
+    <div class="gold" style="font-size:110px;font-weight:700;margin-top:20px">+4 <svg width="70" height="70" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10" fill="#ffd166"/></svg></div>
+  </div>
+  <img class="a" id="ing4" src="assets/img_ingot.webp" style="width:760px;left:160px;top:1150px">
+</section>
+
+<section class="sc" id="s5" style="background:#0b0e14">
+  <div id="three" class="a" style="inset:0;background:#ff6b35;color:#1a0b04">
+    <div class="a c cz" id="n3" data-om-id="trois" style="top:430px;font-size:900px">3</div>
+    <div class="a c" id="n3t" style="top:1330px;font-size:120px;font-weight:700;line-height:1.1">minutes<br>par leçon</div></div>
+  <div id="rack" class="a" style="inset:0;background:#0b0e14">
+    <div class="a c cz gold" style="top:210px;font-size:110px">Le râtelier</div>
+    <div class="a row" id="r1" style="top:430px"><img src="assets/img_ingot.webp" style="filter:hue-rotate(75deg) brightness(.85)"><b style="color:#7bc86c">Solide</b></div>
+    <div class="a row" id="r2" style="top:720px"><div id="r2i"><img src="assets/img_ingot.webp"></div><b class="gold">Fragile</b></div>
+    <div class="a row" id="r3" style="top:1010px"><img src="assets/img_ingot.webp" style="filter:hue-rotate(-24deg) saturate(1.25) brightness(.82)"><b style="color:#ff6b6e;top:52px">À re-forger</b><em>maintenant</em></div>
+    <div class="a" id="fire" style="left:0;top:1300px;width:1080px;height:620px;background:radial-gradient(900px 560px at 50% 100%,#fff0b8,#ffb347 28%,#ff6b35 52%,#ff6b3500 100%)"></div>
+    <img class="a" id="fly" src="assets/img_ingot.webp" style="width:250px;left:107px;top:717px">
+    <div class="a c cz" id="t5" style="top:1690px;font-size:150px;color:#2a0d02">au feu !</div>
+  </div>
+</section>
+
+<section class="sc" id="s6">
+  <div class="a" id="p1" style="inset:0;background:#ffd166;color:#1a0b04">
+    <div class="a c" style="top:240px;font-size:104px;font-weight:700">Le français</div>
+    <div class="a c" id="j6" style="top:370px;font-size:70px">jusqu’au niveau</div>
+    <div class="a c cz" id="b2" data-om-id="b2" style="top:490px;font-size:640px;letter-spacing:-20px">B2</div>
+    <div class="a c" id="chips" style="top:1260px;left:90px;width:900px"><span class="chip">Lire</span><span class="chip">Écouter</span><span class="chip">Écrire</span><span class="chip">Parler</span></div><img class="a" id="m6a" src="assets/img_miner_happy.webp" style="width:560px;left:260px;top:1410px"></div>
+  <div class="a" id="p2" style="inset:0;background:#2552d0">
+    <div class="a c" style="top:240px;font-size:104px;font-weight:700">L’examen civique</div>
+    <div class="a c cz" id="n14" data-om-id="quatorze" style="top:470px;font-size:720px;letter-spacing:-20px">14</div>
+    <div class="a c" id="t14" style="top:1240px;font-size:104px;font-weight:700">notions officielles</div>
+    <div class="a c" id="t14b" style="top:1385px;font-size:50px;color:#dfe8ff">et des examens blancs de 40 questions</div><img class="a" id="m6b" src="assets/img_miner_idle.webp" style="width:560px;left:260px;top:1490px"></div>
+</section>
+
+<section class="sc" id="s7">
+  <img class="a mine" id="mine7" src="assets/img_forge_hero.webp">
+  <div class="a" style="inset:0;background:linear-gradient(180deg,#0b0e14f5 0%,#0b0e14e0 30%,#0b0e1400 52%,#0b0e14ee 84%)"></div>
+  <div class="a c cz hot" id="n7" data-om-id="titre" style="top:190px;font-size:186px;line-height:1.02">La Forge<br>des Mots</div>
+  <img class="a" id="m7" src="assets/img_miner_idle.webp" style="width:620px;left:230px;top:640px">
+  <div class="a c" id="t7" data-om-id="tagline" data-var-text="tagline" style="top:1530px;font-size:84px;font-weight:700"></div>
+  <div class="a c" id="u7"><span data-om-id="url" data-var-text="url" style="position:absolute;top:1660px;left:130px;width:820px;box-sizing:border-box;padding:26px 0;border-radius:32px;background:#ff6b35;color:#1a0b04;font-size:54px;font-weight:700"></span></div>
+</section>
+</div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div class="a" id="flash" style="inset:0;background:#fff3cf;opacity:0"></div>
+</div>
+
+<script type="text/vnd.abc" id="om-score">
+X:1
+T:La Forge des Mots
+M:4/4
+L:1/8
+Q:1/4=120
+K:Dm
+V:PZ inst=pizz gain=0.75
+!mf! D2 z F A2 z2 | D2 z F A G F E | D2 z F A2 d2 | !crescendo(! D D F F A A ^c c !crescendo)! | !f! D2 A,F D2 A,F | B,2 FD B,2 FD | C2 GE C2 GE | !mf! D2 z F A2 z2 | B,2 z D F2 z2 | !f! F2 cA F2 cA | C2 GE C2 GE | B,2 FD C2 GE | !ff! D2 A,F D2 A,F | B,2 FD C2 GE | D2 z2 D,2 z2 |
+V:LS inst=lowstr gain=0.7
+!mf! D,4 z4 | D,2 D,2 z4 | D,2 D,2 D,2 D,2 | !crescendo(! D,D,D,D, A,,A,,A,,A,, !crescendo)! | !f! D,D, z D, D,D, z D, | B,,B,, z B,, B,,B,, z B,, | C,C, z C, C,C, z C, | !mf! D,4 z4 | B,,4 z4 | !f! F,F, z F, F,F, z F, | C,C, z C, C,C, z C, | B,,B,, z B,, C,C, z C, | !ff! D,D, z D, D,D, z D, | B,,B,, z B,, C,C, z C, | D,8 |
+V:ME inst=violin role=melody gain=0.6
+z8 | z8 | z8 | z8 | !f! d2 f2 a2 g f | f2 d2 B2 d2 | e2 g2 c'2 b g | a4 z4 | z8 | !f! c'2 a2 f2 a c' | b2 g2 e2 g2 | f2 d2 e2 g2 | !ff! d2 f2 a2 g f | f2 b2 g2 c'2 | d'8 |
+V:HN inst=horn gain=0.5
+z8 | z8 | z8 | z8 | !mf! [DFA]8 | [B,DF]8 | [CEG]8 | [DFA]4 z4 | z8 | [FAc]8 | [CEG]8 | [B,DF]4 [CEG]4 | !ff! [DFA]8 | [B,DF]4 [CEG]4 | [DFA]8 |
+V:DR inst=drums kit=folk gain=0.9
+!mf! C,,2 z2 z4 | C,,2 z2 C,,2 z2 | C,,2 D,,2 C,,2 D,,2 | C,,C,,D,,D,, D,,D,,D,,D,, | !f! C,,2 D,,C,, C,,C,, D,,2 | C,,2 D,,C,, C,,C,, D,,2 | C,,2 D,,C,, C,,C,, D,,D,, | C,,2 z2 z4 | C,,2 z2 C,,2 z2 | !f! C,,2 D,,C,, C,,C,, D,,2 | C,,2 D,,C,, C,,C,, D,,2 | C,,2 D,,C,, D,,D,,D,,D,, | !ff! C,,2 D,,C,, C,,C,, D,,2 | C,,2 D,,C,, C,,C,, D,,2 | C,,2 z2 z4 |
+</script>
+<script>
+const $=s=>document.querySelector(s),END=29.6;
+const shape=(seed)=>{const p=[[4,38],[22,6],[60,0],[92,14],[100,55],[80,94],[34,100],[8,80]].map(([x,y],i)=>[x+((seed*7+i*5)%7-3)*.7,y+((seed*3+i*11)%7-3)]).map(([x,y])=>[Math.min(100,Math.max(0,x)),Math.min(100,Math.max(0,y))]);
+ return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${p.join(' ')}" fill="#ff9a2e"/><polygon points="${[p[0],p[1],p[2],[48,40]].join(' ')}" fill="#ffd98a"/><polygon points="${[p[2],p[3],p[4],[48,40]].join(' ')}" fill="#ffc04d"/><polygon points="${[p[5],p[6],p[7],[48,40]].join(' ')}" fill="#f47a1c"/></svg>`};
+const W=[['__ image',60,170,-7],['__ voyage',600,280,6],['__ plage',110,520,5],['__ garage',590,640,-6],['__ incendie',60,890,-4],['__ page',580,1010,7]];
+$('#crs').innerHTML=W.map((w,i)=>`<div class="a cr k" style="left:${w[1]}px;top:${w[2]}px">${shape(i+1)}<span>${w[0]}</span></div>`).join('');
+$('#big').innerHTML=shape(3)+'<span>un ou une&nbsp;?</span>';
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
+const show=(id,a,b)=>{tl.set('#'+id,{visibility:'visible'},a);if(b)tl.set('#'+id,{visibility:'hidden'},b)};
+const bursts=[],shakes=[];
+const hit=(t,x,y,n=70,k=22)=>{bursts.push({t,x,y,n});shakes.push({t,k});tl.fromTo('#flash',{opacity:.55},{opacity:0,duration:.22,ease:'power2.out',immediateRender:false},t)};
+// 1 accroche
+tl.addLabel('scene:accroche',0);tl.set('#s1',{visibility:'hidden'},3);
+tl.fromTo('#un1',{opacity:0},{opacity:1,duration:.12},.4).to('#un1',{opacity:0,duration:.25},1.05)
+ .fromTo('#une1',{opacity:0},{opacity:1,duration:.12},1.19)
+ .fromTo('#pb',{scale:1},{scale:1.1,duration:.12,yoyo:true,repeat:1},.55).fromTo('#pb',{scale:1},{scale:1.1,duration:.12,yoyo:true,repeat:1,immediateRender:false},1.35)
+ .fromTo('#m1',{y:60,rotation:-3},{y:0,rotation:2,duration:1.1,ease:'sine.inOut'},0).to('#m1',{rotation:-3,duration:.9,ease:'sine.inOut'},1.1)
+ .to('#un1',{opacity:1,duration:.1},2.0).to('#s1',{scale:1.7,duration:1,ease:'power3.in',transformOrigin:'50% 50%'},2);
+OM.sfx('stamp',.4);OM.sfx('stamp',1.19);OM.sfx('whoosh',2.95);
+// 2 pièges
+tl.addLabel('scene:pieges',3);show('s2',3,6);
+tl.fromTo('#mine2',{scale:1.02,transformOrigin:'42% 38%'},{scale:1.35,duration:3,ease:'none'},3);
+W.forEach((w,i)=>{const t=3.1+i*.2;tl.fromTo('#crs .k:nth-child('+(i+1)+')',{scale:0,rotation:w[3]*6},{scale:1,rotation:w[3],duration:.4,ease:'back.out(1.8)'},t);tl.to('#crs .k:nth-child('+(i+1)+')',{y:i%2?-22:22,rotation:-w[3]*.6,duration:1.7,ease:'sine.inOut'},t+.4);OM.sfx('pop',t+.08,{note:i,gain:.6})});
+tl.fromTo('#t2a',{y:60,opacity:0},{y:0,opacity:1,duration:.35},3.25).fromTo('#t2b',{scale:2.2,opacity:0},{scale:1,opacity:1,duration:.22,ease:'power4.in'},4.06);
+hit(4.28,540,1640,60,18);OM.sfx('thud',4.28);
+tl.to('#s2',{scale:1.5,duration:.4,ease:'power3.in'},5.6);OM.sfx('whip',5.98);
+// 3 lingot
+tl.addLabel('scene:lingot',6);show('s3',6,9);
+tl.fromTo('#big',{scale:.4,rotation:-14},{scale:1,rotation:-4,duration:.45,ease:'back.out(1.6)'},6)
+ .fromTo('#t3a',{y:50,opacity:0},{y:0,opacity:1,duration:.3},6.85).fromTo('#t3b',{y:50,opacity:0},{y:0,opacity:1,duration:.3},7.45);
+for(let i=0;i<14;i++)tl.to('#big',{x:(i%2?1:-1)*(3+i*1.3),duration:.09,ease:'none'},6.7+i*.09);
+tl.set('#big',{visibility:'hidden'},8).fromTo('#ing3',{y:-1500,rotation:-25,scale:1.2},{y:0,rotation:0,scale:1,duration:.3,ease:'power4.in'},7.7)
+ .fromTo('#ing3',{scaleY:.8,scaleX:1.12},{scaleY:1,scaleX:1,duration:.5,ease:'elastic.out(1,.4)',immediateRender:false},8)
+ .fromTo('#t3c',{scale:1.8,opacity:0},{scale:1,opacity:1,duration:.2,ease:'power4.in'},7.86).to('#ing3',{y:-24,duration:.8,ease:'sine.inOut'},8.45);
+hit(8,540,1060,130,38);OM.sfx('impact',8);OM.sfx('ding',8.04,{gain:.8});OM.sfx('riser',7.95,{dur:1.6,gain:.5});
+// 4 quiz
+tl.addLabel('scene:quiz',9);show('s4',9,14);
+tl.fromTo('#q',{y:1400},{y:0,duration:.5,ease:'back.out(1.1)'},9).set('#win',{visibility:'hidden'},0).set('#ing4',{visibility:'hidden'},0).set('#fill',{opacity:0},0);OM.sfx('whoosh',9.12);
+const act=(s,t)=>{tl.set('#act',{textContent:s},t).fromTo('#act',{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.18,immediateRender:false},t)};
+act('Tu réponds.',9.7);act('Tu frappes.',11.05);act('Tu forges.',12.4);
+tl.to('#ok',{scale:.95,duration:.08},9.92).to('#ok',{scale:1.04,duration:.2,ease:'back.out(3)'},10).to('#ok i',{opacity:1,duration:.1},9.98).set('#ok span',{color:'#1a0b04'},9.98)
+ .fromTo('#fill',{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.25,immediateRender:false},10.1);OM.sfx('click',9.96);OM.sfx('pop',10.15,{note:3});
+tl.to('#q',{scale:.96,duration:.4,ease:'power2.in'},10.8).set('#q',{visibility:'hidden'},11.2).set('#win',{visibility:'inherit'},11.2)
+ .fromTo('#win',{scale:1.14},{scale:1,duration:.45,ease:'elastic.out(1,.5)',immediateRender:false},11.2)
+ .fromTo('#m4',{y:0},{y:-46,duration:.24,yoyo:true,repeat:3,ease:'power2.out',immediateRender:false},11.5).set('#pts',{textContent:'4'},11.6);
+hit(11.2,540,900,110,30);OM.sfx('impact',11.2,{gain:.8});OM.sfx('ding',11.24,{note:2});OM.sfx('sparkle',11.6);
+tl.set('#ing4',{visibility:'inherit'},12.35).fromTo('#ing4',{y:1000,rotation:30},{y:-20,rotation:0,duration:.4,ease:'back.out(1.5)',immediateRender:false},12.35).to('#ing4',{y:10,duration:.7,ease:'sine.inOut'},12.8);
+hit(12.6,540,1500,70,14);OM.sfx('thud',12.6);OM.sfx('ding',12.62,{note:4});
+// 5 mémoire
+tl.addLabel('scene:memoire',14);show('s5',14,18.5);
+tl.fromTo('#n3',{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.26,ease:'power4.in'},14.04).to('#n3',{scale:1.06,duration:1.5,ease:'none'},14.3).fromTo('#n3t',{y:70,opacity:0},{y:0,opacity:1,duration:.3},14.5);
+shakes.push({t:14.3,k:20});OM.sfx('thud',14.3);
+tl.set('#rack',{visibility:'hidden'},0).set('#rack',{visibility:'inherit'},15.85).fromTo('#rack',{yPercent:100},{yPercent:0,duration:.35,ease:'power4.out',immediateRender:false},15.85);OM.sfx('whoosh',15.95);
+['#r1','#r2','#r3'].forEach((r,i)=>{tl.fromTo(r,{x:-1100},{x:0,duration:.35,ease:'back.out(1.1)'},16.0+i*.12);OM.sfx('tick',16.2+i*.12)});
+tl.set('#fly',{visibility:'hidden'},0).set('#fly',{visibility:'inherit'},16.75).set('#r2i',{visibility:'hidden'},16.75).to('#r2',{scale:1.05,duration:.15,yoyo:true,repeat:1},16.75)
+ .to('#fly',{keyframes:{x:[0,250,308],y:[0,-160,850],scale:[1,1.7,1.5],rotation:[0,60,200]},duration:.78,ease:'power1.in'},16.75)
+ .set('#fly',{visibility:'hidden'},17.53).fromTo('#t5',{scale:0,y:0},{scale:1,duration:.35,ease:'back.out(2)'},17.53).fromTo('#fire',{scaleY:.85,transformOrigin:'50% 100%'},{scaleY:1.18,duration:.3,ease:'back.out(3)'},17.53);
+hit(17.53,540,1640,110,24);OM.sfx('impact',17.53,{gain:.6});
+// 6 contenu
+tl.addLabel('scene:contenu',18.5);show('s6',18.5,24);
+tl.fromTo('#p1',{xPercent:100},{xPercent:0,duration:.3,ease:'power4.out'},18.5).fromTo('#j6',{opacity:0},{opacity:1,duration:.25},19.8).fromTo('#b2',{scale:2,opacity:0},{scale:1,opacity:1,duration:.2,ease:'power4.in'},20.2).to('#b2',{scale:1.05,duration:1.2,ease:'none'},20.45)
+ .fromTo('#chips .chip',{scale:0},{scale:1,duration:.3,stagger:.12,ease:'back.out(2)'},19);
+tl.fromTo('#m6a',{y:600},{y:0,duration:.45,ease:'back.out(1.4)'},18.7).to('#m6a',{y:-50,duration:.2,yoyo:true,repeat:3,ease:'power2.out'},20.42).fromTo('#m6b',{y:600},{y:0,duration:.45,ease:'back.out(1.4)'},22.3);OM.sfx('whip',18.55);[0,1,2,3].forEach(i=>OM.sfx('pop',19.06+i*.12,{note:i,gain:.6}));shakes.push({t:20.4,k:26});OM.sfx('thud',20.4);
+tl.fromTo('#p2',{yPercent:100},{yPercent:0,duration:.35,ease:'power4.out'},21.4).fromTo('#n14',{scale:1.9,opacity:0},{scale:1,opacity:1,duration:.2,ease:'power4.in'},21.62).to('#n14',{scale:1.05,duration:2,ease:'none'},21.85)
+ .fromTo('#t14',{y:60,opacity:0},{y:0,opacity:1,duration:.3},22.2).fromTo('#t14b',{y:40,opacity:0},{y:0,opacity:1,duration:.3},22.9);
+OM.sfx('whoosh',21.45);shakes.push({t:21.82,k:26});OM.sfx('stamp',21.82);OM.sfx('riser',23.98,{dur:1.2,gain:.5});
+// 7 fin
+tl.addLabel('scene:fin',24);show('s7',24);
+tl.fromTo('#mine7',{scale:1.3,transformOrigin:'50% 45%'},{scale:1.05,duration:5.6,ease:'power2.out'},24)
+ .fromTo('#n7',{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.24,ease:'power4.in'},24.45)
+ .fromTo('#m7',{y:1300},{y:0,duration:.55,ease:'back.out(1.2)'},24.0).to('#m7',{y:-14,duration:.5,yoyo:true,repeat:7,ease:'sine.inOut'},25.2)
+ .fromTo('#t7',{y:50,opacity:0},{y:0,opacity:1,duration:.3},26.1).fromTo('#u7',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.4,ease:'back.out(2)',transformOrigin:'540px 1710px'},26.8);
+hit(24.69,540,400,120,28);OM.sfx('impact',24.69);OM.sfx('chime',26.85);
+tl.to({}, {duration:.01}, END-.01);
+// étincelles : pure fonction du temps
+const R=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)},g=$('#fx').getContext('2d');
+OM.clock(tl,t=>{g.clearRect(0,0,1080,1920);g.globalCompositeOperation='lighter';
+ const dark=!(t>=14&&t<15.95)&&!(t>=18.5&&t<24);
+ if(dark)for(let i=0;i<46;i++){const s=70+R(i,1)*150,y=1960-((t*s+R(i,2)*2000)%2000),x=R(i,3)*1080+Math.sin(t*1.3+i)*40;g.fillStyle=`rgba(255,${130+R(i,4)*90|0},50,${.25+.5*R(i,5)})`;g.beginPath();g.arc(x,y,2+R(i,6)*5,0,7);g.fill()}
+ bursts.forEach((b,k)=>{const d=t-b.t;if(d<0||d>1.3)return;for(let i=0;i<b.n;i++){const L=.45+R(i,k+9)*.85;if(d>L)continue;const a=R(i,k+20)*6.283,v=500+R(i,k+31)*1500,f=u=>[b.x+Math.cos(a)*v*(1-Math.exp(-3*u))/3*1.5,b.y+Math.sin(a)*v*(1-Math.exp(-3*u))/3*1.5+900*u*u];const p=f(d),q=f(Math.max(0,d-.035));g.strokeStyle=`rgba(255,${240-150*d/L|0},${150-140*d/L|0},${1-d/L})`;g.lineWidth=3+R(i,k+44)*7;g.lineCap='round';g.beginPath();g.moveTo(...q);g.lineTo(...p);g.stroke()}});
+ $('#film').style.background=t>=14&&t<15.95?'#ff6b35':t>=18.55&&t<21.6?'#ffd166':t>=21.6&&t<24?'#2552d0':'#0b0e14';let x=0,y=0;shakes.forEach(s=>{const d=t-s.t;if(d>=0&&d<.45){const e=s.k*Math.exp(-9*d);x+=e*Math.sin(d*95);y+=e*Math.cos(d*80)}});$('#cam').style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
+},END);
+window.__timelines['film']=tl;
+</script></body></html>
