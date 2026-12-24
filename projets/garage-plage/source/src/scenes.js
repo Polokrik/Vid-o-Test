@@ -195,16 +195,16 @@ function flammes(y) {
 function scForge() {
   const T = 13;
   fond('ffond', P.ink, M.etoiles('rgba(255,201,60,0.55)', 13, 90));
-  ctx.save(); ctx.translate(540, 1150); ctx.rotate(-TT * 0.08); for (let i = 0; i < 12; i++) poser(papier('fray' + (i % 2), [[0, -6], [1400, -150], [1400, 150], [0, 6]], i % 2 ? '#2a2350' : '#3a1c4e', { pat: i % 2 ? M.pois('rgba(255,79,135,0.22)', 9, 46) : M.rayures('rgba(255,154,27,0.12)', 12, 40) }), 0, 0, { r: i / 12 * TAU, px: 0, py: 0, z: 4, j: 0, k: 'fr' + i }); ctx.restore();
+  ctx.save(); ctx.translate(540, 940); ctx.rotate(-TT * 0.08); for (let i = 0; i < 12; i++) poser(papier('fray' + (i % 2), [[0, -6], [1400, -150], [1400, 150], [0, 6]], i % 2 ? '#2a2350' : '#3a1c4e', { pat: i % 2 ? M.pois('rgba(255,79,135,0.22)', 9, 46) : M.rayures('rgba(255,154,27,0.12)', 12, 40) }), 0, 0, { r: i / 12 * TAU, px: 0, py: 0, z: 4, j: 0, k: 'fr' + i }); ctx.restore();
   const u = EZ.back(ev(T + 0.12, 0.45));
-  poser(papier('frond', () => { const A = []; for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r = i % 2 ? 330 : 378; A.push([Math.cos(a) * r, Math.sin(a) * r]); } return A; }, P.corail, { pat: M.cercles(P.jaune, 20, 62) }), 540, 1090, { s: u, r: TT * 0.2, px: 0, py: 0, z: 16 });
-  mot('LA FORGE', 540 - largeurMot('LA FORGE', 146) / 2, 410, 146, { fill: [P.jaune, P.jauneP, P.ambre], pat: [M.pois(P.ambre, 7, 30), M.chevrons(P.ambre, 8, 30, 22), M.rayures(P.jaune, 10, 28, 0.6)], liseret: '#8f1244', t0: Q.forge - 0.12, pas: 0.04, z: 16 });
-  mot('DES MOTS', 540 - largeurMot('DES MOTS', 146) / 2, 596, 146, { fill: [P.blanc, P.roseP, P.ciel], pat: [M.rayures(P.ciel, 10, 30, 0.5), M.pois(P.rose, 8, 30), M.damier(P.blanc, 24), M.ecailles(P.roseP, P.blanc, 20, P.rose)], liseret: P.nuit, t0: Q.forge + 0.24, pas: 0.04, z: 16 });
+  poser(papier('frond', () => { const A = []; for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r = i % 2 ? 330 : 378; A.push([Math.cos(a) * r, Math.sin(a) * r]); } return A; }, P.corail, { pat: M.cercles(P.jaune, 20, 62) }), 540, 900, { s: u, r: TT * 0.2, px: 0, py: 0, z: 16 });
+  mot('LA FORGE', 540 - largeurMot('LA FORGE', 146) / 2, 352, 146, { fill: [P.jaune, P.jauneP, P.ambre], pat: [M.pois(P.ambre, 7, 30), M.chevrons(P.ambre, 8, 30, 22), M.rayures(P.jaune, 10, 28, 0.6)], liseret: '#8f1244', t0: Q.forge - 0.12, pas: 0.04, z: 16 });
+  mot('DES MOTS', 540 - largeurMot('DES MOTS', 146) / 2, 534, 146, { fill: [P.blanc, P.roseP, P.ciel], pat: [M.rayures(P.ciel, 10, 30, 0.5), M.pois(P.rose, 8, 30), M.damier(P.blanc, 24), M.ecailles(P.roseP, P.blanc, 20, P.rose)], liseret: P.nuit, t0: Q.forge + 0.24, pas: 0.04, z: 16 });
   const m = EZ.back(ev(T + 0.2, 0.42)), saut = TT > Q.go ? Math.abs(Math.sin((TT - Q.go) * 7.5)) * 34 * Math.max(0.25, 1 - (TT - Q.go) * 0.5) : 0;
-  poser(vignette('mine', 'img_miner_happy.webp', 660), 540, 1090 + (1 - m) * 1100 - saut, { r: osc(0.03, 6), z: 24, px: 0, py: 300 });
-  flammes(lerp(-420, 1500, EZ.io(ev(T, 0.45))));
+  poser(vignette('mine', 'img_miner_happy.webp', 660), 540, 896 + (1 - m) * 1300 - saut, { r: osc(0.03, 6), z: 24, px: 0, py: 300 });
+  flammes(lerp(-420, 1330, EZ.io(ev(T, 0.45))));
   for (let i = 0; i < 26; i++) { const R = RNG('etin', i), v = R.r(170, 420), y = 1960 - mod(TT * v + R.r(0, 2000), 2000), s = R.r(9, 22); poser(papier('etin' + (i % 3), [[0, -1], [0.6, 0], [0, 1], [-0.6, 0]].map(([a, b]) => [a * 20, b * 20]), [P.jaune, P.corail, P.jauneP][i % 3]), R.r(30, 1050) + Math.sin(TT * 2 + i) * 26, y, { s: s / 20, r: TT * R.n(4), z: 3, k: 'e' + i }); }
-  [[190, 1290, -0.35, 13.55], [896, 1310, 0.3, 13.7]].forEach(([x, y, r, t], i) => { const q = EZ.back(ev(t, 0.3)); if (TT >= t) poser(vignette('ling', 'img_ingot.webp', 150, 11), x, y - (1 - q) * 300, { r: r + osc(0.05, 4, i), z: 18, k: 'ling' + i }); });
-  const g = popS(Q.go - 0.04); if (g > 0) bande("Allez, c'est parti !", 540, 1500, 104, { fill: P.jaune, s: g, r: -0.035 + osc(0.008, 8), bord: 'dechire', z: 26, pat: M.rayures('rgba(245,154,27,0.35)', 16, 44, 0.5) });
-  const w = popS(Q.go + 0.35); if (w > 0) bande('polokrik.github.io/Clicker', 540, 1668, 54, { fill: P.ink, c: P.blanc, s: w, r: 0.012, z: 18 });
+  [[180, 1090, -0.35, 13.55], [900, 1106, 0.3, 13.7]].forEach(([x, y, r, t], i) => { const q = EZ.back(ev(t, 0.3)); if (TT >= t) poser(vignette('ling', 'img_ingot.webp', 150, 11), x, y - (1 - q) * 300, { r: r + osc(0.05, 4, i), z: 18, k: 'ling' + i }); });
+  const g = popS(Q.go - 0.04); if (g > 0) bande("Allez, c'est parti !", 540, 1296, 104, { fill: P.jaune, s: g, r: -0.035 + osc(0.008, 8), bord: 'dechire', z: 26, pat: M.rayures('rgba(245,154,27,0.35)', 16, 44, 0.5) });
+  const w = popS(Q.go + 0.35); if (w > 0) bande('polokrik.github.io/Clicker', 540, 1440, 58, { fill: P.ink, c: P.blanc, s: w, r: 0.012, z: 18 });
 }

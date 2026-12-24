@@ -78,6 +78,7 @@ Dossier `livraison/` : `<nom>.mp4` (partage) et `-master.mp4` ; `pistes/voix-off
 - Une seule règle de couleur, tenue partout, remplace une explication à l'écran.
 - Un décor réduit pour un écran partagé doit être dessiné bien au-delà du cadre, sinon des bandes vides apparaissent.
 - Ne pas afficher une réponse avant la voix : les cartes gardent « __ page » jusqu'au mot qui révèle le genre.
+- Écran de fin : garder l'adresse et l'appel à l'action au-dessus de 1500 px sur 1920, le bas est recouvert par TikTok et Reels.
 - Grain sur une image détourée : le limiter à la forme de l'image, sinon un rectangle gris l'entoure.
 
 ## Fichiers de la skill
