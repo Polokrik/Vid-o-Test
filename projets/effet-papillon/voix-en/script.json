@@ -1,0 +1,27 @@
+{
+ "langue": "en",
+ "voix": "Kokoro af_heart (local)",
+ "vitesse": 0.95,
+ "debut": 4.2,
+ "lignes": [
+  {"id": "geste", "texte": "It all starts with one tiny oversight.", "apres": 0.35},
+  {"id": "ebx", "texte": "A busy day, a bulk update… and in EBX, one field is left empty.", "dit": "A busy day, a bulk update… and in E B X, one field is left empty.", "apres": 0.45},
+  {"id": "apres_tout", "texte": "The protocol code. Forty-five studies. After all, what's one little blank?", "sous_titre": "The protocol code. 45 studies. After all, what's one little blank?", "apres": 1.9},
+  {"id": "isole", "texte": "Except that in the world of data, nothing stays isolated.", "apres": 0.3},
+  {"id": "nuit", "texte": "Every night, the Data Platform ingests the source data, and feeds the Business Views.", "apres": 0.35},
+  {"id": "voyage", "texte": "So the blank travels. From table to table, it multiplies. In silence.", "apres": 2.75},
+  {"id": "jourj", "texte": "On the big day, the impact is massive.", "apres": 0.4},
+  {"id": "dash", "texte": "On the dashboard, forty-five studies without a protocol.", "sous_titre": "On the dashboard, 45 studies without a protocol.", "apres": 0.3},
+  {"id": "degats", "texte": "Decisions delayed. Reports skewed. An AI you can no longer trust.", "apres": 0.7},
+  {"id": "cause", "texte": "The cause? One empty field, right at the source.", "apres": 1.0, "vitesse": 0.92},
+  {"id": "rembobine", "texte": "What if we could rewind?", "apres": 3.0},
+  {"id": "meme_nuit", "texte": "Same night, same empty field. But this time, Sifflet is watching.", "dit": "Same night, same empty field. But this time, [[sɪflˈeɪ]] is watching.", "apres": 0.5, "vitesse": 0.9},
+  {"id": "scan", "texte": "After every refresh, it checks the Business Views, detects the anomaly, and alerts the Data Manager.", "apres": 1.3},
+  {"id": "dm", "texte": "In a few clicks, the Data Manager isolates the failing rows, traces them back to the root cause, and gets the data fixed in EBX.", "dit": "In a few clicks, the Data Manager isolates the failing rows, traces them back to the root cause, and gets the data fixed in E B X.", "apres": 0.7},
+  {"id": "source", "texte": "No patching downstream: one fix, at the source.", "apres": 0.8},
+  {"id": "passe", "texte": "Then, at the next refresh, the check passes.", "apres": 1.8},
+  {"id": "carburant", "texte": "The quality of our data is the fuel for our innovations, and for the health of our patients.", "apres": 0.5},
+  {"id": "gardiens", "texte": "Data Managers, Data Owners: you are its guardians.", "apres": 0.7},
+  {"id": "bienvenue", "texte": "Welcome to the Data Quality adventure.", "apres": 4.6}
+ ]
+}

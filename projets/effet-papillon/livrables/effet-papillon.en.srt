@@ -1,0 +1,107 @@
+1
+00:00:04,200 --> 00:00:06,764
+It all starts with one tiny oversight.
+
+2
+00:00:06,804 --> 00:00:11,835
+A busy day, a bulk update…
+and in EBX, one field is left empty.
+
+3
+00:00:11,875 --> 00:00:16,736
+The protocol code. 45 studies.
+After all, what's one little blank?
+
+4
+00:00:18,186 --> 00:00:21,827
+Except that in the world of data,
+nothing stays isolated.
+
+5
+00:00:21,867 --> 00:00:24,767
+Every night, the Data Platform
+ingests the source data,
+
+6
+00:00:24,807 --> 00:00:27,158
+and feeds the Business Views.
+
+7
+00:00:27,198 --> 00:00:32,163
+So the blank travels.
+From table to table, it multiplies. In silence.
+
+8
+00:00:34,463 --> 00:00:37,137
+On the big day, the impact is massive.
+
+9
+00:00:37,177 --> 00:00:40,715
+On the dashboard,
+45 studies without a protocol.
+
+10
+00:00:40,755 --> 00:00:45,682
+Decisions delayed. Reports skewed.
+An AI you can no longer trust.
+
+11
+00:00:45,932 --> 00:00:49,158
+The cause? One empty field,
+right at the source.
+
+12
+00:00:49,708 --> 00:00:51,457
+What if we could rewind?
+
+13
+00:00:54,007 --> 00:00:58,493
+Same night, same empty field.
+But this time, Sifflet is watching.
+
+14
+00:00:58,543 --> 00:01:03,103
+After every refresh, it checks
+the Business Views, detects the anomaly,
+
+15
+00:01:03,143 --> 00:01:05,141
+and alerts the Data Manager.
+
+16
+00:01:05,990 --> 00:01:09,830
+In a few clicks, the Data Manager
+isolates the failing rows,
+
+17
+00:01:09,870 --> 00:01:15,180
+traces them back to the root cause,
+and gets the data fixed in EBX.
+
+18
+00:01:15,430 --> 00:01:18,920
+No patching downstream:
+one fix, at the source.
+
+19
+00:01:19,270 --> 00:01:22,270
+Then, at the next refresh,
+the check passes.
+
+20
+00:01:23,620 --> 00:01:26,460
+The quality of our data is
+the fuel for our innovations,
+
+21
+00:01:26,500 --> 00:01:29,290
+and for the health of our patients.
+
+22
+00:01:29,340 --> 00:01:33,168
+Data Managers, Data Owners:
+you are its guardians.
+
+23
+00:01:33,418 --> 00:01:36,069
+Welcome to the Data Quality adventure.

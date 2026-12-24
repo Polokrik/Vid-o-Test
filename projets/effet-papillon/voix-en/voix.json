@@ -1,0 +1,994 @@
+{
+ "langue": "en",
+ "duree": 100.219,
+ "lignes": [
+  {
+   "id": "geste",
+   "t0": 4.2,
+   "t1": 6.454,
+   "texte": "It all starts with one tiny oversight.",
+   "mots": [
+    {
+     "m": "It",
+     "t": 4.2
+    },
+    {
+     "m": "all",
+     "t": 4.3
+    },
+    {
+     "m": "starts",
+     "t": 4.5
+    },
+    {
+     "m": "with",
+     "t": 4.8
+    },
+    {
+     "m": "one",
+     "t": 5.06
+    },
+    {
+     "m": "tiny",
+     "t": 5.3
+    },
+    {
+     "m": "oversight.",
+     "t": 5.66
+    }
+   ]
+  },
+  {
+   "id": "ebx",
+   "t0": 6.804,
+   "t1": 11.425,
+   "texte": "A busy day, a bulk update… and in EBX, one field is left empty.",
+   "mots": [
+    {
+     "m": "A",
+     "t": 6.804
+    },
+    {
+     "m": "busy",
+     "t": 6.904
+    },
+    {
+     "m": "day,",
+     "t": 7.104
+    },
+    {
+     "m": "a",
+     "t": 7.664
+    },
+    {
+     "m": "bulk",
+     "t": 7.684
+    },
+    {
+     "m": "update…",
+     "t": 7.904
+    },
+    {
+     "m": "and",
+     "t": 8.704
+    },
+    {
+     "m": "in",
+     "t": 8.876
+    },
+    {
+     "m": "EBX,",
+     "t": 9.004
+    },
+    {
+     "m": "one",
+     "t": 9.744
+    },
+    {
+     "m": "field",
+     "t": 10.124
+    },
+    {
+     "m": "is",
+     "t": 10.384
+    },
+    {
+     "m": "left",
+     "t": 10.604
+    },
+    {
+     "m": "empty.",
+     "t": 10.804
+    }
+   ]
+  },
+  {
+   "id": "apres_tout",
+   "t0": 11.875,
+   "t1": 16.286,
+   "texte": "The protocol code. 45 studies. After all, what's one little blank?",
+   "mots": [
+    {
+     "m": "The",
+     "t": 11.875
+    },
+    {
+     "m": "protocol",
+     "t": 11.955
+    },
+    {
+     "m": "code.",
+     "t": 12.335
+    },
+    {
+     "m": "Forty-five",
+     "t": 13.075
+    },
+    {
+     "m": "studies.",
+     "t": 13.535
+    },
+    {
+     "m": "After",
+     "t": 14.615
+    },
+    {
+     "m": "all,",
+     "t": 14.875
+    },
+    {
+     "m": "what's",
+     "t": 15.255
+    },
+    {
+     "m": "one",
+     "t": 15.455
+    },
+    {
+     "m": "little",
+     "t": 15.615
+    },
+    {
+     "m": "blank?",
+     "t": 15.775
+    }
+   ]
+  },
+  {
+   "id": "isole",
+   "t0": 18.186,
+   "t1": 21.567,
+   "texte": "Except that in the world of data, nothing stays isolated.",
+   "mots": [
+    {
+     "m": "Except",
+     "t": 18.186
+    },
+    {
+     "m": "that",
+     "t": 18.466
+    },
+    {
+     "m": "in",
+     "t": 18.746
+    },
+    {
+     "m": "the",
+     "t": 18.886
+    },
+    {
+     "m": "world",
+     "t": 18.966
+    },
+    {
+     "m": "of",
+     "t": 19.186
+    },
+    {
+     "m": "data,",
+     "t": 19.306
+    },
+    {
+     "m": "nothing",
+     "t": 19.986
+    },
+    {
+     "m": "stays",
+     "t": 20.286
+    },
+    {
+     "m": "isolated.",
+     "t": 20.646
+    }
+   ]
+  },
+  {
+   "id": "nuit",
+   "t0": 21.867,
+   "t1": 26.848,
+   "texte": "Every night, the Data Platform ingests the source data, and feeds the Business Views.",
+   "mots": [
+    {
+     "m": "Every",
+     "t": 21.867
+    },
+    {
+     "m": "night,",
+     "t": 22.067
+    },
+    {
+     "m": "the",
+     "t": 22.607
+    },
+    {
+     "m": "Data",
+     "t": 22.687
+    },
+    {
+     "m": "Platform",
+     "t": 22.907
+    },
+    {
+     "m": "ingests",
+     "t": 23.427
+    },
+    {
+     "m": "the",
+     "t": 24.087
+    },
+    {
+     "m": "source",
+     "t": 24.247
+    },
+    {
+     "m": "data,",
+     "t": 24.487
+    },
+    {
+     "m": "and",
+     "t": 24.807
+    },
+    {
+     "m": "feeds",
+     "t": 25.387
+    },
+    {
+     "m": "the",
+     "t": 25.707
+    },
+    {
+     "m": "Business",
+     "t": 25.947
+    },
+    {
+     "m": "Views.",
+     "t": 26.207
+    }
+   ]
+  },
+  {
+   "id": "voyage",
+   "t0": 27.198,
+   "t1": 31.713,
+   "texte": "So the blank travels. From table to table, it multiplies. In silence.",
+   "mots": [
+    {
+     "m": "So",
+     "t": 27.198
+    },
+    {
+     "m": "the",
+     "t": 27.338
+    },
+    {
+     "m": "blank",
+     "t": 27.458
+    },
+    {
+     "m": "travels.",
+     "t": 27.638
+    },
+    {
+     "m": "From",
+     "t": 28.098
+    },
+    {
+     "m": "table",
+     "t": 28.698
+    },
+    {
+     "m": "to",
+     "t": 28.998
+    },
+    {
+     "m": "table,",
+     "t": 29.218
+    },
+    {
+     "m": "it",
+     "t": 29.538
+    },
+    {
+     "m": "multiplies.",
+     "t": 29.758
+    },
+    {
+     "m": "In",
+     "t": 30.578
+    },
+    {
+     "m": "silence.",
+     "t": 30.958
+    }
+   ]
+  },
+  {
+   "id": "jourj",
+   "t0": 34.463,
+   "t1": 36.777,
+   "texte": "On the big day, the impact is massive.",
+   "mots": [
+    {
+     "m": "On",
+     "t": 34.463
+    },
+    {
+     "m": "the",
+     "t": 34.583
+    },
+    {
+     "m": "big",
+     "t": 34.683
+    },
+    {
+     "m": "day,",
+     "t": 34.883
+    },
+    {
+     "m": "the",
+     "t": 35.443
+    },
+    {
+     "m": "impact",
+     "t": 35.503
+    },
+    {
+     "m": "is",
+     "t": 35.863
+    },
+    {
+     "m": "massive.",
+     "t": 36.083
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "t0": 37.177,
+   "t1": 40.454,
+   "texte": "On the dashboard, 45 studies without a protocol.",
+   "mots": [
+    {
+     "m": "On",
+     "t": 37.177
+    },
+    {
+     "m": "the",
+     "t": 37.277
+    },
+    {
+     "m": "dashboard,",
+     "t": 37.397
+    },
+    {
+     "m": "forty-five",
+     "t": 37.937
+    },
+    {
+     "m": "studies",
+     "t": 38.437
+    },
+    {
+     "m": "without",
+     "t": 39.077
+    },
+    {
+     "m": "a",
+     "t": 39.597
+    },
+    {
+     "m": "protocol.",
+     "t": 39.757
+    }
+   ]
+  },
+  {
+   "id": "degats",
+   "t0": 40.755,
+   "t1": 45.232,
+   "texte": "Decisions delayed. Reports skewed. An AI you can no longer trust.",
+   "mots": [
+    {
+     "m": "Decisions",
+     "t": 40.755
+    },
+    {
+     "m": "delayed.",
+     "t": 41.234
+    },
+    {
+     "m": "Reports",
+     "t": 42.075
+    },
+    {
+     "m": "skewed.",
+     "t": 42.395
+    },
+    {
+     "m": "An",
+     "t": 43.294
+    },
+    {
+     "m": "AI",
+     "t": 43.415
+    },
+    {
+     "m": "you",
+     "t": 43.715
+    },
+    {
+     "m": "can",
+     "t": 44.075
+    },
+    {
+     "m": "no",
+     "t": 44.215
+    },
+    {
+     "m": "longer",
+     "t": 44.355
+    },
+    {
+     "m": "trust.",
+     "t": 44.614
+    }
+   ]
+  },
+  {
+   "id": "cause",
+   "t0": 45.932,
+   "t1": 48.708,
+   "texte": "The cause? One empty field, right at the source.",
+   "mots": [
+    {
+     "m": "The",
+     "t": 45.932
+    },
+    {
+     "m": "cause?",
+     "t": 46.032
+    },
+    {
+     "m": "One",
+     "t": 46.652
+    },
+    {
+     "m": "empty",
+     "t": 46.932
+    },
+    {
+     "m": "field,",
+     "t": 47.212
+    },
+    {
+     "m": "right",
+     "t": 47.652
+    },
+    {
+     "m": "at",
+     "t": 47.932
+    },
+    {
+     "m": "the",
+     "t": 48.072
+    },
+    {
+     "m": "source.",
+     "t": 48.152
+    }
+   ]
+  },
+  {
+   "id": "rembobine",
+   "t0": 49.708,
+   "t1": 51.007,
+   "texte": "What if we could rewind?",
+   "mots": [
+    {
+     "m": "What",
+     "t": 49.708
+    },
+    {
+     "m": "if",
+     "t": 49.888
+    },
+    {
+     "m": "we",
+     "t": 50.028
+    },
+    {
+     "m": "could",
+     "t": 50.168
+    },
+    {
+     "m": "rewind?",
+     "t": 50.328
+    }
+   ]
+  },
+  {
+   "id": "meme_nuit",
+   "t0": 54.007,
+   "t1": 58.043,
+   "texte": "Same night, same empty field. But this time, Sifflet is watching.",
+   "mots": [
+    {
+     "m": "Same",
+     "t": 54.007
+    },
+    {
+     "m": "night,",
+     "t": 54.267
+    },
+    {
+     "m": "same",
+     "t": 54.667
+    },
+    {
+     "m": "empty",
+     "t": 54.787
+    },
+    {
+     "m": "field.",
+     "t": 55.107
+    },
+    {
+     "m": "But",
+     "t": 55.907
+    },
+    {
+     "m": "this",
+     "t": 56.127
+    },
+    {
+     "m": "time,",
+     "t": 56.327
+    },
+    {
+     "m": "Sifflet",
+     "t": 56.847
+    },
+    {
+     "m": "is",
+     "t": 57.187
+    },
+    {
+     "m": "watching.",
+     "t": 57.367
+    }
+   ]
+  },
+  {
+   "id": "scan",
+   "t0": 58.543,
+   "t1": 64.691,
+   "texte": "After every refresh, it checks the Business Views, detects the anomaly, and alerts the Data Manager.",
+   "mots": [
+    {
+     "m": "After",
+     "t": 58.543
+    },
+    {
+     "m": "every",
+     "t": 58.803
+    },
+    {
+     "m": "refresh,",
+     "t": 59.183
+    },
+    {
+     "m": "it",
+     "t": 60.043
+    },
+    {
+     "m": "checks",
+     "t": 60.143
+    },
+    {
+     "m": "the",
+     "t": 60.383
+    },
+    {
+     "m": "Business",
+     "t": 60.603
+    },
+    {
+     "m": "Views,",
+     "t": 60.843
+    },
+    {
+     "m": "detects",
+     "t": 61.683
+    },
+    {
+     "m": "the",
+     "t": 62.183
+    },
+    {
+     "m": "anomaly,",
+     "t": 62.263
+    },
+    {
+     "m": "and",
+     "t": 63.143
+    },
+    {
+     "m": "alerts",
+     "t": 63.203
+    },
+    {
+     "m": "the",
+     "t": 63.463
+    },
+    {
+     "m": "Data",
+     "t": 63.743
+    },
+    {
+     "m": "Manager.",
+     "t": 63.963
+    }
+   ]
+  },
+  {
+   "id": "dm",
+   "t0": 65.99,
+   "t1": 74.73,
+   "texte": "In a few clicks, the Data Manager isolates the failing rows, traces them back to the root cause, and gets the data fixed in EBX.",
+   "mots": [
+    {
+     "m": "In",
+     "t": 65.99
+    },
+    {
+     "m": "a",
+     "t": 66.09
+    },
+    {
+     "m": "few",
+     "t": 66.191
+    },
+    {
+     "m": "clicks,",
+     "t": 66.331
+    },
+    {
+     "m": "the",
+     "t": 66.93
+    },
+    {
+     "m": "Data",
+     "t": 67.01
+    },
+    {
+     "m": "Manager",
+     "t": 67.251
+    },
+    {
+     "m": "isolates",
+     "t": 67.71
+    },
+    {
+     "m": "the",
+     "t": 68.45
+    },
+    {
+     "m": "failing",
+     "t": 68.611
+    },
+    {
+     "m": "rows,",
+     "t": 68.91
+    },
+    {
+     "m": "traces",
+     "t": 69.87
+    },
+    {
+     "m": "them",
+     "t": 70.15
+    },
+    {
+     "m": "back",
+     "t": 70.43
+    },
+    {
+     "m": "to",
+     "t": 70.671
+    },
+    {
+     "m": "the",
+     "t": 70.85
+    },
+    {
+     "m": "root",
+     "t": 70.95
+    },
+    {
+     "m": "cause,",
+     "t": 71.111
+    },
+    {
+     "m": "and",
+     "t": 72.031
+    },
+    {
+     "m": "gets",
+     "t": 72.171
+    },
+    {
+     "m": "the",
+     "t": 72.391
+    },
+    {
+     "m": "data",
+     "t": 72.59
+    },
+    {
+     "m": "fixed",
+     "t": 72.831
+    },
+    {
+     "m": "in",
+     "t": 73.27
+    },
+    {
+     "m": "EBX.",
+     "t": 73.59
+    }
+   ]
+  },
+  {
+   "id": "source",
+   "t0": 75.43,
+   "t1": 78.47,
+   "texte": "No patching downstream: one fix, at the source.",
+   "mots": [
+    {
+     "m": "No",
+     "t": 75.43
+    },
+    {
+     "m": "patching",
+     "t": 75.65
+    },
+    {
+     "m": "downstream:",
+     "t": 76.11
+    },
+    {
+     "m": "one",
+     "t": 77.07
+    },
+    {
+     "m": "fix,",
+     "t": 77.29
+    },
+    {
+     "m": "at",
+     "t": 77.57
+    },
+    {
+     "m": "the",
+     "t": 77.81
+    },
+    {
+     "m": "source.",
+     "t": 77.91
+    }
+   ]
+  },
+  {
+   "id": "passe",
+   "t0": 79.27,
+   "t1": 81.82,
+   "texte": "Then, at the next refresh, the check passes.",
+   "mots": [
+    {
+     "m": "Then,",
+     "t": 79.27
+    },
+    {
+     "m": "at",
+     "t": 79.53
+    },
+    {
+     "m": "the",
+     "t": 79.79
+    },
+    {
+     "m": "next",
+     "t": 79.87
+    },
+    {
+     "m": "refresh,",
+     "t": 80.07
+    },
+    {
+     "m": "the",
+     "t": 80.81
+    },
+    {
+     "m": "check",
+     "t": 80.89
+    },
+    {
+     "m": "passes.",
+     "t": 81.09
+    }
+   ]
+  },
+  {
+   "id": "carburant",
+   "t0": 83.62,
+   "t1": 88.84,
+   "texte": "The quality of our data is the fuel for our innovations, and for the health of our patients.",
+   "mots": [
+    {
+     "m": "The",
+     "t": 83.62
+    },
+    {
+     "m": "quality",
+     "t": 83.72
+    },
+    {
+     "m": "of",
+     "t": 84.08
+    },
+    {
+     "m": "our",
+     "t": 84.3
+    },
+    {
+     "m": "data",
+     "t": 84.4
+    },
+    {
+     "m": "is",
+     "t": 84.68
+    },
+    {
+     "m": "the",
+     "t": 85.12
+    },
+    {
+     "m": "fuel",
+     "t": 85.26
+    },
+    {
+     "m": "for",
+     "t": 85.58
+    },
+    {
+     "m": "our",
+     "t": 85.86
+    },
+    {
+     "m": "innovations,",
+     "t": 85.98
+    },
+    {
+     "m": "and",
+     "t": 86.5
+    },
+    {
+     "m": "for",
+     "t": 87.34
+    },
+    {
+     "m": "the",
+     "t": 87.5
+    },
+    {
+     "m": "health",
+     "t": 87.62
+    },
+    {
+     "m": "of",
+     "t": 87.88
+    },
+    {
+     "m": "our",
+     "t": 88.06
+    },
+    {
+     "m": "patients.",
+     "t": 88.16
+    }
+   ]
+  },
+  {
+   "id": "gardiens",
+   "t0": 89.34,
+   "t1": 92.718,
+   "texte": "Data Managers, Data Owners: you are its guardians.",
+   "mots": [
+    {
+     "m": "Data",
+     "t": 89.34
+    },
+    {
+     "m": "Managers,",
+     "t": 89.56
+    },
+    {
+     "m": "Data",
+     "t": 90.46
+    },
+    {
+     "m": "Owners:",
+     "t": 90.66
+    },
+    {
+     "m": "you",
+     "t": 91.52
+    },
+    {
+     "m": "are",
+     "t": 91.72
+    },
+    {
+     "m": "its",
+     "t": 91.84
+    },
+    {
+     "m": "guardians.",
+     "t": 91.98
+    }
+   ]
+  },
+  {
+   "id": "bienvenue",
+   "t0": 93.418,
+   "t1": 95.619,
+   "texte": "Welcome to the Data Quality adventure.",
+   "mots": [
+    {
+     "m": "Welcome",
+     "t": 93.418
+    },
+    {
+     "m": "to",
+     "t": 93.778
+    },
+    {
+     "m": "the",
+     "t": 94.118
+    },
+    {
+     "m": "Data",
+     "t": 94.218
+    },
+    {
+     "m": "Quality",
+     "t": 94.418
+    },
+    {
+     "m": "adventure.",
+     "t": 94.858
+    }
+   ]
+  }
+ ]
+}
