@@ -18,6 +18,8 @@ Copie effectuée le 2026-11-25 depuis l'environnement Claude Code cloud. Les fic
 
 Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papier-ciseaux`) et Bricolage Grotesque (`projets/garage-plage`), toutes deux SIL OFL 1.1, licences jointes. Les images du mineur et du lingot viennent de l'appli La Forge des Mots.
 
+`projets/histoire-ia` (2026-12-24) : contours de Pacifico, Alfa Slab One, Chango, Press Start 2P, Lobster, Nanum Brush Script, Inter, Anton, Abril Fatface et Limelight (SIL OFL 1.1), et de Special Elite (Apache 2.0), pris dans les paquets npm `@fontsource`, licences jointes. Voix : Kokoro-82M (Apache 2.0), modèle non copié dans le dépôt.
+
 Le dépôt est privé. Avant de le rendre public, vérifiez les lignes « à vérifier » et « non précisée ».
 
 Modifications locales (2026-12-24) : GIF de démonstration retirés de `huashu-art-motion/assets/showcase/` et `rossark-motion-skill/demo/` ; leurs README pointent encore vers ces images, visibles sur les dépôts d'origine.

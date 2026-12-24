@@ -49,10 +49,27 @@ Skill `theme-factory`, pour slides, documents et pages.
 
 ![Palettes](apercus/palettes.png)
 
+## 7. Graphisme d'époque : 8
+Vidéo [`histoire-ia`](projets/histoire-ia/), un fichier par style dans [`source/src/`](projets/histoire-ia/source/src/). Le même visage partout : c'est le style qu'on reprend. Dire par exemple « une vidéo dans le style `e1973` ».
+
+![8 époques](apercus/epoques.jpg)
+
+| Style | Reconnaissable à |
+| --- | --- |
+| `e1950` jaquette de livre | trois encres décalées, papier crème, machine à écrire |
+| `e1956` carte postale atomique | turquoise et corail, rayons, atomes, script |
+| `e1966` affiche psychédélique | ondes saturées, lettres gonflées |
+| `e1973` fanzine photocopié | noir et blanc tramé, lettres découpées, rose fluo |
+| `e1997` jeu de combat | pixels 180×320, barres de vie, damier |
+| `e2012` icônes brillantes | reflets, ruban cousu, pastille rouge |
+| `e2016` lavis | encre, papier de riz, sceau rouge |
+| `e2022` interface | dégradés pâles, presque rien d'autre |
+
 ## Réalisations
 
 | | |
 | --- | --- |
 | ![Forge](projets/forge-des-mots/apercu.jpg) | **[La Forge des Mots](projets/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
+| ![Can machines think?](projets/histoire-ia/apercu.jpg) | **[Can machines think?](projets/histoire-ia/)** : l'histoire de l'IA, chaque époque dans son graphisme |
 | ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |

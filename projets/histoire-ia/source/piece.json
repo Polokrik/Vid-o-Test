@@ -1,0 +1,8 @@
+{
+  "name": "histoire-ia",
+  "title": "Can machines think?",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120, "duration": 48, "frames": 1152 },
+  "storyFormat": "cut",
+  "build": ["src/head.html", "kit/core.js", "src/polices.js", "src/kit.js", "src/e1950.js", "src/e1956.js", "src/e1966.js", "src/e1973.js", "src/e1997.js", "src/e2012.js", "src/e2016.js", "src/e2022.js", "src/fin.js", "kit/morph.js", "kit/board.js", "kit/score-head.js", "src/score.js", "kit/score-tail.js"],
+  "review": { "safe": { "top": 200, "bottom": 420, "right": 100 }, "refs": {} }
+}

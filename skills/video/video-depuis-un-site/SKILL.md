@@ -81,6 +81,14 @@ Dossier `livraison/` : `<nom>.mp4` (partage) et `-master.mp4` ; `pistes/voix-off
 - Écran de fin : garder l'adresse et l'appel à l'action au-dessus de 1500 px sur 1920, le bas est recouvert par TikTok et Reels.
 - Grain sur une image détourée : le limiter à la forme de l'image, sinon un rectangle gris l'entoure.
 
+### Leçons du film « Can machines think? » (48 s, huit styles)
+- Plusieurs styles dans un film : garder un élément fixe (même visage, même place, même échelle) et couper net. Sans lui, le film devient un catalogue.
+- Un fichier par style et un seul `kit.js` commun : chaque style reste réutilisable seul.
+- Rejouer le même motif musical avec les instruments de chaque époque relie les scènes.
+- Silence avant un temps fort : mixer à gain fixe puis limiter. `loudnorm` en une passe remonte le silence et l'efface.
+- `frames … written` n'est pas la fin de l'export : attendre `wrote` avant de mixer, sinon les contrôles portent sur l'ancien fichier.
+- Foule ou recul de caméra : arrêter le zoom tant qu'un visage reste lisible.
+
 ## Fichiers de la skill
 | chemin | rôle |
 |---|---|

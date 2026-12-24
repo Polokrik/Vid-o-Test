@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can machines think?</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 48, NFRAMES = Math.round(DURATION * FPS), LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 200, bottom: 420, right: 100 };
+const HAND = 'sans-serif', CX = 540;
+// début de chaque ligne de voix (voix.py) ; les mots se lisent dans Q
+const V = { turing: 0.35, nom: 4.65, ete: 8.95, eliza: 11.65, hiver: 16.2, echecs: 20.15, chats: 23.65, go: 28.7, boite: 35.15, foule: 38.5, fin: 43.1, demande: 45.1 };
+const Q = { can: V.turing + 2.42, machines: V.turing + 2.64, think: V.turing + 2.98, dart: V.nom + 1.48, art: V.nom + 2.34, intel: V.nom + 3.18, dix: V.ete + 0.5, ete: V.ete + 1.44, bot: V.eliza + 1.14, psy: V.eliza + 1.88, gens: V.eliza + 2.94, confie: V.eliza + 3.22,
+  report: V.hiver + 0.36, isnt: V.hiver + 1.08, work: V.hiver + 1.46, money: V.hiver + 2.32, dries: V.hiver + 2.56, comp: V.echecs + 1.06, bat: V.echecs + 1.38, champ: V.echecs + 2.4, dixm: V.chats + 1.8, stills: V.chats + 2.68, chats: V.chats + 3.76,
+  jeu: V.go + 1.46, coup: V.go + 3.14, perso: V.go + 3.38, pierre: 33.9, box: V.boite + 1.98, type: V.boite + 2.42, cent: V.foule + 1.24, tape: V.foule + 2.46 };
+const ERES = [[0, 4.5], [4.5, 11.5], [11.5, 16], [16, 20], [20, 23.5], [23.5, 28.5], [28.5, 35], [35, 42], [42, 48]];
+const FNS = () => [e1950, e1956, e1966, e1973, e1997, e2012, e2016, e2022, eFin];
+const ERA_LIST = ERES.map(([a, b], i) => [a, b, () => FNS()[i]()]);
+const NOMS = ['1950 jaquette de livre', '1956 carte postale atomique', '1966 affiche psychédélique', '1973 fanzine photocopié', '1997 jeu de combat', '2012 icônes brillantes', '2016 lavis', '2022 interface', 'mosaïque'];
+const SHOTS = ERES.map(([a, b], i) => ['e' + i, i, a, b, NOMS[i]]);
+const ERA_BG = ['#f1e6cf', '#36b3b0', '#ff5a1f', '#e9e6df', '#1a1440', '#3a4656', '#efe8d8', '#f3f0fb', '#0f0f14'];
+const BRIDGES = [], pieceCam = null;
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE, format: 'cut',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })), cuts: ERES.slice(1).map((e) => e[0]), morphs: [], cues: Q,
+  acts: [{ name: 'question', role: 'build', t0: 0, t1: 16 }, { name: 'hiver', role: 'turn', t0: 16, t1: 20 }, { name: 'retour', role: 'payoff', t0: 20, t1: 42 }, { name: 'fin', role: 'gift', t0: 42, t1: 48 }],
+  board: ERES.map(([a, b], i) => ({ t: b - 0.5, title: NOMS[i] })), narration: [],
+};
+window.TIMELINE = TIMELINE;
