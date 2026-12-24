@@ -80,12 +80,12 @@ Particularités à connaître :
 
 ### Confidentialité : où la donnée peut sortir
 
-**État corrigé** : la voix est désormais **locale par défaut** (Piper), le moteur cloud est **refusé** sans `ALLOW_CLOUD_VOICE=1`. Inventaire complet et checklist : **annexe H**. Attention : une voix locale ne rend pas le flux « local » tant que le modèle de langage qui pilote tout (l'agent) est un service cloud : voir H.1.
+**État corrigé** : la voix est désormais **locale par défaut** (Piper), le moteur cloud est **permis après avertissement et permission**. Inventaire complet et checklist : **annexe H**. Attention : une voix locale ne rend pas le flux « local » tant que le modèle de langage qui pilote tout (l'agent) est un service cloud : voir H.1.
 
 | Étape | Risque | Réponse |
 | --- | --- | --- |
 | Voix par défaut | Aucun : Piper tourne hors ligne (testé : voix française, MP3, minutage) | `node tools/gen_voice.mjs pieces/<nom>` |
-| Voix `edge-tts` | Le texte part chez Microsoft | Refusé par défaut ; `VOICE_ENGINE=edge` + `ALLOW_CLOUD_VOICE=1` seulement avec accord écrit |
+| Voix `edge-tts` | Le texte part chez Microsoft | Permis avec `VOICE_ENGINE=edge`, après avertissement et permission |
 | Voice Studio (`voicestudio`) | Dépend de l'hébergement ; **absent de la session actuelle** | Autorisé seulement s'il est auto-hébergé chez le client |
 | Clonage de voix | Donnée personnelle de la personne imitée | Accord écrit de la personne ; local (OpenVoice, non testé) ; jamais le cloud sans DPA |
 | Installation (`setup.mjs`) | Téléchargements (npm, Chromium, pip, modèles) : aucune donnée client envoyée, mais exécution de code tiers | Installer sur un poste préparé, miroir interne si possible |
@@ -377,7 +377,7 @@ Légende : **BLOQUÉ** = corrigé dans ce dépôt ; **CLOUD** = le texte ou les 
 
 | Composant | Sortie constatée | Statut | Action |
 | --- | --- | --- | --- |
-| `video-depuis-un-site` : voix `edge-tts` | Texte de chaque ligne → Microsoft | **BLOQUÉ** : Piper local par défaut ; `VOICE_ENGINE=edge` refusé sans `ALLOW_CLOUD_VOICE=1` | Aucune si on garde le défaut |
+| `video-depuis-un-site` : voix `edge-tts` | Texte de chaque ligne → Microsoft | **CLOUD sur permission** : Piper local par défaut ; `VOICE_ENGINE=edge` affiche un avertissement | Aucune si on garde le défaut |
 | `video-depuis-un-site` : installation | `npm`, Chromium (~120 Mo), `pip` (piper-tts, faster-whisper), modèle whisper (~480 Mo) | TÉLÉCHARGEMENT | Installer sur poste préparé ; miroir interne |
 | `video-depuis-un-site` : `capture.mjs`, lecture du site | Requêtes vers le site du client | Voulu (site du client) | Rien si c'est son propre site |
 | `video-lecteur-de-references` | Transcription locale (faster-whisper), `ffmpeg` | Local | OK |
@@ -407,13 +407,13 @@ Légende : **BLOQUÉ** = corrigé dans ce dépôt ; **CLOUD** = le texte ou les 
 
 - `node tools/gen_voice.mjs pieces/<nom>` utilise **Piper en local** (aucun appel réseau pendant la génération).
 - Test réalisé le 2026-12-22 : installation de `piper-tts`, téléchargement de la voix `fr_FR-siwis-medium` (63 Mo), génération de deux lignes, MP3 valide, assemblage et minutage par `voice.mjs` (les temps de mots étaient **estimés**, faute de faster-whisper installé dans ce test).
-- Le moteur cloud est **refusé** tant que `ALLOW_CLOUD_VOICE=1` n'est pas posé (test : message de refus, code de sortie non nul).
+- Depuis le 2026-12-24, le moteur cloud n'est plus bloqué : `VOICE_ENGINE=edge` affiche un avertissement et demande une confirmation dans un terminal interactif. Un agent doit demander la permission avant de lancer la commande.
 - Non testés : OpenVoice et Kokoro ; qualité d'écoute de la voix (je ne peux pas l'écouter) ; fonctionnement hors ligne complet sur une machine sans réseau (les téléchargements initiaux ont eu lieu).
 
 ## H.4 Configuration « mode confidentiel » à imposer
 
 ```bash
-export VOICE_ENGINE=piper            # défaut ; ne jamais poser ALLOW_CLOUD_VOICE
+export VOICE_ENGINE=piper            # défaut, local ; ne pas passer à edge pour un projet confidentiel
 unset GEMINI_API_KEY GOOGLE_API_KEY OPENAI_API_KEY ELEVENLABS_API_KEY FIGMA_TOKEN
 ```
 

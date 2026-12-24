@@ -26,5 +26,5 @@ Ne pas supposer un goût ou un style par défaut : la variété est le but du d�
 
 ## Règles
 
-- **Voix** : locale (Piper) par défaut. Une voix cloud (edge-tts, etc.) envoie le texte à un tiers : demander l'accord avant.
+- **Voix** : les voix cloud (edge-tts, etc.) sont permises. Avant l'usage, avertir en une phrase que le texte part chez un tiers (lequel) et demander la permission ; un oui suffit pour tout le projet. Sans réponse, utiliser Piper (local).
 - **Secrets** : jamais de clé dans le dépôt ; utiliser une variable d'environnement.

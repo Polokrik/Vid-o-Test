@@ -43,7 +43,7 @@ Dossier `brand/` du client (palette échantillonnée sur le site, ton, héros, a
 `pieces/<nom>/voice/script.json` : lignes `{ id, file, text, after, rate?, sub? }`. ≤ 3,5 mots/s par ligne, nombres/sigles épelés pour la voix, `sub` = texte affiché, structure accroche → tournant → qui → quoi → comment → appel + contact, silence avant le payoff. **Valider script + storyboard (tableau scène / mots / image / son) avec l'utilisateur** quand il est là. Détails : `video-voix-off`.
 
 ### 4. Voix (la voix est l'horloge)
-`node tools/gen_voice.mjs pieces/<nom>` (Piper, local : aucun texte ne quitte la machine ; edge-tts cloud refusé sans `ALLOW_CLOUD_VOICE=1`) ou Voice Studio auto-hébergé / enregistrement de l'utilisateur ; puis `node tools/voice.mjs pieces/<nom> --model small --lang fr` → `voice/voice.wav` + `voice.json` (temps de chaque mot). Compenser `after` si une ligne change de durée. Détails : `video-voix-off`.
+`node tools/gen_voice.mjs pieces/<nom>` (Piper, local : aucun texte ne quitte la machine ; voix cloud edge-tts permise avec `VOICE_ENGINE=edge`, après avertissement et permission de l'utilisateur) ou Voice Studio auto-hébergé / enregistrement de l'utilisateur ; puis `node tools/voice.mjs pieces/<nom> --model small --lang fr` → `voice/voice.wav` + `voice.json` (temps de chaque mot). Compenser `after` si une ligne change de durée. Détails : `video-voix-off`.
 
 ### 5. Construire (`pieces/<nom>/src`, issu de `reference/sophro`)
 - `head.html` : durée = fin de la voix + queue ; `ERA_LIST` = une scène par idée ; **frontières d'ères sur la grille de 0,5 s, dans les silences entre lignes**, ≥ 0,13 s avant la première parole ; `CAPS` = phrases des sous-titres dessinés (indices de mots) ; `TIMELINE` (coupes, morphs, actes, board, narration).

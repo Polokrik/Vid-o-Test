@@ -1,20 +1,20 @@
 ---
 name: video-voix-off
-description: "Produire et minuter la voix off d'une vidéo, sans clé API et sans service tiers : écrire le script parlé, générer une prise par ligne (Piper local par défaut, enregistrement de l'utilisateur, Voice Studio auto-hébergé ; edge-tts cloud seulement avec accord explicite), obtenir les temps de chaque mot avec faster-whisper, régler la densité, compenser les durées, vérifier par retranscription. À utiliser pour « voix off », « text-to-speech », « TTS français », « timing de la voix », « synchroniser l'image sur la voix », ou quand la skill video-depuis-un-site demande la voix."
+description: "Produire et minuter la voix off d'une vidéo, sans clé API et sans service tiers : écrire le script parlé, générer une prise par ligne (Piper local par défaut, enregistrement de l'utilisateur, Voice Studio auto-hébergé ; edge-tts cloud après avertissement et permission), obtenir les temps de chaque mot avec faster-whisper, régler la densité, compenser les durées, vérifier par retranscription. À utiliser pour « voix off », « text-to-speech », « TTS français », « timing de la voix », « synchroniser l'image sur la voix », ou quand la skill video-depuis-un-site demande la voix."
 ---
 
 # Voix off : la voix est l'horloge
 
 Principe : on génère **une prise par ligne**, on les assemble avec des pauses (`voice.wav`) et on mesure l'heure de chaque mot (`voice.json`). Ensuite toute l'image se cale sur ces mots (`VW('id', 'mot')`), donc changer le texte ou la voix déplace automatiquement le montage.
 
-## Choisir la voix (RÈGLE : local d'abord, cloud interdit sans accord écrit)
-Principe de confidentialité : **aucun texte de client ne part vers un service tiers** tant que le client n'a pas donné un accord explicite (et qu'un contrat de sous-traitance RGPD n'a pas été vérifié). Le texte d'un script de voix off contient souvent des noms, contacts et offres : c'est une donnée du client.
+## Choisir la voix (voix cloud permise : avertir, puis demander la permission)
+Avant une voix cloud, dire en une phrase que le texte part chez un tiers (lequel) et demander la permission ; un oui suffit pour tout le projet. Sans réponse, utiliser Piper. Si le script contient des noms, des contacts ou des offres d'un client, le préciser dans l'avertissement.
 
 1. **Piper, 100 % local (défaut, TESTÉ)** : synthèse neuronale hors ligne, aucune clé, aucun appel réseau pendant la génération. Une seule fois, obtenir un modèle de voix (réseau, aucune donnée client envoyée) : `python -m piper.download_voices --download-dir <moteur>/models fr_FR-siwis-medium` ; sur un poste sans réseau, copier les deux fichiers `<voix>.onnx` et `<voix>.onnx.json`. Puis : `node tools/gen_voice.mjs pieces/<nom>` (une prise par ligne ; `rate` par ligne respecté, `pitch` ignoré). Vérifié : voix française `fr_FR-siwis-medium`, MP3 produit, minutage `voice.mjs` OK. **Licence** : le code de Piper est MIT, mais **chaque voix a sa propre licence** : lire la fiche du modèle avant un usage commercial.
 2. **Enregistrement de l'utilisateur** : un fichier par ligne dans `voice/` (le nom doit correspondre à `file`). Meilleur choix pour une personne qui parle en son nom.
 3. **Autre moteur local (non testé ici)** : Kokoro (code et poids Apache-2.0) ou OpenVoice (MIT) pour du clonage de timbre. Un **clonage de voix** traite une donnée personnelle de la personne imitée : accord écrit de cette personne, finalité limitée, conservation limitée. Ne jamais cloner sans accord.
 4. **Voice Studio** (serveur MCP `voicestudio` de l'utilisateur) : acceptable **seulement si le serveur est hébergé sur la machine ou l'infrastructure du client** ; vérifier où il tourne avant d'y envoyer du texte. S'il est connecté : `ToolSearch` (`select:mcp__voicestudio__check_health,list_voices,generate_speech,list_languages,clone_voice,transcribe`), `check_health`, lister les voix, faire choisir 2–3 voix sur une ligne. Il a déjà répondu « connexion refusée » : ne pas conclure qu'il n'existe pas, le dire. Non testé.
-5. **edge-tts (CLOUD, déconseillé)** : le texte de chaque ligne est envoyé aux serveurs Microsoft. Le moteur **refuse** de tourner sans `VOICE_ENGINE=edge` **et** `ALLOW_CLOUD_VOICE=1`. À réserver à des textes publics, avec l'accord du client.
+5. **edge-tts (cloud Microsoft, gratuit, sans clé)** : voix plus naturelles et plus variées. Après permission : `VOICE_ENGINE=edge node tools/gen_voice.mjs pieces/<nom> [voix] [rate] [pitch] [ids]`. Un avertissement s'affiche ; dans un terminal interactif, une confirmation est demandée (`ALLOW_CLOUD_VOICE=1` la saute). Voix : `fr-FR-VivienneMultilingualNeural`, `fr-FR-RemyMultilingualNeural` (homme), `fr-FR-DeniseNeural`, `en-US-AvaMultilingualNeural`.
 Hors ligne aussi : `voice.mjs --scratch` utilise la voix du système (espeak, `say`, SAPI) pour minuter avant la vraie voix : jamais à livrer.
 
 ## Écrire le script (`voice/script.json`)
