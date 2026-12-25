@@ -125,3 +125,23 @@ def profils():                  # le tour ronronne ; elle parle (flûte), il ré
     n('TB',46,.75,36);n('TC',46,.5,41);n('TB',48,.5,36);n('PI',46,4,33,45)
     suite('FL',49,[(76,.5),(75,.5),(76,1.5)]);suite('HN',52,[(52,.5),(51,.5),(52,2)])
     return 56,{'WB':'drums kit=lofi gain=0.12','CB':'bass gain=0.55','HP':'harp gain=0.5','PZ':'pizz gain=0.7','FL':'flute role=melody gain=0.6','HN':'horn role=melody gain=0.62','GU':'guitar gain=0.42','VI':'vibes gain=0.6','ST':'strings gain=0.4','GL':'glock gain=0.3','TB':'drums kit=cinematic gain=0.6','TC':'drums kit=acoustic gain=0.35','PI':'piano gain=0.5'}
+def escargot():                 # course de bolides pour un seul concurrent ; au repos, l'orchestre se tait et les grillons s'en mêlent
+    def course(a,b,sens=1):
+        for t in range(a,b):
+            n('TB',t,.25,36) if t%2==0 else n('TS',t,.25,38)
+            for k in(0,.5):n('HT',t+k,.25,42)
+            n('CB',t,.45,(45,45,52,45,50,45,43,44)[(t if sens>0 else -t)%8]);n('CB',t+.5,.45,(57,45,52,57,50,57,43,56)[(t if sens>0 else -t)%8]);n('UK',t+.5,.4,57,60,64)
+    course(0,20);course(32,42);course(54,60)
+    A=[69,72,76,81,79,76,72,76,69,72,76,81,84,83,81,79,77,81,84,89,88,84,81,79]
+    for i,p in enumerate(A):n('SQ',i*.5,.5,p)
+    for i,p in enumerate(A[::-1][:16]):n('SQ',12+i*.5,.5,p-2 if i%4==3 else p)                       # la même phrase à l'envers
+    for i in range(12):n('PZ',20+i*.5,.5,45+3*i);n('BR',20+i*.5,.45,57+2*i)                          # il gonfle
+    for i in range(12):n('PZ',26+i*.5,.5,90-3*i);n('GL',26+i*.5,.4,100-2*i)                         # il rapetisse
+    n('LS',20,6,33,40);n('ST',26,6,69,72)
+    for i,p in enumerate(A[:20]):n('SQ',32+i*.5,.5,p)
+    for t in(42.5,43,44.5,45,46.5,47,48.5,49):n('CR',t,.25,42);n('CR',t+.25,.25,42)                    # grillons
+    for i in range(10):n('PZ',43+i*.25,.25,(76,79)[i%2])                                              # le mètre se déroule
+    suite('KA',45.5,[(72,1),(69,1),(64,1.5)]);n('CB',42,1,33);n('TC',42,.5,49)
+    for i in range(8):n('BR',50+i*.5,.45,57+3*i);n('PZ',50+i*.5,.5,57+3*i)
+    for i,p in enumerate((69,72,76,81,84,88,86,83,80,76,74,71)):n('SQ',54+i*.5,.5,p)
+    return 60,{'TB':'drums kit=acoustic gain=0.45','TS':'drums kit=acoustic gain=0.2','HT':'drums kit=acoustic gain=0.13','CB':'bass gain=0.6','UK':'uke gain=0.34','SQ':'marimba role=melody gain=0.78','PZ':'pizz gain=0.6','BR':'brass gain=0.36','GL':'glock gain=0.26','LS':'lowstr gain=0.3','ST':'strings gain=0.2','CR':'drums kit=lofi gain=0.16','KA':'kalimba gain=0.7','TC':'drums kit=acoustic gain=0.2'}
