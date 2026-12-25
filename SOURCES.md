@@ -22,7 +22,7 @@ Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papie
 
 `projets/anglais-1066` (2026-12-24) : contours d'Inter (SIL OFL 1.1), licence jointe ; voix Kokoro-82M (Apache 2.0). Les lettres du style `broderie` sont dessinées dans ce projet.
 
-`projets/petites-boucles` (2026-12-25) : dessins et partitions originaux ; couleurs et procédés d'après sept fiches de `huashu-art-motion` (MIT) ; `neon` et `azulejo` sont des styles créés ici. Aucune image ni police externe.
+`projets/petites-boucles` (2026-12-25) : dessins et partitions originaux ; couleurs et procédés d'après sept fiches de `huashu-art-motion` (MIT) ; les dix-sept autres styles sont dessinés ici, sans suivre de fiche ; la mélodie de `sapins` est l'air traditionnel « O Tannenbaum », du domaine public. Aucune image ni police externe.
 
 Le dépôt est privé. Avant de le rendre public, vérifiez les lignes « à vérifier » et « non précisée ».
 

@@ -69,10 +69,10 @@ Vidéo [`histoire-ia`](projets/histoire-ia/), un fichier par style dans [`source
 | `e2016` lavis | encre, papier de riz, sceau rouge |
 | `e2022` interface | dégradés pâles, presque rien d'autre |
 
-## 8. Boucles muettes : 9
-Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans [`source/`](projets/petites-boucles/source/). Sept recettes de la section 1 essayées en film, et deux styles créés ici (`neon`, `azulejo`). Dire par exemple « une boucle dans le style `vase` ».
+## 8. Boucles muettes : 24
+Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans [`source/`](projets/petites-boucles/source/). Aperçus animés dans [`demos/`](demos/). `vitrail`, `ombres`, `points`, `vase`, `cafe`, `bille` et `grotte` suivent des recettes de la section 1 ; les dix-sept autres styles sont dessinés ici. Dire par exemple « une boucle dans le style `vase` ».
 
-![9 boucles](apercus/petites-boucles.jpg)
+![24 boucles](apercus/petites-boucles.jpg)
 
 | Style | Reconnaissable à |
 | --- | --- |
@@ -85,14 +85,30 @@ Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans
 | `neon` | tubes de verre allumés ou éteints, mur de briques, pluie, reflets sur le trottoir |
 | `azulejo` | faïence bleue et ocre, bordure de rinceaux, l'image change carreau par carreau |
 | `grotte` | ocre, charbon et craie sur la roche, relief éclairé par une torche qui bouge |
+| `tricot` | mailles en V, jacquard rouge et crème, l'image se défait rang par rang |
+| `estampe` | aplats imprimés un par un, dégradé d'encre, grain du bois, pluie en traits fins |
+| `popup` | carton plié en volume, tranches blanches, ombres portées, fenêtres éclairées |
+| `cyanotype` | bleu de Prusse, empreintes blanches de plantes, bords de papier brossés à la main |
+| `egypte` | profils et registres superposés, ocre et turquoise, enduit écaillé, animation saccadée |
+| `sable` | grains de couleur versés au cornet, symétrie complète, tout finit balayé |
+| `crayon` | trait qui tremble, construction en bleu, papier perforé, gomme et miettes |
+| `rayonx` | orange, vert et bleu translucides qui s'additionnent, tapis roulant, squelettes |
+| `gravure` | hachures à l'encre qui suivent le volume, papier jauni, deux couleurs rapportées |
+| `sapins` | un seul motif repris en vingt manières de peindre, accrochées ensemble à la fin |
+| `affiche` | rouge, noir et papier, formes simples en diagonale, encre qui manque par endroits |
+| `klimt` | feuille d'or, rectangles contre cercles, spirales, pré en fleurs |
+| `persane` | image encadrée, perspective à plat, faïences, marge dessinée à l'or où l'on peut sortir |
+| `papel` | papier de soie troué, couleurs franches, ombres ajourées sur un mur chaud |
+| `tangram` | sept pièces de bois peint par jeu, bords biseautés, table claire, traits de craie |
 
 ## Réalisations
+Toutes les vidéos avec un aperçu animé : **[Vidéothèque](demos/)**.
 
 | | |
 | --- | --- |
 | ![Forge](projets/forge-des-mots/apercu.jpg) | **[La Forge des Mots](projets/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
 | ![You already speak French](projets/anglais-1066/apercu.jpg) | **[You already speak French](projets/anglais-1066/)** : 1066 en broderie, bleu pour l'anglais, rouge pour le français |
 | ![Can machines think?](projets/histoire-ia/apercu.jpg) | **[Can machines think?](projets/histoire-ia/)** : l'histoire de l'IA, chaque époque dans son graphisme |
-| ![Petites boucles](apercus/petites-boucles.jpg) | **[Petites boucles](projets/petites-boucles/)** : neuf mini-films muets, un scénario et un style chacun |
+| ![Petites boucles](apercus/petites-boucles.jpg) | **[Petites boucles](projets/petites-boucles/)** : vingt-quatre mini-films muets, un scénario et un style chacun |
 | ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |

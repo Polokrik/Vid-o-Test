@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Vidéothèque de styles</title>
+<meta name="claude:search" content="Galerie de courtes vidéos d'animation, chacune dans un style graphique différent : néon, tangram, estampe, gravure, vitrail, tricot. On touche un tableau pour voir le film entier avec le son, puis on passe au suivant. Les films sont accrochés sur un mur rouge de musée. Autres noms : catalogue de démos, showreel, portfolio de motion design.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--mur:#7c1626;--bas:#5e0f1c;--clair:#fff4ea;--encre:#24070c;--vif:#ffc2d1}
+:root[data-theme=dark]{--mur:#4d0d18;--bas:#360810}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mur:#4d0d18;--bas:#360810}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mur);color:var(--clair);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(20px,5vw,72px);align-items:center;max-width:1240px;margin:auto}
+h1,h2{font:400 clamp(34px,6vw,52px)/1.05 Gloock,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px)}
+p{margin:0 0 18px;max-width:46ch}
+button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--vif);outline-offset:4px}
+.gros{background:var(--clair);color:var(--encre);min-height:48px;padding:0 22px;border-radius:4px}
+#une{width:clamp(150px,34vw,330px)}
+.cadre{display:block;width:100%;background:#1a0508;border:6px solid #1f1310;box-shadow:0 0 0 2px #c79a4b,0 14px 26px rgba(20,0,4,.55);aspect-ratio:9/16;object-fit:cover}
+section{max-width:1240px;margin:auto}
+.mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:30px 20px;align-items:start}
+.voix{background:var(--bas)}
+.large{grid-column:span 2}.large .cadre{aspect-ratio:16/9}
+.mur button{display:block;width:100%}
+.mur b,.mur span{display:block;margin-top:12px;line-height:1.25}
+.mur span{margin-top:2px;font-weight:400;font-size:14px;opacity:.86}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#140306;color:var(--clair)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog video{width:100%;height:100%;object-fit:contain;background:#000}
+.pied{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px max(3vw,14px) 18px}
+.pied button{min-width:48px;min-height:48px;border-radius:4px;background:var(--mur);text-align:center;padding:0 14px}
+.pied p{margin:0;font-size:15px;line-height:1.35;max-width:none}.pied p b{display:block;font-size:17px}
+#fermer{position:absolute;top:10px;right:10px;min-height:48px;padding:0 18px;border-radius:4px;background:rgba(20,3,6,.8)}
+@media(max-width:420px){.mur{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
+</style></head><body>
+<header><div><h1>Vidéothèque de styles</h1><p id="intro"></p><button class="gros" id="lancer">Tout regarder avec le son</button></div><button id="une" aria-label="Ouvrir le premier film"></button></header>
+<section><h2>Boucles muettes</h2><p>Pas un mot, une musique, et la dernière image rejoint la première.</p><div class="mur" id="boucle"></div></section>
+<div class="voix"><section><h2>Films avec voix</h2><p>Plus longs, avec une narration.</p><div class="mur" id="voix"></div></section></div>
+<dialog id="salle" aria-label="Lecteur"><video id="film" controls playsinline loop></video><button id="fermer">Fermer</button><div class="pied"><button id="avant" aria-label="Film précédent">←</button><p id="cartel" aria-live="polite"></p><button id="apres" aria-label="Film suivant">→</button></div></dialog>
+<script>
+{
+const V = [{"id": "sapins", "t": "Vingt sapins", "s": "vingt manières de peindre", "h": "le même sapin change de peintre chaque seconde, puis les vingt tableaux s'accrochent au mur", "g": "boucle", "w": false, "v": "../projets/petites-boucles/sapins.mp4", "p": "apercus/sapins.webp"},
+{"id": "neon", "t": "Chat, souris, interrupteur", "s": "enseigne au néon", "h": "un chat de tubes lumineux poursuit une souris ; elle coupe le courant, s'ennuie et le rallume", "g": "boucle", "w": false, "v": "../projets/petites-boucles/neon.mp4", "p": "apercus/neon.webp"},
+{"id": "tangram", "t": "Poisson, hirondelle, girouette", "s": "tangram en bois", "h": "deux jeux de sept pièces se poursuivent en changeant de forme", "g": "boucle", "w": false, "v": "../projets/petites-boucles/tangram.mp4", "p": "apercus/tangram.webp"},
+{"id": "klimt", "t": "L'étreinte", "s": "or et mosaïque", "h": "deux manteaux se rejoignent et échangent leurs motifs", "g": "boucle", "w": false, "v": "../projets/petites-boucles/klimt.mp4", "p": "apercus/klimt.webp"},
+{"id": "estampe", "t": "Averse sur le pont", "s": "estampe japonaise", "h": "chaque planche de bois imprime une couleur, puis il pleut et les passants courent", "g": "boucle", "w": false, "v": "../projets/petites-boucles/estampe.mp4", "p": "apercus/estampe.webp"},
+{"id": "papel", "t": "Bal de papier", "s": "papel picado", "h": "un squelette découpé saute de feuille en feuille pour inviter sa belle à danser", "g": "boucle", "w": false, "v": "../projets/petites-boucles/papel.mp4", "p": "apercus/papel.webp"},
+{"id": "gravure", "t": "La Lune éternue", "s": "gravure du XIXe siècle", "h": "un ballon monte chatouiller le nez de la Lune endormie", "g": "boucle", "w": false, "v": "../projets/petites-boucles/gravure.mp4", "p": "apercus/gravure.webp"},
+{"id": "popup", "t": "La ville pliée", "s": "livre pop-up", "h": "la page s'ouvre, une ville se déplie, la nuit tombe, tout se replie", "g": "boucle", "w": false, "v": "../projets/petites-boucles/popup.mp4", "p": "apercus/popup.webp"},
+{"id": "persane", "t": "La huppe sort du cadre", "s": "miniature persane", "h": "l'oiseau quitte le jardin peint, cueille une fleur d'or dans la marge et la rapporte", "g": "boucle", "w": false, "v": "../projets/petites-boucles/persane.mp4", "p": "apercus/persane.webp"},
+{"id": "rayonx", "t": "Contrôle des bagages", "s": "rayons X d'aéroport", "h": "dans sa valise, un chat vole le poisson de la valise voisine", "g": "boucle", "w": false, "v": "../projets/petites-boucles/rayonx.mp4", "p": "apercus/rayonx.webp"},
+{"id": "tricot", "t": "Le fil tiré", "s": "tricot jacquard", "h": "un renne court sur un pull, un chat tire le fil et l'image se détricote", "g": "boucle", "w": false, "v": "../projets/petites-boucles/tricot.mp4", "p": "apercus/tricot.webp"},
+{"id": "affiche", "t": "La locomotive", "s": "affiche constructiviste", "h": "des ouvriers en triangles assemblent une locomotive, elle part et la relève arrive", "g": "boucle", "w": false, "v": "../projets/petites-boucles/affiche.mp4", "p": "apercus/affiche.webp"},
+{"id": "ombres", "t": "Le pêcheur de lune", "s": "théâtre d'ombres", "h": "un pêcheur attrape la lune, le ciel s'éteint, il la rend", "g": "boucle", "w": false, "v": "../projets/petites-boucles/ombres.mp4", "p": "apercus/ombres.webp"},
+{"id": "crayon", "t": "Le crayon volé", "s": "dessin animé au crayon", "h": "un personnage à peine dessiné vole le crayon et se dessine une porte", "g": "boucle", "w": false, "v": "../projets/petites-boucles/crayon.mp4", "p": "apercus/crayon.webp"},
+{"id": "egypte", "t": "Le soleil avalé", "s": "peinture de tombe égyptienne", "h": "la barque solaire passe, un serpent avale le soleil la nuit, un chat le lui fait rendre", "g": "boucle", "w": false, "v": "../projets/petites-boucles/egypte.mp4", "p": "apercus/egypte.webp"},
+{"id": "cyanotype", "t": "Le papillon bleu", "s": "cyanotype", "h": "le soleil bleuit le papier autour des plantes, une empreinte de papillon s'envole", "g": "boucle", "w": false, "v": "../projets/petites-boucles/cyanotype.mp4", "p": "apercus/cyanotype.webp"},
+{"id": "sable", "t": "Le mandala", "s": "mandala de sable", "h": "quatre cornets versent un mandala, une coccinelle le traverse, un balai l'efface", "g": "boucle", "w": false, "v": "../projets/petites-boucles/sable.mp4", "p": "apercus/sable.webp"},
+{"id": "azulejo", "t": "La baleine et la tempête", "s": "carreaux de faïence", "h": "un bateau, une tempête et une baleine sur un mur dont seuls les carreaux bougent", "g": "boucle", "w": false, "v": "../projets/petites-boucles/azulejo.mp4", "p": "apercus/azulejo.webp"},
+{"id": "grotte", "t": "La torche", "s": "peinture préhistorique", "h": "une torche s'approche, les bêtes peintes s'enfuient, une main laisse son empreinte", "g": "boucle", "w": false, "v": "../projets/petites-boucles/grotte.mp4", "p": "apercus/grotte.webp"},
+{"id": "vase", "t": "Le lièvre et la lance", "s": "vase grec à figures noires", "h": "le chasseur lance sa lance, le lièvre la ramasse, la poursuite s'inverse", "g": "boucle", "w": false, "v": "../projets/petites-boucles/vase.mp4", "p": "apercus/vase.webp"},
+{"id": "vitrail", "t": "L'oiseau de verre", "s": "vitrail gothique", "h": "le jour se lève derrière la vitre, un oiseau de verre fait le tour de la fenêtre", "g": "boucle", "w": false, "v": "../projets/petites-boucles/vitrail.mp4", "p": "apercus/vitrail.webp"},
+{"id": "cafe", "t": "Le café du soleil", "s": "dessin animé de 1930", "h": "une tasse de café réveille le soleil", "g": "boucle", "w": false, "v": "../projets/petites-boucles/cafe.mp4", "p": "apercus/cafe.webp"},
+{"id": "bille", "t": "La bille", "s": "affiche Bauhaus", "h": "une bille descend l'affiche, puis l'affiche se retourne", "g": "boucle", "w": false, "v": "../projets/petites-boucles/bille.mp4", "p": "apercus/bille.webp"},
+{"id": "points", "t": "Quatre saisons", "s": "pointillisme", "h": "un banc, deux inconnus, quatre saisons", "g": "boucle", "w": false, "v": "../projets/petites-boucles/points.mp4", "p": "apercus/points.webp"},
+{"id": "histoire-ia", "t": "Can machines think?", "s": "une époque, un graphisme", "h": "l'histoire de l'IA de 1950 à 2022, en anglais", "g": "voix", "w": false, "v": "../projets/histoire-ia/histoire-ia.mp4", "p": "apercus/histoire-ia.webp"},
+{"id": "anglais-1066", "t": "You already speak French", "s": "broderie de Bayeux", "h": "comment 1066 a rempli l'anglais de mots français, en anglais", "g": "voix", "w": false, "v": "../projets/anglais-1066/you-already-speak-french.mp4", "p": "apercus/anglais-1066.webp"},
+{"id": "garage-plage", "t": "Un garage, une plage", "s": "papier découpé à motifs", "h": "le genre des mots français, en anglais et en français", "g": "voix", "w": false, "v": "../projets/garage-plage/garage-plage.mp4", "p": "apercus/garage-plage.webp"},
+{"id": "forge-des-mots", "t": "La Forge des Mots", "s": "mine de dessin animé", "h": "promo de l'appli, en anglais et en français", "g": "voix", "w": false, "v": "../projets/forge-des-mots/forge-des-mots.mp4", "p": "apercus/forge-des-mots.webp"},
+{"id": "effet-papillon", "t": "L'Effet Papillon", "s": "mosaïque de tesselles", "h": "version française ; la version anglaise est dans le même dossier", "g": "voix", "w": true, "v": "../projets/effet-papillon/livrables/effet-papillon.mp4", "p": "apercus/effet-papillon.webp"}];
+const $ = i => document.getElementById(i), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const salle = $('salle'), film = $('film'); let n = 0, suite = false; // suite : enchaîner les films
+const fine = x => x.replace(/ ([;:!?])/g, '\u00a0$1'), adresse = h => { try { location.replace('#' + h); } catch {} };
+const tableau = v => { // une image animée dans le dépôt, une petite vidéo muette en ligne
+  if (/webp$/.test(v.p)) { const i = new Image(); i.src = v.p; i.alt = ''; i.loading = 'lazy'; i.className = 'cadre'; return i; }
+  const e = document.createElement('video'); e.className = 'cadre'; e.muted = e.loop = e.playsInline = true; e.preload = 'none'; e.poster = v.p; e.dataset.src = v.v; return e; };
+const vue = new IntersectionObserver(L => L.forEach(({ target: e, isIntersecting: o }) => { if (calme || salle.open) return; if (o) { if (!e.src) e.src = e.dataset.src; e.play().catch(() => {}); } else e.pause(); }), { rootMargin: '60px' });
+const montre = i => { n = (i + V.length) % V.length; const v = V[n], c = $('cartel'), b = document.createElement('b'); film.src = v.v; film.loop = !suite; b.textContent = fine(v.t); c.replaceChildren(b, fine(v.s + ' : ' + v.h)); if (!salle.open) salle.showModal(); document.querySelectorAll('video.cadre').forEach(e => e.pause()); film.play().catch(() => {}); adresse(v.id); };
+const ferme = () => { film.pause(); film.removeAttribute('src'); film.load(); suite = false; adresse('galerie'); document.querySelectorAll('video.cadre').forEach(e => { vue.unobserve(e); vue.observe(e); }); };
+V.forEach((v, i) => { const b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span'), im = tableau(v); t.textContent = fine(v.t); s.textContent = v.s; if (v.w) b.className = 'large'; b.append(im, t, s); b.onclick = () => montre(i); $(v.g).append(b); if (im.tagName === 'VIDEO') vue.observe(im); });
+const g = tableau(V[0]); $('une').append(g); if (g.tagName === 'VIDEO') vue.observe(g);
+$('intro').textContent = V.length + ' films dessinés en code, chacun dans un graphisme différent. Touchez un tableau pour le voir en entier.';
+$('une').onclick = () => montre(0); $('lancer').onclick = () => { suite = true; montre(0); }; film.onended = () => { if (suite) montre(n + 1); }; $('avant').onclick = () => montre(n - 1); $('apres').onclick = () => montre(n + 1); $('fermer').onclick = () => salle.close(); salle.onclose = ferme;
+addEventListener('keydown', e => { if (salle.open && e.key === 'ArrowLeft') montre(n - 1); if (salle.open && e.key === 'ArrowRight') montre(n + 1); });
+const ouvre = () => { const i = V.findIndex(v => '#' + v.id === location.hash); if (i >= 0 && !(salle.open && i === n)) montre(i); }; addEventListener('hashchange', ouvre); ouvre();
+}
+</script></body></html>

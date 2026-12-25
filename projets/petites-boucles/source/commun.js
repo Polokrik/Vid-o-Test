@@ -14,7 +14,7 @@ const rgb = x => [parseInt(x.slice(1, 3), 16), parseInt(x.slice(3, 5), 16), pars
 const mix = (a, b, k) => { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round(lerp(v, q[i], k)).toString(16).padStart(2, '0')).join(''); };
 function lisse(P, ferme = true, k = 1 / 6) { const p = new Path2D(), n = P.length, q = i => ferme ? P[(i + n) % n] : P[clamp(i, 0, n - 1)]; p.moveTo(...P[0]); for (let i = 0; i < (ferme ? n : n - 1); i++) { const a = q(i - 1), b = q(i), c = q(i + 1), d = q(i + 2); p.bezierCurveTo(b[0] + (c[0] - a[0]) * k, b[1] + (c[1] - a[1]) * k, c[0] - (d[0] - b[0]) * k, c[1] - (d[1] - b[1]) * k, c[0], c[1]); } if (ferme) p.closePath(); return p; }
 const poly = (P, ferme = true) => { const p = new Path2D(); P.forEach((a, i) => i ? p.lineTo(...a) : p.moveTo(...a)); if (ferme) p.closePath(); return p; };
-const rond = (x, y, r, r2 = r, a = 0) => { const p = new Path2D(); p.ellipse(x, y, r, r2, a, 0, TAU); return p; };
+const rond = (x, y, r, r2 = r, a = 0) => { r = Math.max(0, r); r2 = Math.max(0, r2); const p = new Path2D(); p.ellipse(x, y, r, r2, a, 0, TAU); return p; };
 const pose = (c, x, y, a, s, fn, sy = s) => { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, sy); fn(); c.restore(); };
 const grain = (c, f, a, mode = 'overlay') => { const g = garde('grain', g => pixels(g, 512, 512, (x, y) => { const v = 255 * h(x, y, 99); return [v, v, v]; }), 512, 512); c.save(); c.globalAlpha = a; c.globalCompositeOperation = mode; const ox = 512 * h(f, 1), oy = 512 * h(f, 2); for (let x = -ox; x < W; x += 512) for (let y = -oy; y < H; y += 512) c.drawImage(g, x, y); c.restore(); };
 // cellules de Voronoï d'une liste de points, découpées dans un polygone convexe

@@ -15,6 +15,7 @@ Ne pas supposer un goût ou un style par défaut : la variété est le but du d�
 | Quoi | Où |
 | --- | --- |
 | Vidéo ou création produite | `projets/<nom>/` (README, sources, livrable) |
+| Aperçu d'une vidéo finie | une ligne dans `demos/videos.tsv`, puis `python3 demos/faire.py` |
 | Skill vidéo ou design | `skills/video/` ou `skills/design/` |
 | Skill installé par `npx skills` | `.agents/skills/` (suivi par `skills-lock.json`), sans copie dans `skills/` |
 | Nouveau style visuel | une entrée dans `IDENTITES.md`, avec aperçu dans `apercus/` |

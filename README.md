@@ -4,7 +4,7 @@ Ce dépôt rassemble les skills de **création vidéo** et de **design** utilis�
 
 Guide d'utilisation (méthode, styles, prompts, Voice Studio) : [Créer des vidéos animées avec Claude Code — guide pratique](https://claude.ai/artifact/XhTHgM9VqPRhZiqXy8EJQE).
 
-**Pour choisir un style : [IDENTITES.md](IDENTITES.md)**, l'index visuel. Vidéos déjà faites : [`projets/`](projets/). Outils et assets externes : [catalogue](skills/design/ressources-design/references/catalogue.md).
+**Pour choisir un style : [IDENTITES.md](IDENTITES.md)**, l'index visuel. Vidéos déjà faites, avec aperçus animés : **[Vidéothèque](demos/)** (fichiers dans [`projets/`](projets/)). Outils et assets externes : [catalogue](skills/design/ressources-design/references/catalogue.md).
 
 ## Contenu
 

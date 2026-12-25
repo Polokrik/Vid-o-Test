@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Vidéothèque de styles</title>
+<meta name="claude:search" content="Galerie de courtes vidéos d'animation, chacune dans un style graphique différent : néon, tangram, estampe, gravure, vitrail, tricot. On touche un tableau pour voir le film entier avec le son, puis on passe au suivant. Les films sont accrochés sur un mur rouge de musée. Autres noms : catalogue de démos, showreel, portfolio de motion design.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--mur:#7c1626;--bas:#5e0f1c;--clair:#fff4ea;--encre:#24070c;--vif:#ffc2d1}
+:root[data-theme=dark]{--mur:#4d0d18;--bas:#360810}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mur:#4d0d18;--bas:#360810}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mur);color:var(--clair);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(20px,5vw,72px);align-items:center;max-width:1240px;margin:auto}
+h1,h2{font:400 clamp(34px,6vw,52px)/1.05 Gloock,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px)}
+p{margin:0 0 18px;max-width:46ch}
+button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--vif);outline-offset:4px}
+.gros{background:var(--clair);color:var(--encre);min-height:48px;padding:0 22px;border-radius:4px}
+#une{width:clamp(150px,34vw,330px)}
+.cadre{display:block;width:100%;background:#1a0508;border:6px solid #1f1310;box-shadow:0 0 0 2px #c79a4b,0 14px 26px rgba(20,0,4,.55);aspect-ratio:9/16;object-fit:cover}
+section{max-width:1240px;margin:auto}
+.mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:30px 20px;align-items:start}
+.voix{background:var(--bas)}
+.large{grid-column:span 2}.large .cadre{aspect-ratio:16/9}
+.mur button{display:block;width:100%}
+.mur b,.mur span{display:block;margin-top:12px;line-height:1.25}
+.mur span{margin-top:2px;font-weight:400;font-size:14px;opacity:.86}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#140306;color:var(--clair)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog video{width:100%;height:100%;object-fit:contain;background:#000}
+.pied{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px max(3vw,14px) 18px}
+.pied button{min-width:48px;min-height:48px;border-radius:4px;background:var(--mur);text-align:center;padding:0 14px}
+.pied p{margin:0;font-size:15px;line-height:1.35;max-width:none}.pied p b{display:block;font-size:17px}
+#fermer{position:absolute;top:10px;right:10px;min-height:48px;padding:0 18px;border-radius:4px;background:rgba(20,3,6,.8)}
+@media(max-width:420px){.mur{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
+</style></head><body>
+<header><div><h1>Vidéothèque de styles</h1><p id="intro"></p><button class="gros" id="lancer">Tout regarder avec le son</button></div><button id="une" aria-label="Ouvrir le premier film"></button></header>
+<section><h2>Boucles muettes</h2><p>Pas un mot, une musique, et la dernière image rejoint la première.</p><div class="mur" id="boucle"></div></section>
+<div class="voix"><section><h2>Films avec voix</h2><p>Plus longs, avec une narration.</p><div class="mur" id="voix"></div></section></div>
+<dialog id="salle" aria-label="Lecteur"><video id="film" controls playsinline loop></video><button id="fermer">Fermer</button><div class="pied"><button id="avant" aria-label="Film précédent">←</button><p id="cartel" aria-live="polite"></p><button id="apres" aria-label="Film suivant">→</button></div></dialog>
+<script>
+{
+const V = /*VIDEOS*/[];
+const $ = i => document.getElementById(i), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const salle = $('salle'), film = $('film'); let n = 0, suite = false; // suite : enchaîner les films
+const fine = x => x.replace(/ ([;:!?])/g, '\u00a0$1'), adresse = h => { try { location.replace('#' + h); } catch {} };
+const tableau = v => { // une image animée dans le dépôt, une petite vidéo muette en ligne
+  if (/webp$/.test(v.p)) { const i = new Image(); i.src = v.p; i.alt = ''; i.loading = 'lazy'; i.className = 'cadre'; return i; }
+  const e = document.createElement('video'); e.className = 'cadre'; e.muted = e.loop = e.playsInline = true; e.preload = 'none'; e.poster = v.p; e.dataset.src = v.v; return e; };
+const vue = new IntersectionObserver(L => L.forEach(({ target: e, isIntersecting: o }) => { if (calme || salle.open) return; if (o) { if (!e.src) e.src = e.dataset.src; e.play().catch(() => {}); } else e.pause(); }), { rootMargin: '60px' });
+const montre = i => { n = (i + V.length) % V.length; const v = V[n], c = $('cartel'), b = document.createElement('b'); film.src = v.v; film.loop = !suite; b.textContent = fine(v.t); c.replaceChildren(b, fine(v.s + ' : ' + v.h)); if (!salle.open) salle.showModal(); document.querySelectorAll('video.cadre').forEach(e => e.pause()); film.play().catch(() => {}); adresse(v.id); };
+const ferme = () => { film.pause(); film.removeAttribute('src'); film.load(); suite = false; adresse('galerie'); document.querySelectorAll('video.cadre').forEach(e => { vue.unobserve(e); vue.observe(e); }); };
+V.forEach((v, i) => { const b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span'), im = tableau(v); t.textContent = fine(v.t); s.textContent = v.s; if (v.w) b.className = 'large'; b.append(im, t, s); b.onclick = () => montre(i); $(v.g).append(b); if (im.tagName === 'VIDEO') vue.observe(im); });
+const g = tableau(V[0]); $('une').append(g); if (g.tagName === 'VIDEO') vue.observe(g);
+$('intro').textContent = V.length + ' films dessinés en code, chacun dans un graphisme différent. Touchez un tableau pour le voir en entier.';
+$('une').onclick = () => montre(0); $('lancer').onclick = () => { suite = true; montre(0); }; film.onended = () => { if (suite) montre(n + 1); }; $('avant').onclick = () => montre(n - 1); $('apres').onclick = () => montre(n + 1); $('fermer').onclick = () => salle.close(); salle.onclose = ferme;
+addEventListener('keydown', e => { if (salle.open && e.key === 'ArrowLeft') montre(n - 1); if (salle.open && e.key === 'ArrowRight') montre(n + 1); });
+const ouvre = () => { const i = V.findIndex(v => '#' + v.id === location.hash); if (i >= 0 && !(salle.open && i === n)) montre(i); }; addEventListener('hashchange', ouvre); ouvre();
+}
+</script></body></html>
