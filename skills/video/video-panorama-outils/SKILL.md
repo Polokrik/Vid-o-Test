@@ -18,6 +18,7 @@ Dernière vérification des faits : octobre 2026. Les repos bougent vite : revé
 | montage de rushes (couper les silences, sous-titres, B-roll) | nateherkai/hyperframes-student-kit, Barty-Bart/motion-graphics | pour de vraies vidéos tournées |
 | 3D, claymation | **Blender** (outils MCP Blender, souvent déjà disponibles en session : `mcp__Blender__*`) ; blender-mcp (ahujasid/mcp-for-blender) | lourd en machine ; Eevee suffit pour du stylisé |
 | images/clips générés | API externes (Higgsfield, HeyGen, OpenRouter…) ou **ComfyUI en local** (skill `video-assets-comfyui`, non testée) | payant ou GPU ; à réserver aux plans que le code ne sait pas faire |
+| physique, particules, halo dans une scène three.js | **Rapier + three.quarks + Postprocessing** | testés ensemble sans carte graphique le 2026-12-25 ; fixer `Math.random` pour un rendu image par image ; détails et licences dans le catalogue (`ressources-design`) |
 | animation web (pas vidéo) | motion.dev / Framer Motion, lottie-web | pas de rendu MP4 |
 | « Claude Motion » | fonction officielle en bêta (offres Team/Enterprise), export MP4, animations par code, consomme le quota | probablement inutile ici : notre chaîne fait l'équivalent gratuitement |
 

@@ -29,6 +29,8 @@ Ce skill est un index : il dit **quelle ressource ouvrir pour quel besoin**. Le 
 | Concevoir sur un canevas avec un agent, renvoyer vers le code | pen.dev |
 | Blocs React live à copier | Bencho |
 | Texte animé en écriture manuscrite | tegaki (installé, voir `docs/tegaki.md`) |
+| Physique, étincelles, halo lumineux dans une scène 3D en code | Rapier, three.quarks, Postprocessing (testés ensemble, `three@0.187`) |
+| Décor 3D généré, ville réelle, squelette de personnage | Infinigen, CesiumJS, UniRig (non testés) |
 
 ## Ajouter une ressource
 
