@@ -37,18 +37,23 @@ def grille(g, n):
     for i in range(0, len(V), n):
         o.append('<tr>' + ''.join(f"<td width=\"{100 // n}%\" valign=\"top\"><a href=\"../{v['fichier']}\"><img src=\"apercus/{v['id']}.webp\" alt=\"{html.escape(v['titre'])}\" width=\"100%\"></a><br><b>{html.escape(v['titre'])}</b><br>{html.escape(v['style'])}<br><sub>{html.escape(v['histoire'])}</sub></td>" for v in V[i:i + n]) + '</tr>')
     return '\n'.join(o + ['</table>'])
-nb = sum(v['groupe'] == 'boucle' for v in L)
+nb, ni, nv = (sum(v['groupe'] == g for v in L) for g in ('boucle', 'illusion', 'voix'))
 (ICI / 'README.md').write_text(f"""# Vidéothèque
 
 {len(L)} vidéos du dépôt, avec un aperçu animé de 5 secondes chacune. Toucher un aperçu ouvre la vidéo entière avec le son.
 Sur un ordinateur, `index.html` les montre toutes sur une seule page avec un lecteur.
+
+## Illusions : {ni}
+Des images qui trompent l'œil, muettes elles aussi. L'explication de chacune est dans [`projets/illusions`](../projets/illusions/).
+
+{grille('illusion', 4)}
 
 ## Boucles muettes : {nb}
 Aucun mot, une musique, et la dernière image rejoint la première. Pour en refaire une dans le même style, donner son nom de fichier : « une boucle dans le style `neon` ».
 
 {grille('boucle', 4)}
 
-## Films avec voix : {len(L) - nb}
+## Films avec voix : {nv}
 
 {grille('voix', 3)}
 

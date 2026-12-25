@@ -1,11 +1,12 @@
 // node rendu.mjs <film> images 0,1.5,3 sortie.png [largeur]     planche d'images choisies
-// node rendu.mjs <film> video sortie.mp4 [pages en parallèle]    film entier, sans son
+// node rendu.mjs <film> video sortie.mp4 [pages en parallèle]    film entier, sans son ; <film> peut être un chemin (./neon)
 import { createRequire } from 'module'; import { spawn } from 'child_process'; import path from 'path'; import fs from 'fs'; import { fileURLToPath } from 'url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ici = path.dirname(fileURLToPath(import.meta.url)), [film, mode, a, b, n] = process.argv.slice(2);
-const nav = await chromium.launch();
-const ouvrir = async () => { const p = await nav.newPage(); p.on('pageerror', e => { console.error('ERREUR', e.message); process.exit(1); }); p.on('console', m => console.log(m.text()));
-  await p.setContent('<canvas id="k" width="1080" height="1920"></canvas>'); for (const f of ['commun.js', film + '.js']) await p.addScriptTag({ path: path.join(ici, f) });
+const nav = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const ouvrir = async () => { const p = await nav.newPage(); p.on('pageerror', e => { console.error('ERREUR', e.message); process.exit(1); }); p.on('console', m => /GL Driver|Canvas2D/.test(m.text()) || console.log(m.text()));
+  await p.setContent('<canvas id="k" width="1080" height="1920"></canvas>'); for (const f of ['commun.js', film + '.js']) await p.addScriptTag({ path: f.includes('/') ? path.resolve(f) : path.join(ici, f) });
+  const bes = await p.evaluate(() => FILM.besoins), base = path.dirname(film.includes('/') ? path.resolve(film) : ici); if (bes) await p.evaluate(s => FILM.recoit(s), bes.map(f => fs.readFileSync(path.join(base.startsWith('/tmp') ? process.cwd() : base, f), 'utf8')));   // un film peut en contenir d'autres
   await p.evaluate(() => { window.ctx = document.getElementById('k').getContext('2d'); window.image = (t, q) => { ctx.reset(); FILM.draw(ctx, t); return document.getElementById('k').toDataURL('image/jpeg', q).split(',')[1]; }; }); return p; };
 const page = await ouvrir(), D = await page.evaluate(() => FILM.D), t0 = Date.now();
 if (mode === 'images') {

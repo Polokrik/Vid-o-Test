@@ -36,6 +36,7 @@ dialog video{width:100%;height:100%;object-fit:contain;background:#000}
 @media(max-width:420px){.mur{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
 </style></head><body>
 <header><div><h1>Vidéothèque de styles</h1><p id="intro"></p><button class="gros" id="lancer">Tout regarder avec le son</button></div><button id="une" aria-label="Ouvrir le premier film"></button></header>
+<section><h2>Illusions</h2><p>Dix images qui trompent l’œil. Elles se regardent deux fois.</p><div class="mur" id="illusion"></div></section>
 <section><h2>Boucles muettes</h2><p>Pas un mot, une musique, et la dernière image rejoint la première.</p><div class="mur" id="boucle"></div></section>
 <div class="voix"><section><h2>Films avec voix</h2><p>Plus longs, avec une narration.</p><div class="mur" id="voix"></div></section></div>
 <dialog id="salle" aria-label="Lecteur"><video id="film" controls playsinline loop></video><button id="fermer">Fermer</button><div class="pied"><button id="avant" aria-label="Film précédent">←</button><p id="cartel" aria-live="polite"></p><button id="apres" aria-label="Film suivant">→</button></div></dialog>

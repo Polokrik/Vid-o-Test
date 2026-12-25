@@ -1,4 +1,4 @@
-# Une musique par film. usage : python musique.py <film> > son/index.html
+# Une musique par film. usage : python musique.py <film> [partitions.py] > son/index.html
 # Unité : la croche, 0,25 s (120 à la noire). La partition est jouée trois tours de suite ; son.sh ne garde que celui du milieu,
 # pour que les résonances de la fin débordent sur le début : la musique boucle comme l'image.
 import sys
@@ -367,7 +367,8 @@ def tangram():                  # bois et cordes pincées : cliquetis, poisson, 
     n('MA',52,.5,79);n('MA',52.5,.5,83);n('MA',53,1,86);n('PZ',52,.5,55,62);n('MA',54.5,.5,81);n('MA',55,.5,78)
     for i in range(12):n('WB',46.5+i*.5,.5,37)
     return 56,{'CB':'bass gain=0.6','UK':'uke gain=0.5','MA':'marimba role=melody gain=0.7','GL':'glass gain=0.55','PZ':'pizz gain=0.75','CR':'drums kit=acoustic gain=0.2','WB':'drums kit=acoustic gain=0.3','FL':'flute role=melody gain=0.55','CQ':'brass gain=0.5','HP':'harp gain=0.5'}
-N,I=globals()[FILM]()
+if len(sys.argv)>2:exec(open(sys.argv[2]).read())                                                  # partitions d'un autre projet
+N,I,*Q=globals()[FILM]();Q=Q[0] if Q else 120                                                        # troisième valeur facultative : le tempo
 V={v:[(t+2*N*k,d,p) for k in range(3) for t,d,p in E] for v,E in V.items()}
 NM=['C','^C','D','^D','E','F','^F','G','^G','A','^A','B']
 def abc(m):
@@ -403,11 +404,11 @@ X:1
 T:'''+FILM+'''
 M:4/4
 L:1/16
-Q:1/4=120
+Q:1/4='''+str(Q)+'''
 K:C
 '''+'\n'.join(out)+'''
 </script>
 <script>
-const tl=gsap.timeline({paused:true});tl.addLabel('scene:a',0);tl.fromTo('#s',{opacity:1},{opacity:1,duration:'''+str(N*3/4)+'''},0);
+const tl=gsap.timeline({paused:true});tl.addLabel('scene:a',0);tl.fromTo('#s',{opacity:1},{opacity:1,duration:'''+str(N*90/Q)+'''},0);
 window.__timelines=window.__timelines||{};window.__timelines['film']=tl;
 </script></body></html>''')
