@@ -1,5 +1,5 @@
 // node rendu.mjs <film> images 0,1.5,3 sortie.png [largeur]     planche d'images choisies
-// node rendu.mjs <film> video sortie.mp4 [pages en parallèle]    film entier, sans son ; <film> peut être un chemin (./neon)
+// node rendu.mjs <film> video sortie.mp4 [pages en parallèle]    film entier, sans son (CRF=4 : copie presque exacte, utile pour les trames d'impression) ; <film> peut être un chemin (./neon)
 import { createRequire } from 'module'; import { spawn } from 'child_process'; import path from 'path'; import fs from 'fs'; import { fileURLToPath } from 'url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ici = path.dirname(fileURLToPath(import.meta.url)), [film, mode, a, b, n] = process.argv.slice(2);
@@ -16,7 +16,7 @@ if (mode === 'images') {
   tmp.forEach(f => fs.unlinkSync(f)); console.log(film, D + ' s', Math.round((Date.now() - t0) / T.length) + ' ms par image');
 } else {
   const N = Math.round(D * 24), k = +(b || 3), pages = [page, ...await Promise.all([...Array(k - 1)].map(ouvrir))], buf = new Map(); let suiv = 0, ecrit = 0, plein;
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', '24', '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', a], { stdio: ['pipe', 'inherit', 'inherit'] }), fin = new Promise(r => ff.on('close', r));
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', '24', '-i', '-', '-c:v', 'libx264', '-crf', process.env.CRF || '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', a], { stdio: ['pipe', 'inherit', 'inherit'] }), fin = new Promise(r => ff.on('close', r));
   await Promise.all(pages.map(async p => { while (suiv < N) { const i = suiv++; buf.set(i, Buffer.from(await p.evaluate(t => image(t, .97), i / 24), 'base64')); while (buf.has(ecrit)) { if (!ff.stdin.write(buf.get(ecrit))) await new Promise(r => ff.stdin.once('drain', r)); buf.delete(ecrit++); } } }));
   ff.stdin.end(); await fin; console.log('fini', film, N, 'images', ((Date.now() - t0) / 1000).toFixed(0) + ' s');
 }

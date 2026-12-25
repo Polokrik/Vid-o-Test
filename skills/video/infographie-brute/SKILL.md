@@ -57,6 +57,12 @@ Copier `brute.css` et `brute.js` dans `<projet>/assets/` puis les inclure après
 ## Exemple
 `examples/demo/index.html` : mini-parcours de caméra sur 3 blocs puis dézoom. Le recopier dans un projet `om new` (voir README de l'exemple).
 
+## Leçons du film `descente` (`projets/un-film-par-skill`)
+- **Une échelle vraie est une histoire.** Fixer les pixels par unité, poser chaque élément à sa vraie place et laisser les longs vides : « rien », « toujours rien ».
+- **Le compteur défile pendant le trajet** et s'arrête sur la valeur exacte. Le relier à la position de la caméra, pas aux étapes.
+- **Rien ne passe derrière le compteur** : effacer un objet dès que la caméra le quitte.
+- **La première image** : cacher avec `gsap.set(...)` avant la timeline. Un `tl.set(..., 0)` ne s'applique pas à l'image 0, et l'élément clignote à chaque tour de boucle.
+
 ## Contrôles qualité
 - Le texte reste lisible à pleine taille quand la caméra s'arrête sur un bloc.
 - Pas plus de 2 couleurs vives par plan ; le rouge reste sous ~10 % du temps d'écran.

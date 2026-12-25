@@ -1,0 +1,16 @@
+// Myxomycète : des milliers de cellules qui sentent, tournent, avancent et laissent une trace ; la trace s'étale et s'évapore. Même code dans la page interactive et dans le film.
+// L'idée cachée : en 2010, Tero et ses collègues ont nourri un Physarum avec des flocons posés comme les villes autour de Tokyo ; il a retracé un réseau proche de celui des trains.
+(function (g) {
+  function hasard(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  g.Moisi = class { constructor(w, h, n, graine, o) { Object.assign(this, { w, h, n, r: hasard(graine), p: Object.assign({ sens: 9, angle: .42, tourne: .36, pas: 1.05, depot: 5, reste: .905, faim: 1 }, o) }); this.x = new Float32Array(n); this.y = new Float32Array(n); this.a = new Float32Array(n); this.T = new Float32Array(w * h); this.B = new Float32Array(w * h); this.F = new Float32Array(w * h); this.seme(); }
+    seme(cx, cy, d) { const { w, h, n, r } = this; for (let i = 0; i < n; i++) { const a = r() * 6.2832; if (d) { const q = d * Math.sqrt(r()); this.x[i] = cx + Math.cos(a) * q; this.y[i] = cy + Math.sin(a) * q; } else { this.x[i] = r() * w; this.y[i] = r() * h; } this.a[i] = r() * 6.2832; } }
+    pas() { const { w, h, n, x, y, a, T, B, F, p, r } = this, { sens, angle, tourne, pas, depot, reste, faim } = p, W = w - 1, H = h - 1;
+      const lit = (X, Y) => { X = X < 0 ? X + w : X >= w ? X - w : X; Y = Y < 0 ? Y + h : Y >= h ? Y - h : Y; const i = (Y | 0) * w + (X | 0); return T[i] + F[i] * faim; };
+      for (let i = 0; i < n; i++) { let A = a[i], X = x[i], Y = y[i]; const c = lit(X + Math.cos(A) * sens, Y + Math.sin(A) * sens), l = lit(X + Math.cos(A - angle) * sens, Y + Math.sin(A - angle) * sens), d = lit(X + Math.cos(A + angle) * sens, Y + Math.sin(A + angle) * sens);
+        if (c >= l && c >= d) A += (r() - .5) * .08; else if (c < l && c < d) A += r() < .5 ? -tourne : tourne; else A += l > d ? -tourne : tourne;
+        X += Math.cos(A) * pas; Y += Math.sin(A) * pas; if (X < 0) X += w; else if (X >= w) X -= w; if (Y < 0) Y += h; else if (Y >= h) Y -= h; if (!(X >= 0 && X < w)) X = 0; if (!(Y >= 0 && Y < h)) Y = 0; x[i] = X; y[i] = Y; a[i] = A; const k = (Y | 0) * w + (X | 0); if (T[k] < 260) T[k] += depot; }
+      for (let j = 0; j < h; j++) { const u = (j ? j - 1 : H) * w, v = j * w, z = (j < H ? j + 1 : 0) * w; for (let i = 0; i < w; i++) { const l = i ? i - 1 : W, d = i < W ? i + 1 : 0; B[v + i] = reste * (.36 * T[v + i] + .11 * (T[v + l] + T[v + d] + T[u + i] + T[z + i]) + .05 * (T[u + l] + T[u + d] + T[z + l] + T[z + d])); } }
+      this.T = B; this.B = T; }
+    // lâcher prise : une part des cellules meurt et renaît là où il y a à manger ; la trace laissée hors de la nourriture s'efface plus vite
+    renouvelle(part, efface) { const { w, h, n, r, F, T } = this; for (let k = n * part | 0; k > 0; k--) { const X = r() * w, Y = r() * h; if (F[(Y | 0) * w + (X | 0)] <= 0 && r() > .06) continue; const i = r() * n | 0; this.x[i] = X; this.y[i] = Y; this.a[i] = r() * 6.2832; } if (efface < 1) { const dur = efface * efface * efface; for (let i = 0; i < w * h; i++) if (F[i] < 0) T[i] *= F[i] < -8 ? dur : efface; } } };
+})(typeof window !== 'undefined' ? window : globalThis);

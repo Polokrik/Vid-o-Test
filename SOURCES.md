@@ -26,6 +26,10 @@ Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papie
 
 `projets/illusions` (2026-12-25) : dessins, volumes et partitions originaux, aucune image ni police externe. Les principes sont connus et repris sans copier d'œuvre : objets ambigus à la manière de Kokichi Sugihara (`miroir`), escalier de Lionel et Roger Penrose (`escalier`), vase d'Edgar Rubin (`profils`), « losange perpétuel » d'Oliver Flynn et Arthur Shapiro (`escargot`), contraste de Munker et White (`cameleon`), zootrope en volume (`zootrope`), pavage du plan (`pavage`), forme révélée par le mouvement (`fantome`). Outil : Blender en module Python `bpy` (GPL, non copié dans le dépôt ; la licence ne s'étend pas aux images rendues).
 
+`projets/un-film-par-skill` (2026-12-25) : dessins, volumes et partitions originaux. Polices Anton et Roboto Condensed (SIL OFL 1.1), licences jointes ; GSAP repris du dossier de la Forge des Mots. `page.html` charge p5.js (LGPL 2.1) et deux polices depuis Internet, comme le modèle d'`algorithmic-art`. Outils non copiés : Rapier (Apache 2.0), Blender `bpy` (GPL). Règle des cellules de `myxo` d'après Jeff Jones (2010), écrite ici.
+
 Le dépôt est privé. Avant de le rendre public, vérifiez les lignes « à vérifier » et « non précisée ».
+
+Modifications locales (2026-12-25) : `infographie-brute/kit/brute.js`, le grain manquait sur la première image. Ajouts à la fin de `infographie-brute/SKILL.md` de `paint/reference.md` et de `take-one/references/styles/riso-pop.md` : leçons tirées des films.
 
 Modifications locales (2026-12-24) : GIF de démonstration retirés de `huashu-art-motion/assets/showcase/` et `rossark-motion-skill/demo/` ; leurs README pointent encore vers ces images, visibles sur les dépôts d'origine.

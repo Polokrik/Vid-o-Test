@@ -36,6 +36,7 @@ dialog video{width:100%;height:100%;object-fit:contain;background:#000}
 @media(max-width:420px){.mur{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
 </style></head><body>
 <header><div><h1>Vidéothèque de styles</h1><p id="intro"></p><button class="gros" id="lancer">Tout regarder avec le son</button></div><button id="une" aria-label="Ouvrir le premier film"></button></header>
+<section><h2>Un film par skill</h2><p>Chaque film montre ce qu’un skill de la bibliothèque sait faire.</p><div class="mur" id="skill"></div></section>
 <section><h2>Illusions</h2><p>Des images qui trompent l’œil. Elles se regardent deux fois.</p><div class="mur" id="illusion"></div></section>
 <section><h2>Boucles muettes</h2><p>Pas un mot, une musique, et la dernière image rejoint la première.</p><div class="mur" id="boucle"></div></section>
 <div class="voix"><section><h2>Films avec voix</h2><p>Plus longs, avec une narration.</p><div class="mur" id="voix"></div></section></div>
@@ -50,7 +51,7 @@ const tableau = v => { // une image animée dans le dépôt, une petite vidéo m
   if (/webp$/.test(v.p)) { const i = new Image(); i.src = v.p; i.alt = ''; i.loading = 'lazy'; i.className = 'cadre'; return i; }
   const e = document.createElement('video'); e.className = 'cadre'; e.muted = e.loop = e.playsInline = true; e.preload = 'none'; e.poster = v.p; e.dataset.src = v.v; return e; };
 const vue = new IntersectionObserver(L => L.forEach(({ target: e, isIntersecting: o }) => { if (calme || salle.open) return; if (o) { if (!e.src) e.src = e.dataset.src; e.play().catch(() => {}); } else e.pause(); }), { rootMargin: '60px' });
-const montre = i => { n = (i + V.length) % V.length; const v = V[n], c = $('cartel'), b = document.createElement('b'); film.src = v.v; film.loop = !suite; b.textContent = fine(v.t); c.replaceChildren(b, fine(v.s + ' : ' + v.h)); $('truc').hidden = !v.k; if (!salle.open) salle.showModal(); document.querySelectorAll('video.cadre').forEach(e => e.pause()); film.play().catch(() => {}); adresse(v.id); };
+const montre = i => { n = (i + V.length) % V.length; const v = V[n], c = $('cartel'), b = document.createElement('b'); film.src = v.v; film.loop = !suite; b.textContent = fine(v.t); c.replaceChildren(b, fine(v.s + ' : ' + v.h)); $('truc').hidden = !v.k; $('truc').textContent = v.g === 'skill' ? 'Quel skill ?' : 'Voir le truc'; if (!salle.open) salle.showModal(); document.querySelectorAll('video.cadre').forEach(e => e.pause()); film.play().catch(() => {}); adresse(v.id); };
 const ferme = () => { film.pause(); film.removeAttribute('src'); film.load(); suite = false; adresse('galerie'); document.querySelectorAll('video.cadre').forEach(e => { vue.unobserve(e); vue.observe(e); }); };
 V.forEach((v, i) => { const b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span'), im = tableau(v); t.textContent = fine(v.t); s.textContent = v.s; if (v.w) b.className = 'large'; b.append(im, t, s); b.onclick = () => montre(i); $(v.g).append(b); if (im.tagName === 'VIDEO') vue.observe(im); });
 const g = tableau(V[0]); $('une').append(g); if (g.tagName === 'VIDEO') vue.observe(g);

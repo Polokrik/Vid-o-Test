@@ -37,11 +37,16 @@ def grille(g, n):
     for i in range(0, len(V), n):
         o.append('<tr>' + ''.join(f"<td width=\"{100 // n}%\" valign=\"top\"><a href=\"../{v['fichier']}\"><img src=\"apercus/{v['id']}.webp\" alt=\"{html.escape(v['titre'])}\" width=\"100%\"></a><br><b>{html.escape(v['titre'])}</b><br>{html.escape(v['style'])}<br><sub>{html.escape(v['histoire'])}</sub>" + (f"<br><details><summary><sub>le truc</sub></summary><sub>{html.escape(v['truc'])}</sub></details>" if v.get('truc') else '') + "</td>" for v in V[i:i + n]) + '</tr>')
     return '\n'.join(o + ['</table>'])
-nb, ni, nv = (sum(v['groupe'] == g for v in L) for g in ('boucle', 'illusion', 'voix'))
+nb, ni, nv, ns = (sum(v['groupe'] == g for v in L) for g in ('boucle', 'illusion', 'voix', 'skill'))
 (ICI / 'README.md').write_text(f"""# Vidéothèque
 
 {len(L)} vidéos du dépôt, avec un aperçu animé de 5 secondes chacune. Toucher un aperçu ouvre la vidéo entière avec le son.
 Sur un ordinateur, `index.html` les montre toutes sur une seule page avec un lecteur.
+
+## Un film par skill : {ns}
+Chaque film montre ce qu'un skill de la bibliothèque sait faire. Lequel, et comment, dans [`projets/un-film-par-skill`](../projets/un-film-par-skill/).
+
+{grille('skill', 3)}
 
 ## Illusions : {ni}
 Des images qui trompent l'œil, muettes elles aussi. L'explication de chacune est dans [`projets/illusions`](../projets/illusions/).
