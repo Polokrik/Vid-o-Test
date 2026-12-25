@@ -37,7 +37,7 @@ def onde(a, T, p):          # ronds dans l'eau et gouttes, à l'entrée et à la
         if q < .55:
             for j in range(5): w = j * TAU / 5; a.boule(T @ rot(w0) @ dep(1.70, 0, .79), CIEL, (cos(w) * (.05 + .20 * q), sin(w) * (.05 + .20 * q), 1.5 * q * (1 - q / .55) * .75), .026 * (1 - q), 8)
 def lapin(a, T, p):          # court autour de l'étage : avance d'une case par cycle
-    s = sin(TAU * p); c = cos(TAU * p); saut = max(0, sin(TAU * p)) * .13; U = T @ rot((p - .5) * TAU / N) @ dep(1.08, 0, 2.03 + saut) @ rot(pi / 2) @ ech(.82) @ rot(-.32 * c * (1 if saut > .001 else .5), 'Y')
+    s = sin(TAU * p); c = cos(TAU * p); saut = max(0, sin(TAU * p)) * .13; U = T @ dep(1.08, 0, 2.03 + saut) @ rot(pi / 2) @ ech(.82) @ rot(-.32 * c * (1 if saut > .001 else .5), 'Y')
     lg = .13 + .05 * s; a.boule(U, CREME, (0, 0, .16), (lg + .03, .092, .10 - .02 * s), 14); a.boule(U, CREME, (.15 + .03 * s, 0, .27), (.082, .072, .075), 14); a.boule(U, BLANC, (-.17 - .04 * s, 0, .19), .045, 10)
     for k in (-1, 1):
         e = U @ dep(.13 + .03 * s, .035 * k, .33) @ rot(-.55 - .55 * s, 'Y') @ rot(-.15 * k, 'X'); a.boule(e, CREME, (0, 0, .12), (.022, .034, .13), 10); a.boule(e, ROSE, (.012, 0, .12), (.014, .02, .10), 8)
@@ -48,10 +48,10 @@ def lisse(P, k=5):          # contour fermé adouci (Catmull-Rom)
     n = len(P); c = lambda a, b, d, e, u: .5 * (2 * b + (d - a) * u + (2 * a - 5 * b + 4 * d - e) * u * u + (3 * b - a - 3 * d + e) * u ** 3)
     return [tuple(c(P[i - 1][m], P[i][m], P[(i + 1) % n][m], P[(i + 2) % n][m], j / k) for m in (0, 1)) for i in range(n) for j in range(k)]
 def oiseau(a, T, p):          # plane autour de la tour en battant des ailes
-    U = T @ rot((p - .5) * TAU / N) @ dep(1.02, 0, 3.05 + .05 * cos(TAU * p)) @ rot(pi / 2) @ ech(.9); b = sin(TAU * p)
+    U = T @ dep(1.02, 0, 3.05 + .05 * cos(TAU * p)) @ rot(pi / 2) @ ech(.9); b = sin(TAU * p)
     a.boule(U, CIEL, (0, 0, 0), (.115, .05, .05), 12); a.boule(U, CIEL, (.11, 0, .035), .045, 12); a.lame(U @ dep(.165, 0, .03) @ rot(pi / 2, 'X'), OR, [(0, .014), (.05, 0), (0, -.014)], .02); a.lame(U @ dep(-.10, 0, .0), BLEU, [(.02, .02), (-.11, .05), (-.08, 0), (-.11, -.05), (.02, -.02)], .012)
     for k in (-1, 1): W = U @ dep(.01, .035 * k, .02) @ rot(k * b * .95, 'X'); a.lame(W, BLANC, lisse([(.05, 0), (.045, .10 * k), (.02, .19 * k), (-.035, .25 * k), (-.06, .17 * k), (-.075, .08 * k), (-.06, 0)])[::k], .014); a.boule(U, NOIR, (.128, .035 * k, .045), .010, 6)
-    a.tuyau(T @ rot((p - .5) * TAU / N), OR, [(.62, 0, 2.86), (.80, 0, 2.86 + .1), (1.0, 0, 3.0 + .05 * cos(TAU * p))], .008, 6)
+    a.tuyau(T, OR, [(.62, 0, 2.86), (.80, 0, 2.86 + .1), (1.0, 0, 3.0 + .05 * cos(TAU * p))], .008, 6)
 def marche(k): return 2.10 + .22 * k, .76 - .20 * k          # rayon intérieur, hauteur de la marche k
 def balle(a, T, p, k):          # descend une marche par cycle ; la suivante prend le relais
     r, z = marche(k); R = .075; x = p; h = .30 * 4 * x * (1 - x) * .8; zz = lerp(z, z - .20, x ** 2) + h * .8 + R; e = 1 + .30 * (max(0, 1 - x / .1) + max(0, (x - .92) / .08))
@@ -67,16 +67,20 @@ def fleur(a, T, p):          # trois couronnes de pétales qui s'ouvrent en vagu
 def etoile(a, T, p):          # monte en spirale en rapetissant
     for k in range(2):
         u = (p + k) / 2; r = .22 + .55 * sin(pi * u); s = .11 * (sin(pi * min(1, u * 1.02)) ** .7 if u < 1 else 0)
-        if s > .008: a.lame(T @ rot((p - .5) * TAU / N) @ dep(r, 0, 4.75 + 1.35 * u) @ rot(TAU * u) @ rot(pi / 2, 'X') @ rot(TAU * p / 5 * 1), OR, [((1 if j % 2 == 0 else .45) * s * sin(j * pi / 5), (1 if j % 2 == 0 else .45) * s * cos(j * pi / 5)) for j in range(10)], .03)
+        if s > .008: a.lame(T @ dep(r, 0, 4.75 + 1.35 * u) @ rot(TAU * u) @ rot(pi / 2, 'X') @ rot(TAU * p / 5 * 1), OR, [((1 if j % 2 == 0 else .45) * s * sin(j * pi / 5), (1 if j % 2 == 0 else .45) * s * cos(j * pi / 5)) for j in range(10)], .03)
 def paroi(a, T, p):          # murs : cœurs qui battent, festons qui ondulent, boutons qui grimpent
     b = .5 + .5 * cos(TAU * p); s = .055 + .055 * b
     H = [(s * 1.05 * sin(i * TAU / 60) ** 3, s * (13 * cos(i * TAU / 60) - 5 * cos(2 * i * TAU / 60) - 2 * cos(3 * i * TAU / 60) - cos(4 * i * TAU / 60)) / 16) for i in range(60)]
     a.lame(T @ dep(1.355, 0, 1.40) @ rot(pi / 2) @ rot(pi / 2, 'X'), CORAIL, H[::-1], .06)
     for d, z0, amp, m in ((0, 1.93, .05, CREME), (.5, 1.93, .05, CREME)): q = p + d * .5; a.boule(T @ rot(d * TAU / N), m, (1.33, 0, z0 - .03 - amp * (.5 + .5 * sin(TAU * q))), (.10, .135, .10 + amp * (.5 + .5 * sin(TAU * q))), 14)
-    for k in range(3): u = (k + p) / 3; a.boule(T @ rot((p - .5) * TAU / N + TAU / N / 2), MENTHE, (1.35, 0, .92 + .30 * u - (0 if k < 2 else 0)), .05 * sin(pi * u) ** .6 + .003, 10)
-    for k in range(4): u = (k + p) / 4; a.boule(T @ rot((p - .5) * TAU / N * 2), ROSE if k % 2 else OR, (.74, 0, 2.20 + .55 * u), .042 * sin(pi * u) ** .5 + .003, 10)
     a.boule(T @ rot(TAU / N / 2), CREME, (.74, 0, 3.83 - .03 * sin(TAU * p)), (.085, .15, .10 + .03 * sin(TAU * p)), 12)
     g = .5 + .5 * sin(TAU * p); a.boule(T, OR, (2.80, 0, .07), .035 + .035 * g, 10); a.boule(T @ rot(TAU / N / 2), CREME, (2.80, 0, .07), .035 + .035 * (1 - g), 10)
+
+def boutons(a, T, p, haut):          # perles qui grimpent le long des murs en avançant
+    if haut:
+        for k in range(4): u = (k + p) / 4; a.boule(T, ROSE if k % 2 else OR, (.74, 0, 2.20 + .55 * u), .042 * sin(pi * u) ** .5 + .003, 10)
+    else:
+        for k in range(3): u = (k + p) / 3; a.boule(T, MENTHE, (1.35, 0, .92 + .30 * u), .05 * sin(pi * u) ** .6 + .003, 10)
 
 def construire():
     Amas.fin = 2
@@ -94,8 +98,11 @@ def construire():
     vif = Amas()
     for i in range(N):
         T, p = rot(i * TAU / N), (i / N) % 1; p = (-i / N) % 1          # la case suivante arrive avec la pose suivante
-        poisson(vif, T, p); onde(vif, T, p); lapin(vif, T, p); oiseau(vif, T, p); fleur(vif, T, p); etoile(vif, T, p); paroi(vif, T, p)
+        poisson(vif, T, p); onde(vif, T, p); fleur(vif, T, p); paroi(vif, T, p)
         for k in range(3): balle(vif, T, p, k)
+    # ce qui avance : une figure de plus que de cases, sinon il reste un trou dans la ronde (dix-sept lapins pour seize cases)
+    for i in range(N + 1): T, p = rot(i * TAU / (N + 1)), (-i / (N + 1)) % 1; lapin(vif, T, p); oiseau(vif, T, p); etoile(vif, T, p); boutons(vif, T, p, False)
+    for i in range(N + 2): boutons(vif, rot(i * TAU / (N + 2)), (-i / (N + 2)) % 1, True)
     vif.objet('figures', M, 45, pivot)
     pivot.rotation_mode = 'XYZ'
     for i, x in enumerate([TOUR[-2] - TOUR[-1]] + TOUR): pivot.rotation_euler.z = x * TAU / N; pivot.keyframe_insert('rotation_euler', index=2, frame=i - 1)

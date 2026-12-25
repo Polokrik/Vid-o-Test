@@ -1,7 +1,7 @@
 # Le vase aux deux profils (d'après la figure de Rubin) : on peut voir un vase, ou deux visages. Ici le vase est en terre, sur un tour,
 # et les visages sont le vide de chaque côté. Quand ils s'embrassent, le col du vase se pince et tout s'effondre.
 from atelier import *
-D = 14; NU, NA = 260, 144
+D = 12.5; NU, NA = 260, 144
 def ligne(P):          # courbe lisse passant par les points (u, r)
     X, Y = np.array(P, float).T; h = np.diff(X); d = np.diff(Y) / h; m = np.empty(len(X)); m[0], m[-1] = d[0], d[-1]
     for i in range(1, len(X) - 1): m[i] = 0 if d[i - 1] * d[i] <= 0 else 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])
@@ -22,7 +22,7 @@ def etat(t):
     for b in (mG, mD): f = visage(b, moue, rire); r = BOULE + (CYL - BOULE) * mont; r = r + (f - r) * vis; r = r + (BOULE * (1.0 + rb * .9) - r) * fin; R.append(r)
     creux = vis * (1 - fin) + mont * (1 - vis) * .7; peint = sm(seg(t, 2.6, 3.7)) * (1 - seg(t, 10.9, 11.4)); return H, R[0], R[1], creux, peint, moue, fin
 def yeux(t): o = io(seg(t, 3.0, 3.45)) * (1 - io(seg(t, 9.0, 9.7))); c = [1 - max(0, 1 - abs(t - a) / .09) for a in (4.7, 6.6, 8.75)]; return o * min(c) * lerp(1, .55, seg(t, 7.6, 7.8) * (1 - seg(t, 8.5, 8.7)))
-def tours(t): return t * 14 / D          # un tour par seconde
+def tours(t): return t * 13 / D          # treize tours par boucle
 
 def motif():          # décor peint, enroulé autour du vase : bandes, vagues, points
     w, h = 2048, 1024; X, Y = np.meshgrid(np.arange(w) / w, 1 - (np.arange(h) + .5) / h); A = np.ones((h, w, 3)) * np.array(lin('#fff4e2')); peint = lambda m, c: A.__setitem__(m, np.array(lin(c)))

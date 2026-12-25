@@ -7,9 +7,9 @@ Onze films muets qui trompent l'œil, verticaux 1080×1920, 24 images/s, musique
 | Film | Durée | Ce qu'on voit | Ce qui trompe |
 | --- | --- | --- | --- |
 | `miroir.mp4` | 14 s | un chat en céramique devant un miroir, où se reflète un poisson | l'objet est un seul volume : son contour dessine un chat vu d'un côté et un poisson vu de l'autre. Il tourne pour le prouver |
-| `zootrope.mp4` | 16,5 s | un gâteau tourne, et à une certaine vitesse ses lapins courent, ses poissons sautent et sa fleur s'ouvre | rien n'est animé : seize poses fixes se remplacent exactement à chaque image |
+| `zootrope.mp4` | 16,5 s | un gâteau tourne, et à une certaine vitesse ses lapins courent, ses poissons sautent et sa fleur s'ouvre | les figures sont immobiles sur le manège : à chaque image, il a tourné d'une case et la suivante remplace la précédente. Dix-sept lapins pour seize cases, donc ils avancent |
 | `escalier.mp4` | 16 s | six promeneurs montent un escalier qui ne finit jamais | la dernière marche ne touche pas la première. La caméra se décale, le trou apparaît, les promeneurs s'arrêtent au bord |
-| `profils.mp4` | 14 s | un vase tourné sur un tour, puis deux visages qui se parlent, rient et s'embrassent | les visages sont le vide de chaque côté du vase. Leur baiser pince le col et tout s'effondre |
+| `profils.mp4` | 12,5 s | un vase tourné sur un tour, puis deux visages qui se parlent, rient et s'embrassent | les visages sont le vide de chaque côté du vase. Leur baiser pince le col et tout s'effondre |
 | `escargot.mp4` | 15 s | un escargot fonce à toute vitesse, recule, gonfle et rapetisse | aucun contour ne se déplace. Seule leur clarté change, un quart de cycle après celle du fond, et l'œil y lit un mouvement |
 | `perles.mp4` | 16 s | un rideau de 17 136 perles devient tour à tour tigre, hibou, grenouille et ara | les perles ne changent pas de place : elles s'alignent en portrait depuis quatre directions seulement |
 | `cathedrale.mp4` | 14 s | une nef qui avance et tourne sans fin | chaque arche en contient une plus petite, et quatre travées plus loin on est revenu au départ |

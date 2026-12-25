@@ -114,7 +114,7 @@ def mondes():                   # vingt-quatre mondes de cinq croches ; le même
         n('CY',t+4.5,.5,46);n('GL',t,2,x+12)
     return 120,{'CB':'bass gain=0.6','NA':'warmpad gain=0.3','TB':'drums kit=acoustic gain=0.4','HT':'drums kit=lofi gain=0.13','OS':'pluck gain=0.22','CY':'drums kit=lofi gain=0.1','GL':'glock gain=0.18','WD':'marimba gain=0.7','GZ':'guzheng gain=0.62','GK':'glock gain=0.4','DZ':'dizi gain=0.4','VI':'vibes gain=0.62','GU':'guitar gain=0.6','BE':'bell gain=0.3','PZ':'pizz gain=0.7','PI':'piano gain=0.6','ST':'strings gain=0.45','ER':'erhu gain=0.4','BR':'brass gain=0.42','MA':'marimba gain=0.7','CV':'clav gain=0.35','HN':'horn gain=0.5','HP':'harp gain=0.65','KA':'kalimba gain=0.7','UK':'uke gain=0.65','FL':'flute gain=0.55','GA':'glass gain=0.5','RH':'rhodes gain=0.5'}
 def profils():                  # le tour ronronne ; elle parle (flûte), il répond (cor), ils rient, s'embrassent, et la terre s'écroule
-    for t in range(0,56,2):n('WB',t,.5,42);n('CB',t,1.5,(45,52,43,50,41,48,40,47)[(t//4)%8] if t<43 else 45)
+    for t in range(0,50,2):n('WB',t,.5,42);n('CB',t,1.5,(45,52,43,50,41,48,40,47)[(t//4)%8] if t<43 else 45)
     for i,p in enumerate((57,60,64,67,69,72,76,79,81,84,88)):n('HP',2+i*.55,2,p)                       # la terre monte
     suite('PZ',8,[(76,1),(72,1),(74,1),(77,1),(81,2)])
     suite('FL',15,[(81,.5),(79,.5),(81,1),(84,.5),(83,.5),(79,1),(77,.5),(79,.5),(81,1.5)]);suite('HN',23,[(57,.5),(60,.5),(62,1),(60,.5),(57,.5),(55,1),(53,.5),(55,.5),(57,1.5)])
@@ -122,9 +122,9 @@ def profils():                  # le tour ronronne ; elle parle (flûte), il ré
     for a,c in((13,(57,60,64)),(17,(59,62,65)),(21,(57,60,64)),(25,(53,57,62)),(29,(55,60,64)),(35,(57,62,65)),(39,(56,59,64))):n('GU',a,3.5,*c)
     suite('VI',35,[(76,1.5),(77,1.5),(81,1.5),(83,1.5)]);n('ST',40.4,3,57,64,69,73);n('GL',40.4,3,97);n('GL',41.4,2,100);n('HP',40.4,3,69,76,81,85)   # le baiser
     for i,p in enumerate((81,77,74,69,65,62,57,53,50,45)):n('PZ',43.2+i*.27,.5,p)                    # le col se pince, tout descend
-    n('TB',46,.75,36);n('TC',46,.5,41);n('TB',48,.5,36);n('PI',46,4,33,45)
-    suite('FL',49,[(76,.5),(75,.5),(76,1.5)]);suite('HN',52,[(52,.5),(51,.5),(52,2)])
-    return 56,{'WB':'drums kit=lofi gain=0.12','CB':'bass gain=0.55','HP':'harp gain=0.5','PZ':'pizz gain=0.7','FL':'flute role=melody gain=0.6','HN':'horn role=melody gain=0.62','GU':'guitar gain=0.42','VI':'vibes gain=0.6','ST':'strings gain=0.4','GL':'glock gain=0.3','TB':'drums kit=cinematic gain=0.6','TC':'drums kit=acoustic gain=0.35','PI':'piano gain=0.5'}
+    n('TB',46,.75,36);n('TC',46,.5,41);n('TB',48,.5,36);n('PI',46,3.5,33,45)
+    suite('FL',47.5,[(76,.5),(75,.5),(76,1)]);suite('HN',48,[(52,.5),(51,.5),(52,1)])
+    return 50,{'WB':'drums kit=lofi gain=0.12','CB':'bass gain=0.55','HP':'harp gain=0.5','PZ':'pizz gain=0.7','FL':'flute role=melody gain=0.6','HN':'horn role=melody gain=0.62','GU':'guitar gain=0.42','VI':'vibes gain=0.6','ST':'strings gain=0.4','GL':'glock gain=0.3','TB':'drums kit=cinematic gain=0.6','TC':'drums kit=acoustic gain=0.35','PI':'piano gain=0.5'}
 def escargot():                 # course de bolides pour un seul concurrent ; au repos, l'orchestre se tait et les grillons s'en mêlent
     def course(a,b,sens=1):
         for t in range(a,b):

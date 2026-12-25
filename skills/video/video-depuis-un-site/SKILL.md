@@ -106,6 +106,17 @@ Dossier `livraison/` : `<nom>.mp4` (partage) et `-master.mp4` ; `pistes/voix-off
 - Ne pas ouvrir sur un décor vide : faire finir la dernière action pendant que la première commence, en dessinant aussi la scène à l'instant `t + durée`.
 - Regarder une planche de 24 images couvrant tout le film, pas seulement quelques images choisies : c'est elle qui montre les objets hors cadre et les trous entre deux actions.
 
+### Leçons des « Illusions » (onze films muets, dont quatre en volume)
+- Une illusion doit se laisser prendre en défaut : montrer le truc (tourner l'objet, décaler la caméra, enlever les rayures) fait plus d'effet que l'illusion seule.
+- Blender sans interface : `pip install bpy`, Cycles sur processeur. Mesurer une image à 1, 6 et 12 échantillons avant de lancer un film : le débruiteur suffit souvent dès 6, et le temps va du simple au quintuple d'une scène à l'autre.
+- Regarder chaque gros plan à sa taille finale avant le rendu long : les facettes et les tubes tordus ne se voient pas sur une vignette.
+- Un manège en volume s'anime quand il avance d'un nombre entier de cases par image. Pour faire avancer une ronde sans trou, y mettre une figure de plus que de cases. Les images identiques ne se calculent qu'une fois (`cle` dans `atelier.py`).
+- `hide_render` ne se transmet pas aux objets enfants : cacher chaque enfant.
+- Deux faces au même endroit donnent des taches noires qui clignotent : les décaler d'un millième.
+- Un mouvement apparent se mesure : un corrélateur de Reichardt sur les images réduites donne son sens et sa force, sans avoir à le voir.
+- Une forme visible seulement par le mouvement disparaît si la compression lisse le bruit : la vérifier sur le fichier final, par la différence entre deux images.
+- WebGL sans carte graphique marche avec SwiftShader (réglages dans `rendu.mjs`), mais un lancer de rayons plein cadre prend plusieurs secondes par image.
+
 ## Fichiers de la skill
 | chemin | rôle |
 |---|---|
