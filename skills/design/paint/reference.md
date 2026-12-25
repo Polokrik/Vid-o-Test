@@ -64,3 +64,13 @@ scene renders in about a second at 1600×900 sequential.
 Prefer `--scale 0.5` while iterating. `examples/full_scene.py` in this skill
 directory is a worked 18-element scene using every primitive; read it for
 patterns before writing your own.
+
+## Animating a painting (added in this repository)
+
+Learned on `projets/un-film-par-skill/source/flamant.py`, which animates a watercolour without redrawing it.
+
+- **Keep pigment as density, not colour.** Store `-log(rgb)` per pixel and multiply the paper by `exp(-density)`. Layers then add up like real glazes, and pigment can be moved, thinned or removed.
+- **Overlapping parts of one body**: take the maximum of their densities, not the sum, or the overlap turns dark.
+- **Necks and limbs**: interpolate joint angles between poses, never the points. Interpolated points make the limb collapse halfway.
+- **White or pale parts on blank paper** need an outline or enough pigment, or they vanish once the background is gone.
+- **Texture noise must be fixed**: compute it once and reuse it for every frame, or the painting boils.
