@@ -76,6 +76,59 @@ def bille():                    # chaque note est un choc de la bille ; le secon
         for t in range(1,22,2):n('HT',a+t,.5,42)
         for t in(6,14,20):n('TA',a+t,.5,38)
     return 52,{'BA':'synbass gain=0.5','PL':'pluck gain=0.28','NA':'warmpad gain=0.3','MA':'marimba role=melody gain=0.95','CL':'glass gain=0.3','VI':'vibes gain=0.45','TB':'drums kit=808 gain=0.6','HT':'drums kit=808 gain=0.12','TA':'drums kit=808 gain=0.25'}
+def neon():                     # jazz de nuit ; la coupure de courant arrête l'orchestre, il ne reste que la souris
+    for t,p in zip((0,2,4,6,8,10,12,14,16,18),(38,41,45,48,43,47,45,49,38,44)):n('CB',t,1.75 if t<18 else 1,p)
+    for t,p in zip((38,40,42,44,46,48,50,52,54),(45,46,50,53,50,40,46,45,43)):n('CB',t,1.75,p)
+    D9,G13,A7,BB,E5=(53,57,60,64),(53,57,59,64),(55,58,61,65),(53,57,60,62),(55,58,62,64)
+    for t,d,c in((0,1.5,D9),(3,2.5,D9),(8,1.5,G13),(11,1,G13),(13,2,A7),(16,1,D9),(17.5,1.5,D9),(38,1.5,A7),(41,1.5,BB),(43,3,BB),(48,1.5,E5),(51,1,E5),(53,2,A7)):n('RH',t,d,*c)
+    suite('VI',1,[(69,1),(72,.5),(74,1.5),(77,1),(76,.5),(74,.5),(72,1),(69,1),(71,1),(74,.5),(77,.5),(76,1),(74,1),(73,1),(76,1),(79,.5),(76,.5),(73,1),(74,.5),(77,.5),(81,.5),(80,.5)])
+    suite('VI',40,[(74,1),(77,.5),(81,1.5),(79,1),(77,1),(74,1),(72,2),(70,1),(74,.5),(76,.5),(79,1),(77,1),(76,1),(73,1),(70,1)])
+    for i,p in enumerate((86,89,86,84)):n('GL',2+i*3,.5,p)
+    n('SB',19,2.5,26);n('TB',19,.5,36)                                                            # le levier tombe
+    for t,p in((24.5,81),(26.5,86),(27.5,93),(28.5,93)):n('GL',t,1,p)                             # elle regarde, elle touche
+    for t,p in((29.5,76),(30.5,74),(31.5,72)):n('RS',t,1.5,p)                                     # elle s'ennuie
+    for i,p in enumerate((62,64,65,69,73)):n('PZ',33+i*.5,.5,p)
+    for t,p in((36,86),(36.5,93),(37.5,98)):n('GL',t,.5,p)                                        # les tubes reprennent
+    n('TB',36,.5,36);n('TC',38,.5,49)
+    for a,b in((0,19),(38,56)):
+        for t in range(a,b):
+            if t%4 in(0,2,3):n('HT',t,.5,42)
+            if t%4==2:n('TS',t,.5,38)
+            if t%8 in(0,5):n('TB',t,.5,36)
+    return 56,{'CB':'bass gain=0.75','RH':'rhodes gain=0.5','VI':'vibes role=melody gain=0.75','GL':'glock gain=0.3','RS':'rhodes gain=0.4','SB':'sinebass gain=0.6','PZ':'pizz gain=0.5','HT':'drums kit=lofi gain=0.2','TS':'drums kit=lofi gain=0.16','TB':'drums kit=lofi gain=0.35','TC':'drums kit=lofi gain=0.12'}
+def azulejo():                  # guitare portugaise ; la tempête gagne avec les carreaux, le majeur revient avec le soleil
+    A=[(0,45,(57,60,64)),(4,44,(56,59,64)),(8,43,(55,60,64)),(12,41,(57,60,65)),(16,41,(56,60,65)),(20,43,(59,62,65)),(24,36,(60,64,67)),(28,41,(60,65,69)),(32,45,(60,64,69)),(36,41,(57,60,65)),(40,38,(57,62,65)),(44,43,(59,62,65)),(48,36,(60,64,67)),(52,40,(56,62,64))]
+    for t,b,c in A:
+        orage=12<=t<24;n('CB',t,3.5,b)
+        for i in range(8):
+            k=(0,1,2,1,2,1,2,1)[i];n('GU',t+i*.5,.5,c[k] if i else b+12)
+        if 4<=t<24:n('CD',t,4,*[x+(0 if t<12 else 12) for x in c])
+        elif t>=24:n('CO',t,4,*c[:2])
+        if 8<=t<24:
+            n('TB',t+.5,.5,36);n('TB',t+2.5,.5,36)
+            if orage:n('TB',t+1.5,.5,36);n('TB',t+3.5,.5,36);n('LS',t,4,b-5 if b>41 else b)
+    for t,p in((14.5,(76,80,83)),(24.5,(84,88,91))):n('CL',t,4,*p)                                # l'éclair, puis le soleil
+    n('TC',14.5,.5,49);n('TC',24.5,.5,49)
+    def trem(t,p,d):                                                                              # notes doublées, comme à la guitarra
+        for i in range(int(d*2)):n('PK',t+i*.5,.5,p)
+    for t,p,d in((0,76,1.5),(1.5,77,.5),(2,76,1),(3,72,1),(4,74,1.5),(5.5,76,.5),(6,71,2),(8,72,1.5),(9.5,74,.5),(10,76,1),(11,79,1),(12,81,2),(24.5,79,1.5),(26,84,2),(28,81,1),(29,84,1),(30,81,1),(31,79,1),(40,77,1.5),(41.5,76,.5),(42,74,2),(44,71,1),(45,74,1),(46,79,2),(48,76,1.5),(49.5,79,.5),(50,76,2),(52,74,1),(53,71,1),(54,68,2)):trem(t,p,d)
+    for i in range(8):n('HP',20.5+i*.5,1,(67,71,74,77,79,83,86,91)[i])                            # le jet monte
+    suite('FL',16,[(80,2),(77,2)]);suite('FL',32,[(76,2),(72,1),(69,1),(72,2),(77,2)])                # la baleine salue
+    for i in range(6):n('HP',34+i*.5,1,(84,81,77,72,69,65)[i])
+    return 56,{'CB':'bass gain=0.6','GU':'guitar gain=0.75','PK':'uke role=melody gain=0.85','CD':'strings gain=0.34','CO':'warmpad gain=0.3','LS':'lowstr gain=0.4','TB':'drums kit=cinematic gain=0.5','TC':'drums kit=acoustic gain=0.13','CL':'glass gain=0.35','HP':'harp gain=0.75','FL':'horn gain=0.5'}
+def grotte():                   # gouttes et flûte, puis la course au tambour ; la main se pose, trois souffles, la flamme meurt
+    n('LS',0,12,26,38);n('LS',12,10,29,41);n('LS',22,11,31,43);n('LS',38,17,26,38);n('NA',33,22,50,57)
+    for t,p in((0,86),(2.5,81),(7,89),(34,86),(36.5,81),(48,89),(51,86),(54.5,81)):n('GO',t,1,p)      # gouttes
+    suite('FL',3,[(69,2),(72,1),(74,3),(72,.5),(69,.5),(67,2)]);suite('FL',14,[(74,2),(77,1),(79,2),(77,1),(74,2),(72,2),(74,1),(77,1),(81,3),(79,1),(77,1),(74,3)]);suite('FL',46,[(69,2),(67,1),(65,1),(62,4)])
+    for t in range(12,33):                                                                        # galop : ta-da-dam
+        for d in(0,.5) if t%2==0 else(0,):n('TB',t+d,.5,36)
+        if t>=18 and t%2:n('TA',t+.5,.5,42)
+        if t>=22 and t%4==2:n('TS',t,.5,38)
+        n('KA',t,.5,(50,57,53,57,50,57,55,60)[t%8])
+        if t>=20:n('KA',t+.5,.5,(62,65,62,67)[t%4])
+    n('TB',38.5,.5,36);n('PI',38.5,8,26,38)                                                       # la paume contre la roche
+    for i,t in enumerate((39,41,43)):n('TS',t,.5,42);n('CL',t,2,(62,65,69)[i])                       # trois souffles
+    return 56,{'LS':'lowstr gain=0.36','NA':'warmpad gain=0.3','GO':'kalimba gain=0.45','FL':'flute role=melody gain=0.6','TB':'drums kit=cinematic gain=0.8','TA':'drums kit=lofi gain=0.2','TS':'drums kit=lofi gain=0.3','KA':'marimba gain=0.5','PI':'piano gain=0.6','CL':'glass gain=0.35'}
 N,I=globals()[FILM]()
 V={v:[(t+2*N*k,d,p) for k in range(3) for t,d,p in E] for v,E in V.items()}
 NM=['C','^C','D','^D','E','F','^F','G','^G','A','^A','B']

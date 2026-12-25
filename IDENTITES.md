@@ -69,10 +69,10 @@ Vidéo [`histoire-ia`](projets/histoire-ia/), un fichier par style dans [`source
 | `e2016` lavis | encre, papier de riz, sceau rouge |
 | `e2022` interface | dégradés pâles, presque rien d'autre |
 
-## 8. Boucles muettes : 6
-Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans [`source/`](projets/petites-boucles/source/). Six recettes de la section 1, essayées en film. Dire par exemple « une boucle dans le style `vase` ».
+## 8. Boucles muettes : 9
+Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans [`source/`](projets/petites-boucles/source/). Sept recettes de la section 1 essayées en film, et deux styles créés ici (`neon`, `azulejo`). Dire par exemple « une boucle dans le style `vase` ».
 
-![6 boucles](apercus/petites-boucles.jpg)
+![9 boucles](apercus/petites-boucles.jpg)
 
 | Style | Reconnaissable à |
 | --- | --- |
@@ -82,6 +82,9 @@ Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans
 | `vase` | terre cuite et vernis noir, frise animée enroulée autour du vase |
 | `cafe` | noir et blanc sépia, bras en tuyau, gants blancs, pellicule usée |
 | `bille` | rouge, bleu, jaune et noir, cercles et barres, papier d'affiche |
+| `neon` | tubes de verre allumés ou éteints, mur de briques, pluie, reflets sur le trottoir |
+| `azulejo` | faïence bleue et ocre, bordure de rinceaux, l'image change carreau par carreau |
+| `grotte` | ocre, charbon et craie sur la roche, relief éclairé par une torche qui bouge |
 
 ## Réalisations
 
@@ -90,6 +93,6 @@ Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans
 | ![Forge](projets/forge-des-mots/apercu.jpg) | **[La Forge des Mots](projets/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
 | ![You already speak French](projets/anglais-1066/apercu.jpg) | **[You already speak French](projets/anglais-1066/)** : 1066 en broderie, bleu pour l'anglais, rouge pour le français |
 | ![Can machines think?](projets/histoire-ia/apercu.jpg) | **[Can machines think?](projets/histoire-ia/)** : l'histoire de l'IA, chaque époque dans son graphisme |
-| ![Petites boucles](apercus/petites-boucles.jpg) | **[Petites boucles](projets/petites-boucles/)** : six mini-films muets, un scénario et un style chacun |
+| ![Petites boucles](apercus/petites-boucles.jpg) | **[Petites boucles](projets/petites-boucles/)** : neuf mini-films muets, un scénario et un style chacun |
 | ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |
