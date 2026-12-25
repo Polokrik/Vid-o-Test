@@ -95,6 +95,12 @@ Dossier `livraison/` : `<nom>.mp4` (partage) et `-master.mp4` ; `pistes/voix-off
 - Mots isolés et voix locale : les mettre dans une courte phrase (« Du bœuf, du mouton, du porc. »), un mot seul est mal prononcé.
 - Contrôle par transcription d'un film bilingue : transcrire chaque passage dans sa langue, le mode automatique saute des phrases.
 
+### Leçons des « Petites boucles » (six films muets de 12 à 16 s)
+- Une boucle muette tient sur une seule idée qui se défait à la fin (prendre puis rendre, partir puis revenir) : la dernière image est alors la première.
+- Musique en boucle : jouer la partition trois fois, limiter, puis garder le tour du milieu avec un fondu de 60 ms. Couper avant de limiter laisse un saut, et le moteur éteint le son sur les dernières 50 ms.
+- Contrôler la couture : comparer l'écart entre la dernière et la première image à l'écart habituel entre deux images voisines, et faire la même mesure sur le son.
+- Le grain de pellicule alourdit beaucoup le fichier : le diviser par deux se voit peu.
+
 ## Fichiers de la skill
 | chemin | rôle |
 |---|---|
