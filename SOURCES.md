@@ -30,6 +30,6 @@ Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papie
 
 Le dépôt est privé. Avant de le rendre public, vérifiez les lignes « à vérifier » et « non précisée ».
 
-Modifications locales (2026-12-25) : `infographie-brute/kit/brute.js`, le grain manquait sur la première image. Ajouts à la fin de `infographie-brute/SKILL.md` et de `paint/reference.md` : leçons tirées des films.
+Modifications locales (2026-12-25) : `infographie-brute/kit/brute.js`, le grain manquait sur la première image. Ajouts à la fin de `infographie-brute/SKILL.md` de `paint/reference.md` et de `take-one/references/styles/riso-pop.md` : leçons tirées des films.
 
 Modifications locales (2026-12-24) : GIF de démonstration retirés de `huashu-art-motion/assets/showcase/` et `rossark-motion-skill/demo/` ; leurs README pointent encore vers ces images, visibles sur les dépôts d'origine.

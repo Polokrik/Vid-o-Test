@@ -65,3 +65,27 @@ def descente():                 # la basse descend avec le sous-marin ; un coup 
     n('GG',80.2,3,36);n('TC',80.2,4,49);n('BR',80.2,4,38,45,50,57);n('ST',80.2,5,62,65,69,74);n('CB',80.2,4,38);suite('HN',83,[(69,1),(74,2),(72,1),(74,1),(77,3.5)]);n('LS',84.5,7,46,53)
     [n('HP',91.5+i*.4,1.5,p) for i,p in enumerate((50,53,57,60,62,65,69,72,74,77,81,84,86,89))];n('LS',92,8,45,52);n('GL',98,2,86)
     return 100,{'CB':'bass gain=0.65','LS':'lowstr gain=0.32','TB':'drums kit=cinematic gain=0.42','BR':'brass gain=0.36','CV':'clav gain=0.4','HT':'drums kit=lofi gain=0.13','SN':'drums kit=lofi gain=0.26','PZ':'pizz role=melody gain=0.75','GA':'glass gain=0.42','SB':'sinebass gain=0.36','TT':'drums kit=acoustic gain=0.15','ST':'strings gain=0.36','GG':'drums kit=cinematic gain=0.6','TC':'drums kit=acoustic gain=0.26','HN':'horn role=melody gain=0.5','HP':'harp gain=0.45','GL':'glock gain=0.3'}
+def carnet():                   # le même motif de cinq notes tous les jours : seul sur le papier blanc (12 à 16 de chaque jour), puis confié à l'instrument de la nouvelle cabane
+    M=(-5,0,2,4,0);TON=(0,5,7);CH=('VB','AC','KA')
+    for y in range(3):
+        o=32*y;a=TON[y];z=TON[(y+1)%3];v=CH[y];w=CH[(y+1)%3]
+        # le soir : la cabane est finie, le motif en entier, puis il ralentit
+        for t,d,q in((0,.5,-5),(.5,.5,0),(1,.5,2),(1.5,1.5,4),(3,1,7),(4,1,4),(5,1,2),(6,1.8,0)):n(v,o+t,d,72+a+q)
+        for t,c in((0,(0,4,7)),(1,(0,4,7)),(2,(5,9,12)),(3,(5,9,12)),(4,(-3,0,4)),(6,(-4,0,5))):n('UK',o+t,.8,*[60+a+q for q in c])
+        for t,b in((0,0),(2,5),(4,-3),(6,-4)):n('CB',o+t,1.7,(36 if a<6 else 36)+a+b if a+b>=0 else 48+a+b)
+        n('TB',o,.5,36);n('TS',o+1,.5,42);n('TB',o+2,.5,36);n('TS',o+3,.5,42);n('PZ',o+5.4,.3,67+a);n('PZ',o+6,.3,67+a)                                  # deux petites tapes sur la couverture
+        # la vague monte, puis tombe
+        n('LS',o+7,4.8,36+a if a<6 else 31+a,43+a if a<6 else 38+a);n('TR',o+8,3.8,56+a,60+a,63+a);[n('HP',o+8+i*.25,.6,48+a+(0,3,8,12)[i%4]+12*(i//4)) for i in range(15) if 48+a+(0,3,8,12)[i%4]+12*(i//4)<100]
+        n('GG',o+11.8,3,36);n('TC',o+11.8,4,49)
+        # papier blanc : la boîte à musique, dans le ton du lendemain
+        for i,q in enumerate(M):n('GL',o+12.6+i*.75,1.5 if i<4 else 3,84+z+q-(12 if z>6 else 0))
+        # l'eau se retire, réveil, un regard à gauche, un regard à droite
+        n('WP',o+17,6,48+z,55+z,60+z,64+z);n('CB',o+20,.8,36+z);n('PZ',o+21.1,.4,64+z);n('PZ',o+21.7,.4,60+z);n('PZ',o+22,.3,67+z);n('PZ',o+22.4,.3,63+z);n('TB',o+23.1,.5,36)
+        # le carnet s'ouvre et le plan en sort
+        [n('HP',o+23.8+i*.16,1.4,p) for i,p in enumerate(sorted(48+z+k+12*h for h in range(3) for k in(0,2,4,7)))]
+        # une note par pièce qui se pose
+        for i,q in enumerate((0,4,7,5,9,12,7,11,14,12,16,19)):n(w,o+25+i*.5,.5,60+z+q);n('TT',o+25+i*.5,.25,38 if i%2 else 42)
+        for t,b in((25,0),(26.5,5),(28,7),(29.5,0)):n('CB',o+t,1.2,36+z+b);n('TB',o+t,.5,36)
+        for t,c in((25,(0,4,7)),(26.5,(5,9,12)),(28,(7,11,14)),(29.5,(0,4,12))):n('UK',o+t,.7,*[60+z+q for q in c]);n('UK',o+t+.75,.5,*[60+z+q for q in c])
+        n('GL',o+31,1,84+z-(12 if z>6 else 0),91+z-(12 if z>6 else 0));n('TC',o+31,1,42);n('UK',o+31,.8,60+z,64+z,67+z)
+    return 96,{'VB':'vibes role=melody gain=0.7','AC':'accordion role=melody gain=0.4','KA':'kalimba role=melody gain=0.75','UK':'uke gain=0.45','CB':'bass gain=0.55','PZ':'pizz gain=0.7','LS':'lowstr gain=0.42','TR':'strings gain=0.26','HP':'harp gain=0.45','GL':'glock gain=0.5','WP':'warmpad gain=0.3','TB':'drums kit=acoustic gain=0.35','TS':'drums kit=lofi gain=0.14','TT':'drums kit=lofi gain=0.16','TC':'drums kit=acoustic gain=0.3','GG':'drums kit=cinematic gain=0.45'}

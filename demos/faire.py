@@ -46,7 +46,7 @@ Sur un ordinateur, `index.html` les montre toutes sur une seule page avec un lec
 ## Un film par skill : {ns}
 Chaque film montre ce qu'un skill de la bibliothèque sait faire. Lequel, et comment, dans [`projets/un-film-par-skill`](../projets/un-film-par-skill/).
 
-{grille('skill', 5)}
+{grille('skill', 3)}
 
 ## Illusions : {ni}
 Des images qui trompent l'œil, muettes elles aussi. L'explication de chacune est dans [`projets/illusions`](../projets/illusions/).

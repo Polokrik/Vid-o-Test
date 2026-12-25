@@ -1,11 +1,12 @@
 # Un film par skill
 
-Cinq films muets, verticaux 1080×1920, 24 images/s, musique d'ambiance. Chacun part d'un skill de la bibliothèque et reprend à son début sans coupure visible. Aperçus animés : [`demos/`](../../demos/).
+Six films muets, verticaux 1080×1920, 24 images/s, musique d'ambiance. Chacun part d'un skill de la bibliothèque et reprend à son début sans coupure visible. Aperçus animés : [`demos/`](../../demos/).
 
 ![Aperçu](../../apercus/un-film-par-skill.jpg)
 
 | Film | Durée | Ce qu'on voit | Skill | Ce que le skill apporte |
 | --- | --- | --- | --- | --- |
+| `carnet.mp4` | 24 s | chaque nuit la marée emporte une cabane et ne laisse qu'un carnet ; chaque matin quelqu'un l'ouvre et reconstruit | [`take-one`](../../skills/video/take-one/) (style « riso pop ») | trois encres et des trames d'impression : la vague efface l'encre jusqu'au papier. Règle : le rouge est réservé au carnet |
 | `myxo.mp4` | 14 s | des fils vivants dessinent un loup, le défont et en font un cerf | [`algorithmic-art`](../../skills/design/algorithmic-art/) | une règle simple répétée par 520 000 cellules ; personne ne dessine les traits. Page à manipuler : [`page.html`](source/myxo/page.html) |
 | `dominos.mp4` | 13 s | une mer calme bascule domino par domino, une pieuvre apparaît, puis tout se relève | `blender-agent-skills` (plugin du compte) et Rapier ([catalogue](../../skills/design/ressources-design/references/catalogue.md)) | 6 944 dominos qui se bousculent vraiment, éclairés et filmés comme des objets |
 | `flamant.mp4` | 14 s | un flamant blanc aspire le tableau, devient rose, éternue et le repeint | [`paint`](../../skills/design/paint/) | la couleur est un pigment posé sur du papier : on peut l'aspirer, la doser, la faire éclore |
@@ -15,6 +16,11 @@ Cinq films muets, verticaux 1080×1920, 24 images/s, musique d'ambiance. Chacun 
 ## Refaire ou modifier
 Tout est dans `source/`. Une fois l'image rendue, `bash finir.sh <film> <vidéo ou dossier d'images> [qualité]` ajoute la musique de `partitions.py` et range le film ici.
 
+**`carnet`** : une journée de 8 s jouée trois fois. Pour une autre cabane, ajouter une liste de pièces dans `HUTTES`. `CRF=4` garde les points nets avant la compression finale (33).
+```
+node ../../petites-boucles/source/rendu.mjs ./carnet images 0,2.9,3.9,6.6 essai.png
+CRF=4 node ../../petites-boucles/source/rendu.mjs ./carnet video carnet.mp4 4
+```
 **`poilu`** : le jeu tient dans la table `JEU`, une ligne par articulation.
 ```
 node ../../petites-boucles/source/rendu.mjs ./poilu images 1,3.7,7.1 essai.png
