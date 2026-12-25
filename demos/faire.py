@@ -2,12 +2,14 @@
 """Refait les aperçus animés, README.md et index.html à partir de videos.tsv.
 usage : python3 demos/faire.py            tout, aperçus manquants seulement
         python3 demos/faire.py neon vase  refait aussi ces aperçus-là
-        python3 demos/faire.py --legers DOSSIER   copies légères (540 px) + page, pour une galerie en ligne"""
+        python3 demos/faire.py --legers DOSSIER   copies légères (540 px) + page, pour une galerie en ligne
+        ajouter --sans ID pour en écarter une vidéo (« effet-papillon » cite des outils internes d'entreprise)"""
 import html, json, pathlib, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 ICI = pathlib.Path(__file__).resolve().parent; RACINE = ICI.parent
 CLES = ('id', 'titre', 'style', 'histoire', 'fichier', 'debut', 'groupe')
 L = [dict(zip(CLES, l.split('\t'))) for l in (ICI / 'videos.tsv').read_text().splitlines() if l and l[0] != '#']
+if '--sans' in sys.argv and '--legers' in sys.argv: L = [v for v in L if v['id'] != sys.argv[sys.argv.index('--sans') + 1]]
 ff = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y', *map(str, a)], check=True)
 def large(v):
     w, h = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(RACINE / v['fichier'])], capture_output=True, text=True, check=True).stdout.strip().split(',')[:2]
