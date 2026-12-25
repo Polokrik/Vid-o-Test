@@ -31,15 +31,15 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 dialog video{width:100%;height:100%;object-fit:contain;background:#000}
 .pied{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px max(3vw,14px) 18px}
 .pied button{min-width:48px;min-height:48px;border-radius:4px;background:var(--mur);text-align:center;padding:0 14px}
-.pied p{margin:0;font-size:15px;line-height:1.35;max-width:none}.pied p b{display:block;font-size:17px}
+.pied #truc{margin-top:8px}.pied #truc[hidden]{display:none}.pied p{margin:0;font-size:15px;line-height:1.35;max-width:none}.pied p b{display:block;font-size:17px}
 #fermer{position:absolute;top:10px;right:10px;min-height:48px;padding:0 18px;border-radius:4px;background:rgba(20,3,6,.8)}
 @media(max-width:420px){.mur{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
 </style></head><body>
 <header><div><h1>Vidéothèque de styles</h1><p id="intro"></p><button class="gros" id="lancer">Tout regarder avec le son</button></div><button id="une" aria-label="Ouvrir le premier film"></button></header>
-<section><h2>Illusions</h2><p>Dix images qui trompent l’œil. Elles se regardent deux fois.</p><div class="mur" id="illusion"></div></section>
+<section><h2>Illusions</h2><p>Des images qui trompent l’œil. Elles se regardent deux fois.</p><div class="mur" id="illusion"></div></section>
 <section><h2>Boucles muettes</h2><p>Pas un mot, une musique, et la dernière image rejoint la première.</p><div class="mur" id="boucle"></div></section>
 <div class="voix"><section><h2>Films avec voix</h2><p>Plus longs, avec une narration.</p><div class="mur" id="voix"></div></section></div>
-<dialog id="salle" aria-label="Lecteur"><video id="film" controls playsinline loop></video><button id="fermer">Fermer</button><div class="pied"><button id="avant" aria-label="Film précédent">←</button><p id="cartel" aria-live="polite"></p><button id="apres" aria-label="Film suivant">→</button></div></dialog>
+<dialog id="salle" aria-label="Lecteur"><video id="film" controls playsinline loop></video><button id="fermer">Fermer</button><div class="pied"><button id="avant" aria-label="Film précédent">←</button><div><p id="cartel" aria-live="polite"></p><button id="truc">Voir le truc</button></div><button id="apres" aria-label="Film suivant">→</button></div></dialog>
 <script>
 {
 const V = /*VIDEOS*/[];
@@ -50,12 +50,12 @@ const tableau = v => { // une image animée dans le dépôt, une petite vidéo m
   if (/webp$/.test(v.p)) { const i = new Image(); i.src = v.p; i.alt = ''; i.loading = 'lazy'; i.className = 'cadre'; return i; }
   const e = document.createElement('video'); e.className = 'cadre'; e.muted = e.loop = e.playsInline = true; e.preload = 'none'; e.poster = v.p; e.dataset.src = v.v; return e; };
 const vue = new IntersectionObserver(L => L.forEach(({ target: e, isIntersecting: o }) => { if (calme || salle.open) return; if (o) { if (!e.src) e.src = e.dataset.src; e.play().catch(() => {}); } else e.pause(); }), { rootMargin: '60px' });
-const montre = i => { n = (i + V.length) % V.length; const v = V[n], c = $('cartel'), b = document.createElement('b'); film.src = v.v; film.loop = !suite; b.textContent = fine(v.t); c.replaceChildren(b, fine(v.s + ' : ' + v.h)); if (!salle.open) salle.showModal(); document.querySelectorAll('video.cadre').forEach(e => e.pause()); film.play().catch(() => {}); adresse(v.id); };
+const montre = i => { n = (i + V.length) % V.length; const v = V[n], c = $('cartel'), b = document.createElement('b'); film.src = v.v; film.loop = !suite; b.textContent = fine(v.t); c.replaceChildren(b, fine(v.s + ' : ' + v.h)); $('truc').hidden = !v.k; if (!salle.open) salle.showModal(); document.querySelectorAll('video.cadre').forEach(e => e.pause()); film.play().catch(() => {}); adresse(v.id); };
 const ferme = () => { film.pause(); film.removeAttribute('src'); film.load(); suite = false; adresse('galerie'); document.querySelectorAll('video.cadre').forEach(e => { vue.unobserve(e); vue.observe(e); }); };
 V.forEach((v, i) => { const b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span'), im = tableau(v); t.textContent = fine(v.t); s.textContent = v.s; if (v.w) b.className = 'large'; b.append(im, t, s); b.onclick = () => montre(i); $(v.g).append(b); if (im.tagName === 'VIDEO') vue.observe(im); });
 const g = tableau(V[0]); $('une').append(g); if (g.tagName === 'VIDEO') vue.observe(g);
 $('intro').textContent = V.length + ' films dessinés en code, chacun dans un graphisme différent. Touchez un tableau pour le voir en entier.';
-$('une').onclick = () => montre(0); $('lancer').onclick = () => { suite = true; montre(0); }; film.onended = () => { if (suite) montre(n + 1); }; $('avant').onclick = () => montre(n - 1); $('apres').onclick = () => montre(n + 1); $('fermer').onclick = () => salle.close(); salle.onclose = ferme;
+$('truc').onclick = () => { $('cartel').lastChild.textContent = fine(V[n].k); $('truc').hidden = true; }; $('une').onclick = () => montre(0); $('lancer').onclick = () => { suite = true; montre(0); }; film.onended = () => { if (suite) montre(n + 1); }; $('avant').onclick = () => montre(n - 1); $('apres').onclick = () => montre(n + 1); $('fermer').onclick = () => salle.close(); salle.onclose = ferme;
 addEventListener('keydown', e => { if (salle.open && e.key === 'ArrowLeft') montre(n - 1); if (salle.open && e.key === 'ArrowRight') montre(n + 1); });
 const ouvre = () => { const i = V.findIndex(v => '#' + v.id === location.hash); if (i >= 0 && !(salle.open && i === n)) montre(i); }; addEventListener('hashchange', ouvre); ouvre();
 }

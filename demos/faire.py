@@ -7,7 +7,7 @@ usage : python3 demos/faire.py            tout, aperçus manquants seulement
 import html, json, pathlib, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 ICI = pathlib.Path(__file__).resolve().parent; RACINE = ICI.parent
-CLES = ('id', 'titre', 'style', 'histoire', 'fichier', 'debut', 'groupe')
+CLES = ('id', 'titre', 'style', 'histoire', 'fichier', 'debut', 'groupe', 'truc')
 L = [dict(zip(CLES, l.split('\t'))) for l in (ICI / 'videos.tsv').read_text().splitlines() if l and l[0] != '#']
 if '--sans' in sys.argv and '--legers' in sys.argv: L = [v for v in L if v['id'] != sys.argv[sys.argv.index('--sans') + 1]]
 ff = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y', *map(str, a)], check=True)
@@ -23,7 +23,7 @@ def leger(v, d):
     ff('-i', RACINE / v['fichier'], '-map', '0:v:0', '-map', '0:a:0', '-vf', 'scale=854:-2' if v['large'] else 'scale=540:-2', '-c:v', 'libx264', '-preset', 'slow', '-crf', 29, '-pix_fmt', 'yuv420p', '-threads', 2, '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', s)
     ff('-ss', v['debut'], '-i', s, '-frames:v', 1, '-q:v', 5, p)
 def page(chemin, affiche): # la même page sert dans le dépôt et en ligne : seuls les chemins changent
-    D = [dict(id=v['id'], t=v['titre'], s=v['style'], h=v['histoire'], g=v['groupe'], w=v['large'], v=chemin(v), p=affiche(v)) for v in L]
+    D = [dict(id=v['id'], t=v['titre'], s=v['style'], h=v['histoire'], g=v['groupe'], w=v['large'], v=chemin(v), p=affiche(v), k=v.get('truc', '')) for v in L]
     return (ICI / 'modele.html').read_text().replace('/*VIDEOS*/[]', json.dumps(D, ensure_ascii=False).replace('</', '<\\/').replace('}, {', '},\n{'))
 with ThreadPoolExecutor(3) as ex:
     for v, w in zip(L, ex.map(large, L)): v['large'] = w
@@ -35,7 +35,7 @@ with ThreadPoolExecutor(3) as ex:
 def grille(g, n):
     V = [v for v in L if v['groupe'] == g]; o = ['<table>']
     for i in range(0, len(V), n):
-        o.append('<tr>' + ''.join(f"<td width=\"{100 // n}%\" valign=\"top\"><a href=\"../{v['fichier']}\"><img src=\"apercus/{v['id']}.webp\" alt=\"{html.escape(v['titre'])}\" width=\"100%\"></a><br><b>{html.escape(v['titre'])}</b><br>{html.escape(v['style'])}<br><sub>{html.escape(v['histoire'])}</sub></td>" for v in V[i:i + n]) + '</tr>')
+        o.append('<tr>' + ''.join(f"<td width=\"{100 // n}%\" valign=\"top\"><a href=\"../{v['fichier']}\"><img src=\"apercus/{v['id']}.webp\" alt=\"{html.escape(v['titre'])}\" width=\"100%\"></a><br><b>{html.escape(v['titre'])}</b><br>{html.escape(v['style'])}<br><sub>{html.escape(v['histoire'])}</sub>" + (f"<br><details><summary><sub>le truc</sub></summary><sub>{html.escape(v['truc'])}</sub></details>" if v.get('truc') else '') + "</td>" for v in V[i:i + n]) + '</tr>')
     return '\n'.join(o + ['</table>'])
 nb, ni, nv = (sum(v['groupe'] == g for v in L) for g in ('boucle', 'illusion', 'voix'))
 (ICI / 'README.md').write_text(f"""# Vidéothèque
