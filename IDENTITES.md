@@ -120,6 +120,19 @@ Vidéos [`illusions`](projets/illusions/), un fichier par film dans [`source/`](
 | `fantome` | bruit corail, crème et nuit | une forme visible seulement en mouvement |
 | `pavage` | oies et poissons emboîtés, deux aplats | un fond qui est aussi une figure |
 
+## 10. Un film par skill : 5
+Vidéos [`un-film-par-skill`](projets/un-film-par-skill/), sources dans [`source/`](projets/un-film-par-skill/source/). Chaque style montre un skill poussé au bout. Dire par exemple « une boucle dans le style `flamant` », ou garder le procédé et changer le sujet : « le procédé de `myxo` avec un hibou ».
+
+![5 films](apercus/un-film-par-skill.jpg)
+
+| Style | Reconnaissable à | Procédé à réutiliser |
+| --- | --- | --- |
+| `myxo` | fils luisants sur fond sombre, bleu froid ou braise, yeux brillants | un portrait nourri au lieu d'être tracé, qui peut en devenir un autre |
+| `dominos` | dominos peints, lumière d'atelier, caméra au ras du sol | deux images sur les deux faces d'un même objet |
+| `flamant` | aquarelle sur papier grainé, pigment qui coule | une couleur qui se déplace comme de la matière |
+| `poilu` | gouache sèche, corail et turquoise, poils un par un | un personnage dont tout suit avec un léger retard |
+| `descente` | bleu nuit, pictogrammes crème, bandeau rouge, gros compteur | un seul grand dessin à l'échelle et une caméra qui le parcourt |
+
 ## Réalisations
 Toutes les vidéos avec un aperçu animé : **[Vidéothèque](demos/)**.
 
@@ -130,5 +143,6 @@ Toutes les vidéos avec un aperçu animé : **[Vidéothèque](demos/)**.
 | ![Can machines think?](projets/histoire-ia/apercu.jpg) | **[Can machines think?](projets/histoire-ia/)** : l'histoire de l'IA, chaque époque dans son graphisme |
 | ![Petites boucles](apercus/petites-boucles.jpg) | **[Petites boucles](projets/petites-boucles/)** : vingt-quatre mini-films muets, un scénario et un style chacun |
 | ![Illusions](apercus/illusions.jpg) | **[Illusions](projets/illusions/)** : onze films muets qui trompent l'œil, avec le procédé de chacun |
+| ![Un film par skill](apercus/un-film-par-skill.jpg) | **[Un film par skill](projets/un-film-par-skill/)** : cinq films muets, chacun parti d'un skill de la bibliothèque |
 | ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |
