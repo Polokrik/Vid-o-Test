@@ -15,7 +15,8 @@ Ne pas supposer un goût ou un style par défaut : la variété est le but du d�
 | Quoi | Où |
 | --- | --- |
 | Vidéo ou création produite | `projets/<nom>/` (README, sources, livrable) |
-| Skill vidéo ou design | `skills/video/` ou `skills/design/` |
+| Aperçu d'une vidéo finie | une ligne dans `demos/videos.tsv`, puis `python3 demos/faire.py` |
+| Skill vidéo ou design | `skills/video/` ou `skills/design/`, plus un lien pour qu'il se charge seul : `ln -s ../../skills/video/<nom> .claude/skills/<nom>` |
 | Skill installé par `npx skills` | `.agents/skills/` (suivi par `skills-lock.json`), sans copie dans `skills/` |
 | Nouveau style visuel | une entrée dans `IDENTITES.md`, avec aperçu dans `apercus/` |
 | Outil, site ou bibliothèque externe | une ligne dans le catalogue, pas un nouveau fichier |
@@ -26,5 +27,6 @@ Ne pas supposer un goût ou un style par défaut : la variété est le but du d�
 
 ## Règles
 
+- **Skills d'abord** : avant une vidéo ou un visuel, chercher dans la bibliothèque le skill qui convient, l'ouvrir et dire lequel sert. Si aucun ne convient, le dire aussi.
 - **Voix** : les voix cloud (edge-tts, etc.) sont permises. Avant l'usage, avertir en une phrase que le texte part chez un tiers (lequel) et demander la permission ; un oui suffit pour tout le projet. Sans réponse, utiliser Piper (local).
 - **Secrets** : jamais de clé dans le dépôt ; utiliser une variable d'environnement.

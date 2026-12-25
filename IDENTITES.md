@@ -69,12 +69,66 @@ Vidéo [`histoire-ia`](projets/histoire-ia/), un fichier par style dans [`source
 | `e2016` lavis | encre, papier de riz, sceau rouge |
 | `e2022` interface | dégradés pâles, presque rien d'autre |
 
+## 8. Boucles muettes : 24
+Vidéos [`petites-boucles`](projets/petites-boucles/), un fichier par style dans [`source/`](projets/petites-boucles/source/). Aperçus animés dans [`demos/`](demos/). `vitrail`, `ombres`, `points`, `vase`, `cafe`, `bille` et `grotte` suivent des recettes de la section 1 ; les dix-sept autres styles sont dessinés ici. Dire par exemple « une boucle dans le style `vase` ».
+
+![24 boucles](apercus/petites-boucles.jpg)
+
+| Style | Reconnaissable à |
+| --- | --- |
+| `vitrail` | verre coloré éclairé par derrière, plombs noirs, reflet au sol |
+| `ombres` | peaux ajourées devant une lampe, tringles visibles, tissu ambré |
+| `points` | points de couleur pure qui se mélangent à l'œil, cadre pointillé |
+| `vase` | terre cuite et vernis noir, frise animée enroulée autour du vase |
+| `cafe` | noir et blanc sépia, bras en tuyau, gants blancs, pellicule usée |
+| `bille` | rouge, bleu, jaune et noir, cercles et barres, papier d'affiche |
+| `neon` | tubes de verre allumés ou éteints, mur de briques, pluie, reflets sur le trottoir |
+| `azulejo` | faïence bleue et ocre, bordure de rinceaux, l'image change carreau par carreau |
+| `grotte` | ocre, charbon et craie sur la roche, relief éclairé par une torche qui bouge |
+| `tricot` | mailles en V, jacquard rouge et crème, l'image se défait rang par rang |
+| `estampe` | aplats imprimés un par un, dégradé d'encre, grain du bois, pluie en traits fins |
+| `popup` | carton plié en volume, tranches blanches, ombres portées, fenêtres éclairées |
+| `cyanotype` | bleu de Prusse, empreintes blanches de plantes, bords de papier brossés à la main |
+| `egypte` | profils et registres superposés, ocre et turquoise, enduit écaillé, animation saccadée |
+| `sable` | grains de couleur versés au cornet, symétrie complète, tout finit balayé |
+| `crayon` | trait qui tremble, construction en bleu, papier perforé, gomme et miettes |
+| `rayonx` | orange, vert et bleu translucides qui s'additionnent, tapis roulant, squelettes |
+| `gravure` | hachures à l'encre qui suivent le volume, papier jauni, deux couleurs rapportées |
+| `sapins` | un seul motif repris en vingt manières de peindre, accrochées ensemble à la fin |
+| `affiche` | rouge, noir et papier, formes simples en diagonale, encre qui manque par endroits |
+| `klimt` | feuille d'or, rectangles contre cercles, spirales, pré en fleurs |
+| `persane` | image encadrée, perspective à plat, faïences, marge dessinée à l'or où l'on peut sortir |
+| `papel` | papier de soie troué, couleurs franches, ombres ajourées sur un mur chaud |
+| `tangram` | sept pièces de bois peint par jeu, bords biseautés, table claire, traits de craie |
+
+## 9. Illusions : 11
+Vidéos [`illusions`](projets/illusions/), un fichier par film dans [`source/`](projets/illusions/source/). Sept sont dessinées, quatre sont en volume (Blender, sans interface). Dire par exemple « une illusion dans le style `profils` », ou garder le procédé et changer le sujet : « le procédé de `fantome` avec un dragon ».
+
+![11 illusions](apercus/illusions.jpg)
+
+| Style | Reconnaissable à | Procédé à réutiliser |
+| --- | --- | --- |
+| `miroir` | céramique vernie, miroir doré, lumière d'atelier | un volume, deux silhouettes selon le côté |
+| `zootrope` | pièce montée prune, or et corail | des poses fixes qui s'animent quand la vitesse tombe juste |
+| `escalier` | château de jouet rose sous un ciel clair, vue isométrique | un volume impossible, vrai d'un seul point de vue |
+| `profils` | terre tournée et décor peint, fond coupé en rouge et bleu | le vide qui devient le sujet |
+| `escargot` | deux bleus qui battent, puis des couleurs vives au repos | un mouvement qui n'existe pas |
+| `perles` | portraits d'animaux en perles, fonds sombres | une image par direction de regard |
+| `cathedrale` | lapis, violet et or, arches de lumière | une forme qui se contient elle-même |
+| `mondes` | traverse les vingt-quatre styles de la section 8 | un zoom qui revient à son départ |
+| `cameleon` | rayures vives, feuillage découpé, aplats | une couleur que le voisinage fait changer |
+| `fantome` | bruit corail, crème et nuit | une forme visible seulement en mouvement |
+| `pavage` | oies et poissons emboîtés, deux aplats | un fond qui est aussi une figure |
+
 ## Réalisations
+Toutes les vidéos avec un aperçu animé : **[Vidéothèque](demos/)**.
 
 | | |
 | --- | --- |
 | ![Forge](projets/forge-des-mots/apercu.jpg) | **[La Forge des Mots](projets/forge-des-mots/)** : mine de dessin animé, or en fusion, aplats vifs |
 | ![You already speak French](projets/anglais-1066/apercu.jpg) | **[You already speak French](projets/anglais-1066/)** : 1066 en broderie, bleu pour l'anglais, rouge pour le français |
 | ![Can machines think?](projets/histoire-ia/apercu.jpg) | **[Can machines think?](projets/histoire-ia/)** : l'histoire de l'IA, chaque époque dans son graphisme |
+| ![Petites boucles](apercus/petites-boucles.jpg) | **[Petites boucles](projets/petites-boucles/)** : vingt-quatre mini-films muets, un scénario et un style chacun |
+| ![Illusions](apercus/illusions.jpg) | **[Illusions](projets/illusions/)** : onze films muets qui trompent l'œil, avec le procédé de chacun |
 | ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |

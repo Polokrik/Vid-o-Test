@@ -4,7 +4,7 @@ Ce dépôt rassemble les skills de **création vidéo** et de **design** utilis�
 
 Guide d'utilisation (méthode, styles, prompts, Voice Studio) : [Créer des vidéos animées avec Claude Code — guide pratique](https://claude.ai/artifact/XhTHgM9VqPRhZiqXy8EJQE).
 
-**Pour choisir un style : [IDENTITES.md](IDENTITES.md)**, l'index visuel. Vidéos déjà faites : [`projets/`](projets/). Outils et assets externes : [catalogue](skills/design/ressources-design/references/catalogue.md).
+**Pour choisir un style : [IDENTITES.md](IDENTITES.md)**, l'index visuel. Vidéos déjà faites, avec aperçus animés : **[Vidéothèque](demos/)** (fichiers dans [`projets/`](projets/)). Outils et assets externes : [catalogue](skills/design/ressources-design/references/catalogue.md).
 
 ## Contenu
 
@@ -46,6 +46,8 @@ Non inclus, volontairement :
 
 ## Installation en local (Claude Code sur votre ordinateur)
 
+**Dans ce dépôt, rien à installer** : les skills se chargent seuls grâce aux liens de `.claude/skills/`. L'installation ci-dessous sert à les avoir dans d'autres projets, ou sous Windows si Git n'a pas créé les liens.
+
 Prérequis pour les skills vidéo : Node 18 ou plus, ffmpeg, Google Chrome. Certains skills demandent aussi `uv` (Python) ou `bun` ; leur `SKILL.md` le précise.
 
 macOS ou Linux :
@@ -64,7 +66,7 @@ Redémarrez ensuite Claude Code. Pour n'installer qu'une famille : `./install.sh
 
 ## Installation dans l'environnement cloud (claude.ai/code)
 
-L'environnement cloud est effacé à chaque session : les skills doivent être réinstallés au démarrage.
+Pour une session ouverte sur ce dépôt, rien à faire. Pour les avoir dans une session sur **un autre dépôt** : l'environnement cloud est effacé à chaque session, donc il faut les réinstaller au démarrage.
 
 1. Dans les réglages de l'environnement, ajoutez ce dépôt à la liste des dépôts.
 2. Dans **Setup script**, ajoutez :

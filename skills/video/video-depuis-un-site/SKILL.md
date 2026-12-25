@@ -95,6 +95,28 @@ Dossier `livraison/` : `<nom>.mp4` (partage) et `-master.mp4` ; `pistes/voix-off
 - Mots isolés et voix locale : les mettre dans une courte phrase (« Du bœuf, du mouton, du porc. »), un mot seul est mal prononcé.
 - Contrôle par transcription d'un film bilingue : transcrire chaque passage dans sa langue, le mode automatique saute des phrases.
 
+### Leçons des « Petites boucles » (vingt-quatre films muets de 12 à 24 s)
+- Une boucle muette tient sur une seule idée qui se défait à la fin (prendre puis rendre, partir puis revenir) : la dernière image est alors la première.
+- Musique en boucle : jouer la partition trois fois, limiter, puis garder le tour du milieu avec un fondu de 60 ms. Couper avant de limiter laisse un saut, et le moteur éteint le son sur les dernières 50 ms.
+- Contrôler la couture : comparer l'écart entre la dernière et la première image à l'écart habituel entre deux images voisines, et faire la même mesure sur le son.
+- Laisser la matière raconter (tubes qui s'allument, carreaux qui se retournent, flamme qui éclaire) : ces films se comprennent mieux que ceux où un décor change seulement de couleurs.
+- Une image qui change par morceaux se fabrique avec des états peints en entier : comparer deux états, case par case, et n'animer que les cases qui diffèrent.
+- Le grain de pellicule alourdit beaucoup le fichier : le diviser par deux se voit peu.
+- Tout ce qui tourne ou oscille doit faire un nombre entier de tours sur la durée de la boucle, sinon la couture saute.
+- Ne pas ouvrir sur un décor vide : faire finir la dernière action pendant que la première commence, en dessinant aussi la scène à l'instant `t + durée`.
+- Regarder une planche de 24 images couvrant tout le film, pas seulement quelques images choisies : c'est elle qui montre les objets hors cadre et les trous entre deux actions.
+
+### Leçons des « Illusions » (onze films muets, dont quatre en volume)
+- Une illusion doit se laisser prendre en défaut : montrer le truc (tourner l'objet, décaler la caméra, enlever les rayures) fait plus d'effet que l'illusion seule.
+- Blender sans interface : `pip install bpy`, Cycles sur processeur. Mesurer une image à 1, 6 et 12 échantillons avant de lancer un film : le débruiteur suffit souvent dès 6, et le temps va du simple au quintuple d'une scène à l'autre.
+- Regarder chaque gros plan à sa taille finale avant le rendu long : les facettes et les tubes tordus ne se voient pas sur une vignette.
+- Un manège en volume s'anime quand il avance d'un nombre entier de cases par image. Pour faire avancer une ronde sans trou, y mettre une figure de plus que de cases. Les images identiques ne se calculent qu'une fois (`cle` dans `atelier.py`).
+- `hide_render` ne se transmet pas aux objets enfants : cacher chaque enfant.
+- Deux faces au même endroit donnent des taches noires qui clignotent : les décaler d'un millième.
+- Un mouvement apparent se mesure : un corrélateur de Reichardt sur les images réduites donne son sens et sa force, sans avoir à le voir.
+- Une forme visible seulement par le mouvement disparaît si la compression lisse le bruit : la vérifier sur le fichier final, par la différence entre deux images.
+- WebGL sans carte graphique marche avec SwiftShader (réglages dans `rendu.mjs`), mais un lancer de rayons plein cadre prend plusieurs secondes par image.
+
 ## Fichiers de la skill
 | chemin | rôle |
 |---|---|
