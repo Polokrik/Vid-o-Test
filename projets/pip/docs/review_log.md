@@ -33,9 +33,17 @@ Notes de 1 à 10, données par Claude sur des images fixes et des planches conta
 ## Tour 3 : mêmes contrôles, images 1080p, mesures
 | Séquence | Émotion | Gag sans son | Composition | Échelle | Profondeur | Lumière | Finition | Téléphone |
 |---|---|---|---|---|---|---|---|---|
-NOTES3
+| Sept mondes | 8 | 8 | 8 | 9 | 9 | 9 | 8 | 8 |
+| « Cinéma », explosions | 9 | 9 | 9 | 8 | 8 | 9 | 8 | 9 |
+| « Mignon » | 8 | 9 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Colère, pousse | 9 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Escalade, clavier | 8 | 9 | 9 | 8 | 8 | 8 | 8 | 8 |
+| Révélation, boucle | 9 | 9 | 8 | 9 | 8 | 9 | 8 | 8 |
 
-PIRES3
+**Trois pires problèmes :** environ une image 1080p sur six sortait abîmée du navigateur (un coin répété en mosaïque, parfois un sol absent) ; le clavier et « let me out » étaient trop petits sur un téléphone ; « make the protagonist more adorable » passait sous le bouton.
+**Corrigé :** autre moteur de navigateur, attente du chargement des décors et contrôle automatique de chaque image (`scripts/controle.py`) ; clavier agrandi d'un tiers et caméra resserrée pendant qu'il écrit ; texte long réduit. Aussi : pierre du saut repeinte, visière de profil arrondie sur la fiche.
+
+**Limites de ces notes :** elles sont données par séquence, pas pour chacun des plans, et par celui qui a fait le film. « Fidèle à la référence » n'est pas noté, faute de référence. Le mouvement a été jugé sur des planches d'images et des mesures, pas en lecture.
 
 ## Mesures
 - **Fluidité :** `scripts/sauts.mjs` compare chaque réglage de Pip d'une image à l'autre. Aucun à-coup hors des gestes voulus (protéger la pousse, frapper entrée, éclat du verre).

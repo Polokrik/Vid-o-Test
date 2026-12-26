@@ -134,6 +134,23 @@ Vidéos [`un-film-par-skill`](projets/un-film-par-skill/), sources dans [`source
 | `poilu` | gouache sèche, corail et turquoise, poils un par un | un personnage dont tout suit avec un léger retard |
 | `descente` | bleu nuit, pictogrammes crème, bandeau rouge, gros compteur | un seul grand dessin à l'échelle et une caméra qui le parcourt |
 
+## 11. Un décor, neuf matières
+Court métrage [`pip`](projets/pip/), sources dans [`src/worlds/`](projets/pip/src/worlds/) (décors) et [`src/character/skins.ts`](projets/pip/src/character/skins.ts) (personnage). Le même plan et le même héros passent d'une matière à l'autre sans changer de forme. Dire par exemple « une vidéo avec le monde `argile` de Pip », ou garder le procédé : « mon personnage redessiné dans les sept matières de Pip ».
+
+![Pip dans tous les mondes](apercus/pip.jpg)
+
+| Style | Reconnaissable à |
+| --- | --- |
+| `doree` | peinture animée, lumière basse et chaude, lierre, briques |
+| `anime` | aplats nets, trait épais, violet et rose, enseignes la nuit |
+| `argile` | pâte à modeler, traces de doigts, une image sur deux |
+| `guerre` | peinture sombre, braises, bannières et bottes d'armure |
+| `brique` | plastique brillant, plots, couleurs primaires, une image sur deux |
+| `marine` | lumière filtrée, coraux, bancs de poissons |
+| `croquis` | crayon sur papier crème, hachures, traits qui tremblent |
+| `cinema` | la ville dorée en bleu et orange, bandes noires, halos |
+| `peluche` | fourrure pastel, arc-en-ciel, cœurs |
+
 ## Réalisations
 Toutes les vidéos avec un aperçu animé : **[Vidéothèque](demos/)**.
 
@@ -144,6 +161,7 @@ Toutes les vidéos avec un aperçu animé : **[Vidéothèque](demos/)**.
 | ![Can machines think?](projets/histoire-ia/apercu.jpg) | **[Can machines think?](projets/histoire-ia/)** : l'histoire de l'IA, chaque époque dans son graphisme |
 | ![Petites boucles](apercus/petites-boucles.jpg) | **[Petites boucles](projets/petites-boucles/)** : vingt-quatre mini-films muets, un scénario et un style chacun |
 | ![Illusions](apercus/illusions.jpg) | **[Illusions](projets/illusions/)** : onze films muets qui trompent l'œil, avec le procédé de chacun |
+| ![Pip](projets/pip/out/poster_frame.png) | **[Pip](projets/pip/)** : court métrage muet de 48 secondes, un petit robot dont le monde change de matière |
 | ![Un film par skill](apercus/un-film-par-skill.jpg) | **[Un film par skill](projets/un-film-par-skill/)** : six films muets, chacun parti d'un skill de la bibliothèque |
 | ![Garage, plage](projets/garage-plage/apercu.jpg) | **[Un garage, une plage](projets/garage-plage/)** : papier découpé à motifs, bleu contre rose |
 | ![Effet Papillon](apercus/effet-papillon.jpg) | **[L'Effet Papillon](projets/effet-papillon/)** : mosaïque de tesselles, versions française et anglaise |

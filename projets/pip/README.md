@@ -29,7 +29,8 @@ pip install numpy pillow opencv-python-headless      # ou un environnement dédi
 node scripts/decors.mjs                              # décors, une à deux minutes (public/decors, non versionné)
 node scripts/reperes.mjs && python scripts/son.py    # bande-son, 10 secondes
 sh scripts/rendu_complet.sh images                   # images, passages rapides, contrôle : 30 à 40 minutes sur 4 cœurs
-python scripts/assemble.py images 16                 # flou de mouvement, grain, son, encodage
+python scripts/assemble.py images                    # flou de mouvement, grain, son, encodage (ajouter 16 pour la version maître)
+python scripts/lineup.py images                      # Pip dans tous les mondes
 ```
 Ne pas utiliser un Chrome complet : en parallèle, il a raté une image sur six (mosaïque, couche absente). `scripts/controle.py` repère la mosaïque et le script refait les images touchées.
 

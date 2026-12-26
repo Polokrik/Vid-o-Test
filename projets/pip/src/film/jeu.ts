@@ -20,7 +20,8 @@ export const defile = (f: number): number => {
 export const BOITE = { x: 1080, y: 215 }, BOITE2 = { x: 1400, y: 300 };
 export const boiteX = (f: number) => (f < T.fonce ? BOITE.x - (defile(f) - 420) * .5 : BOITE2.x - defile(f));
 export const HAUT = BOITE2.y - 93; // dessus de la boîte
-export const TOUCHES: Record<string, [number, number, number]> = (() => { const o: Record<string, [number, number, number]> = {}; [['l', 'e', 't', 'o', 'u'], ['m', '⌫', ' ']].forEach((r, j) => r.forEach((c, i) => { o[c] = [992 + i * 54 + j * 12, HAUT - 104 + j * 58, 48]; })); o['↵'] = [992 + 3.55 * 54 + 12, HAUT - 46, 104]; return o; })();
+export const KT = 1.36, XT = 1032; // taille du clavier (assez grand pour être lu sur un téléphone) et première touche
+export const TOUCHES: Record<string, [number, number, number]> = (() => { const o: Record<string, [number, number, number]> = {}; [['l', 'e', 't', 'o', 'u'], ['m', '⌫', ' ']].forEach((r, j) => r.forEach((c, i) => { o[c] = [XT + (i * 54 + j * 12) * KT, HAUT - (104 - j * 58) * KT, 48]; })); o['↵'] = [XT + (3.55 * 54 + 12) * KT, HAUT - 46 * KT, 104]; return o; })();
 // ---- trajectoire de Pip
 const rampe = (x: number) => SOL - 96 * ss(seg(x, 520, 668));
 const chemin = (f: number): [number, number] => {

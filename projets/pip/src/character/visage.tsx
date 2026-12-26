@@ -45,7 +45,8 @@ const contourVisiere = (w: number, h: number, r: number, v: Vue, y: number) => {
   const coin = (cx: number, cy: number, a0: number) => { for (let i = 0; i <= n; i++) { const a = a0 + (i / n) * PI / 2, k = .86; pts.push([cx + Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** k * r, cy + Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** k * r]); } };
   const bord = (x0: number, x1: number, yy: number) => { for (let i = 1; i < 8; i++) pts.push([x0 + ((x1 - x0) * i) / 8, yy]); };
   coin(X - r, Y - r, 0); bord(X - r, -X + r, Y); coin(-X + r, Y - r, PI / 2); coin(-X + r, -Y + r, PI); bord(-X + r, X - r, -Y); coin(X - r, -Y + r, 1.5 * PI);
-  return poly(pts.map(([a, b]) => [surVisiere(a, v)[0], b + y]));
+  const pli = Math.abs(v.s) < 1e-4 ? 1e9 : Math.abs(v.c / (2 * C * v.s)), sg = Math.sign(v.s); // vue de profil : le bord caché suit l'arrondi du casque au lieu d'être droit
+  const xm = sg * surVisiere(sg * pli, v)[0]; return poly(pts.map(([a, b]) => { const x = surVisiere(a, v)[0]; return [pli < X ? sg * Math.min(sg * x, xm - 30 * Math.abs(b / Y) ** 3) : x, b + y]; }));
 };
 const etoile = (R: number, r: number, n = 5, a0 = -PI / 2) => { const p: number[][] = []; for (let i = 0; i < n * 2; i++) { const a = a0 + (i * PI) / n, q = i % 2 ? r : R; p.push([Math.cos(a) * q, Math.sin(a) * q]); } return poly(p); };
 export const COEUR = 'M0 34C-46 4 -40 -34 -16 -32C-6 -31 0 -22 0 -16C0 -22 6 -31 16 -32C40 -34 46 4 0 34Z';

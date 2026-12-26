@@ -22,7 +22,7 @@ button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;background:none;
 section{max-width:1240px;margin:auto}
 .mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:30px 20px;align-items:start}
 .voix{background:var(--bas)}
-.large{grid-column:span 2}.large .cadre{aspect-ratio:16/9}
+.large{grid-column:span 2}#court .large{grid-column:1/-1}.large .cadre{aspect-ratio:16/9}
 .mur button{display:block;width:100%}
 .mur b,.mur span{display:block;margin-top:12px;line-height:1.25}
 .mur span{margin-top:2px;font-weight:400;font-size:14px;opacity:.86}
@@ -36,6 +36,7 @@ dialog video{width:100%;height:100%;object-fit:contain;background:#000}
 @media(max-width:420px){.mur{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
 </style></head><body>
 <header><div><h1>Vidéothèque de styles</h1><p id="intro"></p><button class="gros" id="lancer">Tout regarder avec le son</button></div><button id="une" aria-label="Ouvrir le premier film"></button></header>
+<section><h2>Court métrage</h2><p>Une histoire complète, sans un mot : un personnage, sept mondes, une chute.</p><div class="mur" id="court"></div></section>
 <section><h2>Un film par skill</h2><p>Chaque film montre ce qu’un skill de la bibliothèque sait faire.</p><div class="mur" id="skill"></div></section>
 <section><h2>Illusions</h2><p>Des images qui trompent l’œil. Elles se regardent deux fois.</p><div class="mur" id="illusion"></div></section>
 <section><h2>Boucles muettes</h2><p>Pas un mot, une musique, et la dernière image rejoint la première.</p><div class="mur" id="boucle"></div></section>

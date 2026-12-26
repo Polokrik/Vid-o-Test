@@ -1,7 +1,14 @@
 # Vidéothèque
 
-46 vidéos du dépôt, avec un aperçu animé de 5 secondes chacune. Toucher un aperçu ouvre la vidéo entière avec le son.
+47 vidéos du dépôt, avec un aperçu animé de 5 secondes chacune. Toucher un aperçu ouvre la vidéo entière avec le son.
 Sur un ordinateur, `index.html` les montre toutes sur une seule page avec un lecteur.
+
+## Court métrage : 1
+Une histoire complète, sans un mot. Plans, critiques et sources dans [`projets/pip`](../projets/pip/).
+
+<table>
+<tr><td width="100%" valign="top"><a href="../projets/pip/out/pip_final_1080p.mp4"><img src="apercus/pip.webp" alt="Pip" width="100%"></a><br><b>Pip</b><br>un robot, sept matières<br><sub>un petit robot voit son monde changer de matière, comprend que quelqu’un écrit des consignes, et décide de répondre</sub><br><details><summary><sub>le truc</sub></summary><sub>Le même plan est redessiné en sept matières : même lampadaire, même passant, même muret. Seule la texture change, et Pip change toujours un temps trop tard.</sub></details></td></tr>
+</table>
 
 ## Un film par skill : 6
 Chaque film montre ce qu'un skill de la bibliothèque sait faire. Lequel, et comment, dans [`projets/un-film-par-skill`](../projets/un-film-par-skill/).
