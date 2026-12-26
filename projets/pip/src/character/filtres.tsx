@@ -50,7 +50,7 @@ export const Filtres: React.FC<{ graine?: number }> = ({ graine = 1 }) => (
       <feDisplacementMap in="SourceGraphic" in2="n" scale={16 + 10 * Math.sin(graine * .21)} xChannelSelector="R" yChannelSelector="G" />
     </filter>
     <filter id="f-lueur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation={9} result="a" /><feMerge><feMergeNode in="a" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-    <filter id="f-flou6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation={6} /></filter>
+    <filter id="file" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="16 0" /></filter><filter id="f-flou6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation={6} /></filter>
     <filter id="f-flou16" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={16} /></filter>
     <filter id="f-flou40" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation={40} /></filter>
     <pattern id="p-hachure" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 3H11M0 8.6H11" stroke="#4a484c" strokeWidth="1.7" opacity=".62" /></pattern>

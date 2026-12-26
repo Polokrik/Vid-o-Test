@@ -13,7 +13,7 @@ export const PINCES = {
 } satisfies Record<string, number[]>;
 export type Pince = keyof typeof PINCES | number[];
 export const melPince = (a: Pince, b: Pince, k: number): number[] => { const x = Array.isArray(a) ? a : PINCES[a], y = Array.isArray(b) ? b : PINCES[b]; return x.map((v, i) => lerp(v, y[i], k)); };
-export interface Bras { x: number; y: number; rot: number; pince: Pince; sens?: number }
+export interface Bras { x: number; y: number; rot: number; pince: Pince; sens?: number; etire?: number } // etire : bras télescopique, 1 = longueur normale
 
 export interface Pose {
   x: number; y: number; s: number;      // place des roues au sol, taille
@@ -25,7 +25,7 @@ export interface Pose {
   g: Bras; d: Bras;                     // pinces, repère du corps ; g = son côté droit à lui, le plus proche quand il roule vers la droite
   f: Partial<Visage>;
   trappe: number; dansTrappe: number; pousse: 'g' | 'd' | null; pli: number; casque?: boolean;
-  noeud: number; ombre: number; t: number; plots?: boolean; pompon?: number;
+  noeud: number; ombre: number; t: number; plots?: boolean; pompon?: number; dDevant?: boolean; // dDevant : le bras éloigné passe devant la caisse (quand il range la pousse)
 }
 export const REPOS: Pose = { x: 0, y: 0, s: 1, yaw: 38, cou: 0, tete: 0, leve: 0, corps: 0, penche: 0, sq: 1, susp: [0, 0, 0, 0], dist: 0, ant: [0, 0], vent: -1, flotte: .4, g: { x: -92, y: -96, rot: 80, pince: 'ouverte' }, d: { x: 150, y: -110, rot: 80, pince: 'ouverte' }, f: {}, trappe: 0, dansTrappe: 0, pousse: null, pli: 0, noeud: 0, ombre: 1, t: 0 };
 
@@ -64,7 +64,7 @@ const PinceDessin: React.FC<{ x: number; y: number; a: number; q: number[]; p: P
 };
 
 const Brasse: React.FC<{ s: number; b: Bras; v: Vue; p: Peau; loin: boolean; dy: number }> = ({ s, b, v, p, loin, dy }) => {
-  const { l1, l2 } = M.bras, S = [s * M.bras.x * v.c, M.bras.y + dy], T0 = [b.x, b.y], n = Math.hypot(T0[0] - S[0], T0[1] - S[1]), k = Math.min(1, (l1 + l2 - 1) / n), T = [S[0] + (T0[0] - S[0]) * k, S[1] + (T0[1] - S[1]) * k];
+  const S = [s * M.bras.x * v.c, M.bras.y + dy], T0 = [b.x, b.y], n = Math.hypot(T0[0] - S[0], T0[1] - S[1]), al = clamp(n / (M.bras.l1 + M.bras.l2 - 8), 1, b.etire ?? 1), l1 = M.bras.l1 * al, l2 = M.bras.l2 * al, k = Math.min(1, (l1 + l2 - 1) / n), T = [S[0] + (T0[0] - S[0]) * k, S[1] + (T0[1] - S[1]) * k];
   const E = coude(S, T, l1, l2, b.sens ?? (s < 0 ? 1 : -1)), a1 = Math.atan2(E[1] - S[1], E[0] - S[0]), a2 = Math.atan2(T[1] - E[1], T[0] - E[0]), q = Array.isArray(b.pince) ? b.pince : PINCES[b.pince];
   return <g>
     <Tube a={S} b={E} l={23} p={p} loin={loin} /><Tube a={E} b={T} l={20} p={p} loin={loin} />
@@ -142,9 +142,9 @@ export const Pip: React.FC<{ id: string; peau: NomPeau | Peau; o: Partial<Pose> 
       {q.ombre > 0 && cr && <ellipse cx="-20" cy="4" rx="200" ry="20" fill="url(#p-hachure)" />}
       <g transform={`rotate(${f1(q.penche)} 0 -52) scale(${f1((1 / q.sq ** .6) * 1000) / 1000} ${q.sq})`}>
         {roues.filter(r => r.prof < 0).map(r => <Roue key={r.i} {...r} v={v} p={p} dy={q.susp[r.i]} rot={rot} loin />)}
-        {!surDos && (loinG ? bG : bD)}
+        {!surDos && !(q.dDevant && !loinG) && (loinG ? bG : bD)}
         {surDos && <>{bG}{bD}</>}
-        {!surDos && q.pousse === (loinG ? 'g' : 'd') && tenue(loinG ? q.g : q.d)}
+        {!surDos && !q.dDevant && q.pousse === (loinG ? 'g' : 'd') && tenue(loinG ? q.g : q.d)}
         <Boite id={id + 'ch'} p={p} v={v} w={M.chassis.w} h={M.chassis.h} d={M.chassis.d} r={14} y={M.chassis.y + B * .5} c={p.mat.graphite} />
         <Boite id={id + 'to'} p={p} v={v} w={T.w} h={T.h} d={T.d} r={T.r} rp={26} y={ty} c={p.mat.creme}>
           <path d={rr(0, ty - T.h / 2 + 11, Hc * 2.2, 22, 0)} fill={col(p.mat.jaune, v.th * .6)} /><path d={rr(0, ty + T.h / 2 - 12, Hc * 2.2, 26, 0)} fill={col(p.mat.jaune, v.th * .6)} />
@@ -154,6 +154,7 @@ export const Pip: React.FC<{ id: string; peau: NomPeau | Peau; o: Partial<Pose> 
         <g filter={p.filtre}><path d={rr(0, M.cou.y + B + 8, M.cou.w * (.85 + .15 * Math.abs(v.c)), 34, 8)} fill={p.mat.graphite} {...enc} />{[-5, 5].map(y => <path key={y} d={`M${-M.cou.w * .4} ${M.cou.y + B + 8 + y}H${M.cou.w * .4}`} stroke="#000" strokeWidth="3" opacity=".35" />)}</g>
         {roues.filter(r => r.prof >= 0).map(r => <Roue key={r.i} {...r} v={v} p={p} dy={q.susp[r.i]} rot={rot} loin={false} />)}
         {casque}
+        {q.dDevant && !loinG && <>{q.pousse === 'd' && tenue(q.d)}{bD}</>}
         {!surDos && q.pousse === (loinG ? 'd' : 'g') && tenue(loinG ? q.d : q.g)}
         {!surDos && (loinG ? bD : bG)}
       </g>

@@ -60,7 +60,7 @@ export const Visiere: React.FC<{ id: string; p: Peau; v: Vue; f: Visage; y: numb
     const jx = tr * 3 * Math.sin(t * 2.9 + s), jy = tr * 2.4 * Math.sin(t * 3.7 + 2 * s), T = `translate(${f1(x + jx - 4 * v.s)} ${f1(cy + jy)}) scale(${f1(k * 100) / 100} 1)`;
     if (f.forme === 'etoile') { const z = 1 + .06 * Math.sin(t * .5 + s); return <g key={s} transform={T}><path d={etoile(46 * f.w * z, 21 * f.w * z, 5, -PI / 2 + .1 * Math.sin(t * .21 + s))} fill="#ffe08a" stroke="#ffe08a" strokeWidth="9" strokeLinejoin="round" /><circle cx="-9" cy="-9" r="8" fill="#fff" /></g>; }
     if (f.forme === 'arc') return <path key={s} transform={T} d={`M${-30 * f.w} 15Q0 ${-46} ${30 * f.w} 15`} fill="none" stroke={col} strokeWidth="16" strokeLinecap="round" />;
-    if (f.forme === 'trait') return <path key={s} transform={T} d={`M${-32 * f.w} 0H${32 * f.w}`} stroke={col} strokeWidth="13" strokeLinecap="round" />;
+    if (f.forme === 'trait') return <path key={s} transform={T} d={rr(0, 0, 70 * f.w, 14, 7)} fill={col} />;
     if (f.forme === 'coeur') return <path key={s} transform={T + ` scale(${1.2 * f.w + .06 * Math.sin(t * .6)})`} d={COEUR} fill="#ff7d9c" />;
     if (f.forme === 'spirale') { const q: number[][] = []; for (let i = 0; i < 40; i++) { const a = i * .42 + t * .25 * s; q.push([Math.cos(a) * i * .9, Math.sin(a) * i * .9]); } return <path key={s} transform={T} d={lisse(q)} fill="none" stroke={col} strokeWidth="8" strokeLinecap="round" />; }
     if (f.forme === 'parasite') return <g key={s} transform={T}>{[0, 1, 2, 3, 4].map(i => <rect key={i} x={-34 + 16 * Math.sin(i * 7.3 + t * 5 + s)} y={-40 + i * 17} width="68" height="13" fill={['#8ff', '#fff', '#f8a', '#fff', '#8ff'][i]} />)}</g>;
@@ -76,10 +76,10 @@ export const Visiere: React.FC<{ id: string; p: Peau; v: Vue; f: Visage; y: numb
           {q > 0 && <g clipPath={`url(#${cid}f)`}>
             {f.iris && <><ellipse cx={gx} cy={gy} rx={R * 1.28} ry={R * 1.36} fill={f.iris} /><ellipse cx={gx} cy={gy + R * .5} rx={R * .9} ry={R * .7} fill="#fff" opacity=".35" /></>}
             <ellipse cx={gx} cy={gy} rx={R} ry={R * 1.06} fill={p.pupille} />
-            <circle cx={gx + R * .36} cy={gy - R * .4} r={R * .34} fill="#fff" /><circle cx={gx - R * .4} cy={gy + R * .42} r={R * .16} fill="#fff" opacity=".85" />
-            {f.brillants > 1 && <circle cx={gx - R * .34} cy={gy - R * .46} r={R * .2 * (f.brillants - 1)} fill="#fff" />}
-            {f.brillants > 2 && <path transform={`translate(${gx + R * .3} ${gy + R * .3})`} d={etoile(R * .34, R * .1, 4, t * .06)} fill="#fff" />}
-            {f.dedans > 0 && <g opacity={f.dedans} transform={`translate(${gx + 1.8 * Math.sin(t * 3.1)} ${gy + R * .1})`}><ellipse rx={R * .5} ry={R * .54} fill={P_OEIL} /><circle cx={0} cy={R * .04} r={R * .13} fill="#17141a" /></g>}
+            <circle cx={gx + R * .4 - R * .82 * f.dedans} cy={gy - R * .4 - R * .16 * f.dedans} r={R * .34 * (1 - .22 * f.dedans)} fill="#fff" /><circle cx={gx - R * .4} cy={gy + R * .42} r={R * .16} fill="#fff" opacity={.85 * (1 - f.dedans)} />
+            {f.brillants > 1 && f.dedans < .5 && <circle cx={gx - R * .34} cy={gy - R * .46} r={R * .2 * (f.brillants - 1)} fill="#fff" />}
+            {f.brillants > 2 && <path transform={`translate(${gx + R * (.3 + .16 * f.dedans)} ${gy + R * (.3 - .86 * f.dedans)})`} d={etoile(R * .34, R * .1, 4, t * .06)} fill="#fff" />}
+            {f.dedans > 0 && <g opacity={f.dedans} transform={`translate(${gx + 2.2 * Math.sin(t * 3.1)} ${gy + R * .3})`}><ellipse rx={R * .47} ry={R * .52} fill="#17141a" /><ellipse rx={R * .4} ry={R * .45} fill={P_OEIL} /><circle cx={0} cy={R * .03} r={R * .11} fill="#17141a" /></g>}
           </g>}
         </g>
       </g>);

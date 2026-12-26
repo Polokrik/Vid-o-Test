@@ -4,5 +4,5 @@ const [, , id, liste, dos, ech = '0.5'] = process.argv, nav = process.env.NAVIGA
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') }), o = { serveUrl, id, browserExecutable: fs.existsSync(nav) ? nav : undefined, logLevel: 'error' };
 const composition = await selectComposition(o); fs.mkdirSync(dos, { recursive: true });
 const L = liste.split(',').map(Number), t0 = Date.now(); let k = 0;
-await Promise.all([0, 1, 2, 3].map(async () => { while (k < L.length) { const f = L[k++]; await renderStill({ ...o, composition, frame: f, output: `${dos}/${id}_${String(f).padStart(4, '0')}.png`, scale: +ech }); } }));
+await Promise.all([0, 1, 2, 3].map(async () => { while (k < L.length) { const f = L[k++]; await renderStill({ ...o, composition, frame: f, imageFormat: 'png', output: `${dos}/${id}_${String(f).padStart(4, '0')}.png`, scale: +ech }); } }));
 console.log(L.length, 'images', ((Date.now() - t0) / 1000).toFixed(1), 's'); process.exit(0);
