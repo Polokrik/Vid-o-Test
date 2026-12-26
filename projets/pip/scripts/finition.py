@@ -1,7 +1,7 @@
 """Finition d'une couche de décor : « peint:n » la repeint par touches de pinceau (de n pixels à n/4), « flou:n » la floute."""
 import sys, numpy as np, cv2
 f, mode = sys.argv[1:3]; nom, n = mode.split(':'); n = float(n); cv2.setNumThreads(1)
-im = cv2.imread(f, cv2.IMREAD_UNCHANGED).astype(np.float32) / 255; a = im[..., 3:]; pre = im[..., :3] * a
+im = cv2.imread(f, cv2.IMREAD_UNCHANGED).astype(np.float32) / 255; im = im if im.shape[2] == 4 else np.dstack([im, np.ones(im.shape[:2], np.float32)]); a = im[..., 3:]; pre = im[..., :3] * a
 if nom == 'flou':
     b = cv2.GaussianBlur(np.dstack([pre, a]), (0, 0), n); A = b[..., 3:]; out = np.dstack([b[..., :3] / np.maximum(A, 1e-4), A])
 else:
