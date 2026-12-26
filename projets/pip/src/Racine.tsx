@@ -8,6 +8,7 @@ if (typeof document !== 'undefined') { const h = delayRender('polices'); Promise
 const C = { width: 1920, height: 1080, fps: 30 };
 export const Racine: React.FC = () => <>
   <Composition id="Film" component={Film} durationInFrames={1440} {...C} />
+  <Composition id="FilmFlou" component={Film} durationInFrames={11520} {...C} defaultProps={{ flou: true }} />
   <Composition id="Peluche" component={Peluche} durationInFrames={1} width={960} height={960} fps={30} />
   <Composition id="Fiche" component={Fiche} durationInFrames={1} {...C} />
   <Composition id="Peaux" component={Peaux} durationInFrames={90} {...C} />

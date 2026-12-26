@@ -1,0 +1,7 @@
+// Cherche les à-coups : pour chaque réglage de Pip, l'accélération d'une image à l'autre comparée à l'habituel. node scripts/sauts.mjs
+import { build } from 'esbuild';
+await build({ entryPoints: ['src/film/jeu.ts'], outfile: 'node_modules/.cache/jeu.mjs', bundle: true, format: 'esm', platform: 'node', logLevel: 'error', external: ['react'] }); const { jeu } = await import(process.cwd() + '/node_modules/.cache/jeu.mjs');
+const plat = o => ({ x: o.x, y: o.y, s: o.s * 300, yaw: o.yaw, cou: o.cou, tete: o.tete * 3, leve: o.leve * 60, corps: o.corps, penche: o.penche * 3, sq: o.sq * 200, ant: (o.ant ?? 0) * 1, gx: o.g.x, gy: o.g.y, dx: o.d.x, dy: o.d.y, grot: o.g.rot * .5, drot: o.d.rot * .5, oeilw: (o.f.w ?? 1) * 60, oeilh: (o.f.h ?? 1) * 60, px: (o.f.px ?? 0) * 25, py: (o.f.py ?? 0) * 25 });
+const P = Array.from({ length: 1243 }, (_, f) => plat(jeu(f))), R = {}, voulu = new Set([353, 761, 762, 796, 797, 985, 1046]); // coupes franches
+for (let f = 2; f < P.length - 1; f++) for (const k in P[f]) { const v = P[f][k] - P[f - 1][k], a = P[f - 1][k] - P[f - 2][k], c = P[f + 1][k] - P[f][k]; const saut = Math.abs(v) - Math.max(Math.abs(a), Math.abs(c)); if (!Number.isFinite(P[f][k])) (R['NON FINI ' + k] ??= []).push(f); if (saut > 26 && ![0, 1].some(d => voulu.has(f - d))) (R[k] ??= []).push(`${f}:${v.toFixed(0)}`); }
+for (const k in R) console.log(k.padEnd(6), R[k].length, R[k].slice(0, 22).join(' '));

@@ -1,6 +1,6 @@
 // Fabrique les couches de décor : node scripts/decors.mjs [monde] [couche,couche]. Résultat dans public/decors/.
 import { bundle } from '@remotion/bundler'; import { renderStill, selectComposition } from '@remotion/renderer'; import path from 'path'; import fs from 'fs'; import { spawn } from 'child_process';
-const nav = process.env.NAVIGATEUR ?? '/opt/pw-browsers/chromium', py = process.env.PYTHON ?? 'python3', [, , quel, noms] = process.argv;
+const nav = process.env.NAVIGATEUR ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', py = process.env.PYTHON ?? 'python3', [, , quel, noms] = process.argv;
 const { build } = await import('esbuild'); fs.mkdirSync('node_modules/.cache', { recursive: true });
 await build({ entryPoints: ['src/worlds/index.ts'], bundle: true, format: 'esm', platform: 'node', outfile: 'node_modules/.cache/mondes.mjs', external: ['react', 'react/jsx-runtime'], jsx: 'automatic', logLevel: 'error' });
 const { MONDES } = await import(path.resolve('node_modules/.cache/mondes.mjs') + '?' + Date.now());

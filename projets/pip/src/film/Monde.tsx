@@ -13,5 +13,5 @@ export const Monde: React.FC<{ m: string; cam: Cam; f: number; quoi: 'fond' | 'd
   <>{MONDES[m].filter(c => (c.p > 1) === (quoi === 'devant')).map(c => {
     const src = staticFile(`decors/${m}_${c.nom}${c.variantes ? '_' + (1 + (Math.floor(f / 3) % c.variantes)) : ''}.png`), b = BOUCLE.has(c.nom) && m !== 'atelier', dx = cam.x * c.p, x0 = b ? -(((dx % c.w) + c.w) % c.w) : -Math.min(dx, c.w - 1920);
     const im = (x: number, k: number) => x < 1980 && x + c.w > -60 && <Img key={k} src={src} style={{ position: 'absolute', left: x, top: c.y, width: c.w, height: c.h, maxWidth: 'none' }} />;
-    return <React.Fragment key={c.nom}><Calque c={cam} p={c.p} style={c.p > 1 && flouV ? { filter: 'url(#file)' } : undefined}>{im(x0, 0)}{b && im(x0 + c.w, 1)}</Calque>{apres?.[c.nom]}</React.Fragment>;
+    return <React.Fragment key={c.nom}><Calque c={cam} p={c.p} style={c.p > 1 && flouV ? { filter: 'url(#file)' } : undefined}>{im(x0, 0)}{b && im(x0 + c.w - 1.5, 1)}</Calque>{apres?.[c.nom]}</React.Fragment>;
   })}</>);

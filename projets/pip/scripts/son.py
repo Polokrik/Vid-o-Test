@@ -133,7 +133,7 @@ def pepie(fs, d, fm=0., prof=0., rug=0., courbe=1.):
 def dit(f, quoi, g=.3):
     V = {'curieux': [(0, [700, 760, 1180], .15), (6, [900, 1500], .12)], 'ravi': [(i * 2.2, [1300 + 180 * i, 1750 + 180 * i], .07) for i in range(5)], 'sursaut': [(0, [900, 2300, 1700], .12)], 'inquiet': [(0, [1050, 900, 980, 760], .32, 14, 1.2)], 'question': [(0, [820, 780, 1350], .22)], 'grogne': [(0, [230, 200, 260, 190], .5, 0, 0, .5)], 'soupir': [(0, [820, 640, 420], .42)], 'cri': [(0, [1500, 2700, 2100, 2500], .28, 26, 1.6)], 'oh': [(0, [600, 980, 900], .26)], 'tendre': [(0, [980, 1180], .13), (6, [1180, 990], .2)], 'effort': [(0, [420, 700, 640], .3, 0, 0, .3)], 'cri_mignon': [(0, [2100, 2900, 2500], .16), (5, [2300, 3100], .12)], 'joie': [(0, [1000, 1500], .08), (3, [1250, 1900], .1)]}
     for e in V[quoi]: met('voix', f + e[0], pepie(e[1], *e[2:]), g, .02)
-for f, q, g in ((20, 'joie', .2), (38, 'tendre', .15), (62, 'sursaut', .3), (70, 'ravi', .22), (107, 'sursaut', .18), (113, 'joie', .2), (160, 'question', .26), (206, 'question', .26), (243, 'sursaut', .2), (250, 'inquiet', .22), (288, 'inquiet', .2), (307, 'cri', .24), (331, 'inquiet', .24), (357, 'sursaut', .18), (368, 'curieux', .24), (381, 'oh', .24), (454, 'sursaut', .28), (545, 'question', .16), (630, 'soupir', .34), (650, 'cri', .36), (681, 'inquiet', .22), (744, 'cri_mignon', .24), (753, 'question', .2), (777, 'cri', .3), (800, 'inquiet', .22), (813, 'cri_mignon', .26), (836, 'inquiet', .16), (867, 'cri_mignon', .28), (906, 'inquiet', .2), (955, 'grogne', .34), (972, 'grogne', .26), (1005, 'tendre', .22), (1038, 'joie', .2), (1050, 'grogne', .2), (1079, 'effort', .28), (1092, 'effort', .26), (1196, 'grogne', .28), (1204, 'cri', .2), (1354, 'soupir', .15), (1392, 'question', .2)): dit(f, q, g)
+for f, q, g in ((20, 'joie', .2), (38, 'tendre', .15), (62, 'sursaut', .3), (70, 'ravi', .22), (107, 'sursaut', .18), (113, 'joie', .2), (160, 'question', .26), (206, 'question', .26), (243, 'sursaut', .2), (250, 'inquiet', .22), (288, 'inquiet', .2), (307, 'cri', .24), (331, 'inquiet', .24), (357, 'sursaut', .18), (368, 'curieux', .24), (381, 'oh', .24), (454, 'sursaut', .28), (545, 'question', .16), (634, 'soupir', .4), (650, 'cri', .36), (681, 'inquiet', .22), (744, 'cri_mignon', .24), (753, 'question', .2), (777, 'cri', .3), (800, 'inquiet', .22), (813, 'cri_mignon', .26), (836, 'inquiet', .16), (867, 'cri_mignon', .28), (906, 'inquiet', .2), (955, 'grogne', .34), (972, 'grogne', .26), (1005, 'tendre', .22), (1038, 'joie', .2), (1050, 'grogne', .2), (1079, 'effort', .28), (1092, 'effort', .26), (1196, 'grogne', .28), (1204, 'cri', .2), (1354, 'soupir', .15), (1392, 'question', .2)): dit(f, q, g)
 # ---- corps : roues, suspensions, moteurs, trappe
 def roule(a, b, bas, haut, g, sac=0.):
     d = sec(b - a); x = filtre(bruit(d), bas, haut); t = t_(d); gr = np.repeat(rng.random(int(d * 70) + 2), SR // 70 + 1)[:len(t)] ** 3; x = x * (.35 + sac * gr) * (.8 + .2 * np.sin(2 * np.pi * 3.7 * t)); met('corps', a, x * adsr(len(x), .03, .05), g)
@@ -141,7 +141,7 @@ for a, b, l, h, g, s_ in ((0, 61, 300, 2400, .1, 1.6), (61, 106, 500, 3000, .06,
 t = t_(.55); met('corps', 306, (filtre(bruit(.55), 1500, 4500) * .5 + scie(980, .55, .01, .1, 10, .9, .5) * .5) * np.exp(-t / .22), .34); met('corps', 322, lame(260, [(1, 1, .07), (2.4, .5, .04)], .3), .22); met('corps', 327, lame(310, [(1, 1, .05), (2.4, .4, .03)], .25), .13)
 def moteur(f, d, a, b, g): t = t_(sec(d)); fr = np.linspace(a, b, len(t)); ph = 2 * np.pi * np.cumsum(fr) / SR; met('corps', f, (np.sin(ph) + .5 * np.sin(2.01 * ph) + .3 * np.sign(np.sin(ph * .5))) * np.sin(np.pi * t / t[-1]) ** .5, g)
 for f, d, a, b, g in ((328, 7, 420, 520, .05), (337, 8, 520, 400, .05), (368, 9, 380, 560, .055), (596, 16, 420, 300, .06), (756, 7, 400, 520, .04), (990, 10, 500, 700, .06), (1029, 7, 700, 480, .06), (1384, 14, 360, 520, .03), (1196, 8, 300, 640, .07)): moteur(f, d, a, b, g)
-moteur(1046, 20, 90, 420, .16); moteur(1078, 28, 380, 620, .1); roule(1050, 1066, 300, 3000, .2, 1.6)
+moteur(1046, 20, 90, 420, .1); moteur(1078, 28, 380, 620, .055); roule(1050, 1066, 300, 3000, .2, 1.6)
 met('corps', T['clic'], clic(1800, .08), .7); met('corps', T['clic'], lame(420, [(1, 1, .05), (2.3, .5, .03)], .2), .3); met('corps', 1015, lame(700, [(1, 1, .06)], .2), .16); met('corps', 990, clic(1400), .3)
 met('corps', 1078, timbale(130, .3), .4); met('corps', 1078, clic(1500, .08), .5); met('corps', 1109, timbale(90, .4), .45)
 # ---- effets
@@ -162,14 +162,14 @@ for f in R['ENTREES'][:-1] + [T['entree7']]: valide(f)
 def apparait(f, g=.14): [met('effets', f + i * 1.3, boite(hz(n), .7), g, .3) for i, n in enumerate(('A5', 'E6'))]
 for f in (376, 529, 685, 1368): apparait(f)
 def boum(f, g, s=1., pan=0.): d = 1.9; t = t_(d); x = filtre(bruit(d), 25, 420 / s) * np.exp(-t / (.32 * s)) * 1.5 + np.sin(2 * np.pi * (38 * t + 60 * .06 * (1 - np.exp(-t / .06)))) * np.exp(-t / (.4 * s)) + .5 * filtre(bruit(d), 800, 6000) * np.exp(-t / .05); met('effets', f, np.tanh(1.6 * x), g, pan)
-for f, g, s_, p in ((580, .55, .9, .4), (592, .5, .8, -.5), (603, .7, 1.2, .1), (618, .5, 1, .6), (632, .34, .9, -.6), (640, .36, 1, .4), (650, 1., 1.6, .3)): boum(f, g, s_, p)
+for f, g, s_, p in ((580, .55, .9, .4), (592, .5, .8, -.5), (603, .7, 1.2, .1), (616, .34, 1, .6), (630, .13, .9, -.6), (641, .15, 1, .4), (650, 1., 1.6, .3)): boum(f, g, s_, p)
 [met('effets', 455, x, g) for x, g in ((timbale(50, 1.), .7), (filtre(bruit(.3), 100, 1200) * np.exp(-t_(.3) / .06), .5))]
 t = t_(sec(80)); met('effets', 460, filtre(bruit(sec(80)), 200, 900) * (.5 + .5 * np.sin(2 * np.pi * .7 * t)) * adsr(len(t), .5, .6), .1)
 def scintille(f, n, g=.08, h=1.): [met('effets', f + i * .8, boite(hz(['D6', 'F#6', 'A6', 'B6'][i % 4]) * h * (1 + (i // 4) * .5), .6), g, .6 * np.sin(i * 1.7)) for i in range(n)]
 scintille(742, 9); scintille(811, 12, .08, 1.12); scintille(865, 18, .08, 1.26); [scintille(880 + 14 * i, 5, .05, 1.26) for i in range(3)]
 t = t_(sec(22)); met('effets', 926, filtre(np.sign(np.sin(2 * np.pi * 27 * t)) * bruit(sec(22)), 400, 3000) * (t / t[-1]) ** 1.5, .3)
 for i in range(46): f = rng.uniform(0, 1) ** 2 * 26; met('effets', 948 + f, lame(rng.uniform(1900, 7200), [(1, 1, .09), (1.63, .6, .06), (2.7, .4, .03)], .4), .2 * np.exp(-f / 12), rng.uniform(-.8, .8))
-met('effets', 948, filtre(bruit(.5), 2500) * np.exp(-t_(.5) / .07), .5); boum(948, .3, .6)
+met('effets', 948, filtre(bruit(.5), 2500) * np.exp(-t_(.5) / .07), .28); boum(948, .3, .6)
 t = t_(.4); met('effets', 1066, filtre(bruit(.4), 300, 2500) * np.sin(np.pi * t / .4) ** 2, .3)
 boum(T['coup'], .8, .8); valide(T['coup'], 1.)
 # pas du géant : les pieds tombent toutes les 26 images
@@ -197,10 +197,15 @@ f = np.arange(N) * IPS / SR; seg = lambda a, b: np.clip((f - a) / (b - a), 0, 1)
 silence = np.where((f >= T['gel']) & (f < T['recul']), 0, 1.) * np.where(f < T['gel'], 1, seg(T['recul'], T['recul'] + 3) * (f >= T['recul']) + (f < T['recul']))
 P['ambiance'] *= (1 - seg(1428, 1439.9))[:, None]                                    # l'atelier s'efface sous le souffle final
 P['musique'] *= (1 - .97 * ((f >= 306.5) & (f < 353)) * np.clip((353 - f) / 4, 0, 1))[:, None] * (1 - .9 * seg(607, 614) * (1 - seg(648, 650)))[:, None] * (1 - .55 * seg(650, 651) * (1 - seg(680, 692)))[:, None] * (1 - np.clip(seg(947.5, 948.2) - seg(949, 950), 0, 1))[:, None]
-G = {'musique': 1., 'voix': 1.05, 'corps': .9, 'effets': .95, 'ambiance': 1.}
+G = {'musique': .95, 'voix': 1.5, 'corps': 1.9, 'effets': .9, 'ambiance': 1.7}
+# la musique s'efface un peu quand Pip parle
+v = np.abs(P['voix']).max(1); n_ = int(.05 * SR); env = np.convolve(np.r_[v, v[:n_]], np.ones(n_) / n_, 'same')[:N]; P['musique'] *= (1 - .38 * np.clip(env / .05, 0, 1))[:, None]
+# clarté : moins de grave qui bouche, plus d'air (un téléphone ne rend presque rien sous 150 Hz)
+def clarte(x, grave, air): X = np.fft.rfft(x, axis=0); fr = np.fft.rfftfreq(N, 1 / SR); h = (1 / np.sqrt(1 + (32 / np.maximum(fr, 1)) ** 6)) * (1 + (10 ** (grave / 20) - 1) / (1 + (fr / 160) ** 2)) * (1 + (10 ** (air / 20) - 1) * (fr / 2600) ** 2 / (1 + (fr / 2600) ** 2)); return np.fft.irfft(X * h[:, None], N, axis=0)
+P['musique'] = clarte(P['musique'], -4, 9); P['effets'] = clarte(P['effets'], -2, 3); P['corps'] = clarte(P['corps'], 0, 4)
 for k in P: P[k] = P[k] * G[k] * silence[:, None]
 def ecrit(nom, x): pathlib.Path(nom).parent.mkdir(parents=True, exist_ok=True); w = wave.open(nom, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()); w.close()
-def limite(x, c=.78):
+def limite(x, c=.7):
     p = np.abs(x).max(1); n = int(.004 * SR); q = p.copy()                              # gain anticipé de 4 ms
     for s in range(0, n, 24): q = np.maximum(q, np.roll(p, -s)); q = np.maximum(q, np.roll(p, s))
     g = np.minimum(1, c / np.maximum(q, 1e-9)); k = np.hanning(n | 1); k /= k.sum(); g = np.fft.irfft(np.fft.rfft(g) * np.fft.rfft(np.r_[k[len(k) // 2:], np.zeros(N - len(k)), k[:len(k) // 2]]), N); return np.clip(x * np.minimum(g, 1)[:, None], -c, c)

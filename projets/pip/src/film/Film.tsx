@@ -12,6 +12,7 @@ import { Motifs } from './Fiche';
 import { appui, BOITE, BOITE2, boiteX, defile, enTrain, HAUT, jeu, melVis, mondeA, montee, peauA, PX, S, SOL, TOUCHES } from './jeu';
 import { CAM0, Cam, Calque, Dessin, Monde } from './Monde';
 import { Bruit, N_REGEN } from './Regen';
+import { usePret } from './pret';
 import { DUREE, ENTREES, REGEN, T, TEXTE2, TEXTES, texteA } from './temps';
 
 // ---- caméra
@@ -102,8 +103,11 @@ const VIS2: [number, object, number?][] = [[1200, { ...EXPR.curieux, px: .85, py
 const Pip2: React.FC<{ f: number }> = ({ f }) => { const q = ss(seg(f, 1428, 1439)), o: Partial<Pose> = { x: PX, y: SOL, s: S, yaw: 40, cou: lerp(flot(f, [[1240, 14], [1340, 12], [1352, 6], [1384, 8], [1404, 14]]), 4, q), tete: lerp(flot(f, [[1240, -2], [1340, 0], [1354, 8], [1382, 6], [1402, -7]]), 0, q), leve: flot(f, [[1240, .1], [1340, 0], [1354, -.35], [1384, -.2], [1404, .75], [1439, .6]]), corps: 2 * Math.sin(f * .11) + 3 * seg(f, 1346, 1356) * (1 - seg(f, 1384, 1394)), penche: flot(f, [[1240, 1], [1346, 1], [1358, 4], [1384, 3], [1400, -2], [1439, 0]]), dist: 0, ant: [ant2(f), ant2y(f)], vent: -.4, flotte: .16, f: melVis(VIS2 as never, f, [1300, 1376], 1.2), pousse: 'd', d: { x: 168 + 2 * Math.sin(f * .09), y: -190 + 3 * Math.sin(f * .12) + 14 * seg(f, 1346, 1358) * (1 - seg(f, 1384, 1396)), rot: -62, pince: 'pince' }, g: { x: -128, y: -92 + 3 * Math.sin(f * .1), rot: 100, pince: 'ouverte' }, t: f };
   if (f >= T.cligne && f < T.cligne + 13) (o.f as { cligne: number }).cligne = Math.sin(seg(f, T.cligne, T.cligne + 13) * Math.PI) ** .6; return <Pip id="pip2" peau="doree" o={o} />; };
 
-export const Film: React.FC = () => {
-  const f = useCurrentFrame(); if (f < T.recul - 1) return <Univers f={Math.min(f, T.gel)} />;
+/** Pâte à modeler et briques : animées image par deux images, comme un vrai film en volume. */
+const enVolume = (f: number) => ((f >= 114 && f < 145) || (f >= 204 && f < 235) ? Math.floor(f / 2) * 2 : f);
+/** flou : la composition compte 8 instants par image, sur un peu moins d'une demi-image de pose ; scripts/rendu.mjs calcule les passages rapides, scripts/assemble.py les fond en une. */
+export const Film: React.FC<{ flou?: boolean }> = ({ flou = false }) => {
+  const n = useCurrentFrame(), f = enVolume(flou ? Math.floor(n / 8) + (n % 8) * .07 : n); usePret(n); if (f < T.recul - 1) return <Univers f={Math.min(f, T.gel)} />;
   // recul : zoom régulier en échelle logarithmique, du plein écran au téléphone
   const k = seg(f, T.recul, T.finRecul), e = k < .5 ? 4 * k ** 3 * .5 + .5 * ss(k) : 1 - (4 * (1 - k) ** 3 * .5 + .5 * ss(1 - k)), z = Math.exp(Math.log(1920 / TEL.w) * (1 - e)), fx = (TEL.x - 960 / (1920 / TEL.w)) / (1 - TEL.w / 1920), fy = (TEL.y - 540 / (1920 / TEL.w)) / (1 - TEL.w / 1920), leg = f > T.finRecul ? 1 : e;
   const c: Cam = { ...CAM0, z, fx, fy, sx: 2 * bruit(f * .05, 31) * leg * (f > 1420 ? 1 - seg(f, 1420, 1438) : 1), sy: 2 * bruit(f * .045, 32) * leg * (f > 1420 ? 1 - seg(f, 1420, 1438) : 1) }, b2 = ss(seg(f, T.boite2, T.boite2 + 10)), pause = ss(seg(f, 1262, 1276));
