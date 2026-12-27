@@ -39,7 +39,7 @@
     grain(root, tl, o) { o = o || {}; const fps = o.fps || 12, to = o.to || 60, op = o.opacity == null ? 0.22 : o.opacity;
       const mk = (seed) => { const d = document.createElement('div'); d.className = 'grain-layer';
         d.style.backgroundImage = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='${seed}'/><feColorMatrix type='saturate' values='0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")`; root.appendChild(d); return d; };
-      const L = [mk(3), mk(11), mk(23)]; const v = document.createElement('div'); v.className = 'vignette'; root.appendChild(v);
+      const L = [mk(3), mk(11), mk(23)]; L.forEach((l, k) => { l.style.opacity = k ? 0 : op; });  /* un tl.set à 0 ne s'applique pas à la première image */ const v = document.createElement('div'); v.className = 'vignette'; root.appendChild(v);
       for (let i = 0, t = 0; t < to; t += 1 / fps, i++) L.forEach((l, k) => tl.set(l, { opacity: k === i % 3 ? op : 0 }, t)); return L; },
   };
   window.BRUTE = BRUTE;

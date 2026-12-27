@@ -1,0 +1,9 @@
+node_modules/
+public/decors/
+audio/*.wav
+audio/stems/*.wav
+out/*
+!out/*.png
+!out/pip_final_1080p.mp4
+!out/pip_maitre_1080p.mp4
+!out/pip_loop_check.mp4

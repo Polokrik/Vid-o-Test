@@ -22,7 +22,7 @@ Les dix-huit outils cités par [Motion Studio](https://www.senyo-labs.xyz/motion
 
 | Nom | Pour quoi | Lien | Licence | État |
 | --- | --- | --- | --- | --- |
-| Rapier | Physique : billes, chutes, véhicules | https://github.com/dimforge/rapier | Apache-2.0 | **testé ici** (`@dimforge/rapier3d-compat`) : même résultat à chaque lancement |
+| Rapier | Physique : billes, chutes, véhicules | https://github.com/dimforge/rapier | Apache-2.0 | **testé ici** (`@dimforge/rapier3d-compat`) : même résultat à chaque lancement ; 6 944 dominos dans `projets/un-film-par-skill` |
 | three.quarks | Étincelles, fumée, éclaboussures | https://github.com/Alchemist0823/three.quarks | MIT | **testé ici** ; tire au hasard : fixer `Math.random`, sinon chaque rendu diffère |
 | Postprocessing | Halo, flou, grain sur une scène three.js | https://github.com/pmndrs/postprocessing | Zlib | **testé ici** ; refuse three 0.188 : installer `three@0.187` |
 | meshoptimizer | Alléger des maillages | https://github.com/zeux/meshoptimizer | MIT | **testé ici** : 96 000 triangles réduits à 4 800 |

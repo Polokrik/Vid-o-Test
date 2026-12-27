@@ -1,0 +1,26 @@
+{
+  "name": "pip-court-metrage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "decors": "node scripts/decors.mjs",
+    "images": "node scripts/images.mjs Film",
+    "rendu": "node scripts/rendu.mjs images 1 && node scripts/rendu.mjs images 1 flou",
+    "fiche": "node scripts/images.mjs Fiche 0 out 1"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/patrick-hand": "^6.0.0",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "typescript": "5.9.3"
+  }
+}

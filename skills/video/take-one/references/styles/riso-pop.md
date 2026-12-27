@@ -57,3 +57,9 @@ It is the satire slot. Nothing else in the gallery can be a joke about the inter
 - **Boat proof:** `assets/previews-src/riso/boat.html` (sunrise smiley + sunburst for A; navy overprint storm, halftone-banded curling wave with paper-knockout claw foam for B; typewriter strikethrough gags on both).
 
 **Best for:** satire, music videos about internet culture, meme compilations, AI commentary ("you're absolutely right", hallucinations, sycophancy), culture-war-lite explainers, zine-style launch teasers. Weak for sincere or premium brand work: the medium itself is winking.
+
+## Notes from `projets/un-film-par-skill/carnet` (24 s, vertical)
+- **One canvas is enough.** Draw with `rgb(yellow, pink, blue)` coverages: a normal fill knocks out, `lighter` overprints. The press then needs three lookups per pixel (coverage and a fixed threshold map per ink): about 0.3 s per 1080×1920 frame on a CPU, no GPU.
+- **Reserve one overprint for one object.** Red-orange (yellow + pink solids) belongs to the notebook only, so it stays readable in every frame, even at 200 px wide.
+- **Wipe the ink, not the scene.** Fading coverage to 0 makes the dots shrink until the paper is bare. It reads as print, where an opacity fade reads as video.
+- **Weight.** A full-screen fade changes every dot on every frame. Quantise it to about 8 passes and render an almost lossless master (`CRF=4`) before the final encode (CRF 33): 28 MB became 12 MB with no visible loss.
