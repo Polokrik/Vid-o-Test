@@ -11,7 +11,7 @@ Copie effectuée le 2026-11-25 depuis l'environnement Claude Code cloud. Les fic
 | `rossark-motion-skill` | [rossark0/rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill), installé par `npx skills add` le 2026-11-04 | état du 2026-11-04 | MIT (`LICENSE`) |
 | `ressources-design` | Créé dans ce projet (liens fournis par l'utilisateur, non vérifiés) | 0.1.0 | — |
 | `infographie-brute` | Créé dans ce projet | 0.1.0 | — |
-| `video-depuis-un-site`, `video-styles-et-heros`, `video-voix-off`, `video-sous-titres`, `video-panorama-outils` | Plugins synchronisés depuis le compte claude.ai | état du 2026-11-25 | Moteur de `video-depuis-un-site` : MIT, cth9191 (`engine/LICENSE`). Les textes des skills ne nomment ni auteur ni licence : à confirmer par le propriétaire du dépôt |
+| `video-depuis-un-site`, `video-styles-et-heros`, `video-voix-off`, `video-sous-titres`, `video-panorama-outils` | Plugins synchronisés depuis le compte claude.ai | état du 2026-11-25 | Écrits par le propriétaire du dépôt (confirmé le 2026-12-27), sans licence choisie : droits réservés. Exception : le moteur de `video-depuis-un-site`, MIT, cth9191 (`engine/LICENSE`) |
 | `frontend-design`, `canvas-design`, `theme-factory`, `web-artifacts-builder`, `algorithmic-art`, `slack-gif-creator`, `paint` | Skills d'Anthropic fournis dans l'environnement (`/mnt/skills`) | état du 2026-11-25 | Apache 2.0 (`LICENSE.txt` dans chaque dossier) |
 | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), installé par `npx skills add` le 2026-11-29 | 2.5.1 | MIT (`LICENSE`, repris du dépôt d'origine le 2026-12-27) ; les photos fournies ont leurs propres crédits |
 | Plugin `design` | Plugin Anthropic « design » synchronisé depuis le compte, publié dans [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | 1.2.0 | Apache 2.0 (`LICENSE`, repris du dépôt d'origine le 2026-12-27) |
@@ -30,7 +30,7 @@ Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papie
 
 `projets/pip` (2026-12-26) : dessins, animation, musique et sons originaux, aucun échantillon. **Le scénario et le personnage viennent d'un prompt transmis par l'utilisateur ; auteur à vérifier avant toute diffusion.** Polices Inter et Patrick Hand (SIL OFL 1.1), licences jointes. Moteur non copié : Remotion, gratuit pour une personne ou une entreprise de trois employés au plus, payant au-delà.
 
-**Le dépôt est public, par choix** (confirmé le 2026-12-27). Avant d'ajouter un élément : pas de donnée d'entreprise, pas de prompt ni d'image de quelqu'un d'autre sans son accord, et la licence jointe à toute copie. Restent à régler : l'auteur du prompt de `projets/pip`, et les cinq skills vidéo ci-dessus.
+**Le dépôt est public, par choix** (confirmé le 2026-12-27). Avant d'ajouter un élément : pas de donnée d'entreprise, pas de prompt ni d'image de quelqu'un d'autre sans son accord, et la licence jointe à toute copie. Reste à régler : l'auteur du prompt de `projets/pip`.
 
 **Ne pas réutiliser le personnage « haricot » de Huashu** (`huashu-art-motion/scripts/engine/lib/toon.js`) : son auteur l'exclut de la licence MIT dans `huashu-motion`. Aucun film d'ici ne s'en sert.
 
