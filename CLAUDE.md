@@ -24,6 +24,7 @@ Ne pas supposer un goût ou un style par défaut : la variété est le but du d�
 
 - Avant d'ajouter un skill, chercher s'il existe déjà ici ou dans le compte. S'il existe, le modifier au lieu de le copier.
 - Mettre à jour `README.md` et `SOURCES.md` dans le même commit que l'ajout ou le retrait d'un skill.
+- **Ne rien laisser hors du dépôt** : la machine de la session peut être remplacée sans prévenir. Dès qu'une vidéo est finie, pousser le fichier livré et, s'il existe, la version maître (moins de 100 Mo) ; pousser aussi le travail en cours avant tout long rendu.
 - Ne pas commiter `node_modules`, les rendus intermédiaires ni les fichiers de plus de 100 Mo (refusés par GitHub).
 
 ## Niveau attendu : Pip

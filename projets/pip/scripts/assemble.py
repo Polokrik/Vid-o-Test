@@ -1,6 +1,6 @@
 """Fond les passages rapides, finit l'image (grain, frange de couleur du passage « cinéma »), ajoute le son.
 python scripts/assemble.py <dossier d'images> [crf]   ->  out/pip_final_1080p.mp4, out/pip_loop_check.mp4, out/poster_frame.png
-crf 20 par défaut, assez léger pour le dépôt. En dessous de 18 : version maître, dans out/pip_maitre_1080p.mp4 (non versionnée)."""
+crf 20 par défaut, assez léger pour le dépôt. En dessous de 18 : version maître, dans out/pip_maitre_1080p.mp4, gardée dans le dépôt pour les publications."""
 import sys, glob, os, re, subprocess, collections, numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 D, CRF = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else '20'; O = 'out/pip_maitre_1080p.mp4' if int(CRF) < 18 else 'out/pip_final_1080p.mp4'; M = D + '/mix'; os.makedirs(M, exist_ok=True); os.makedirs('out', exist_ok=True); cv2.setNumThreads(1)

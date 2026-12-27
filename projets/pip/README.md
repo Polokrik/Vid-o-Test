@@ -8,7 +8,8 @@ Pip, un robot de 28 cm, se promène avec une pousse dans une pince. Son monde se
 
 | Fichier | Contenu |
 | --- | --- |
-| `out/pip_final_1080p.mp4` | le film |
+| `out/pip_final_1080p.mp4` | le film, allégé pour le dépôt et la vidéothèque |
+| `out/pip_maitre_1080p.mp4` | la version maître, moins compressée, à utiliser pour publier |
 | `out/pip_loop_check.mp4` | deux passages d'affilée, en petit, pour vérifier la boucle |
 | `out/poster_frame.png` | l'image pour une publication |
 | `out/lineup.png` | Pip dans tous les mondes |
