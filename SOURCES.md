@@ -30,7 +30,7 @@ Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papie
 
 `projets/pip` (2026-12-26) : dessins, animation, musique et sons originaux, aucun échantillon. **Le scénario et le personnage viennent d'un prompt transmis par l'utilisateur ; auteur à vérifier avant toute diffusion.** Polices Inter et Patrick Hand (SIL OFL 1.1), licences jointes. Moteur non copié : Remotion, gratuit pour une personne ou une entreprise de trois employés au plus, payant au-delà.
 
-Le dépôt est privé. Avant de le rendre public, vérifiez les lignes « à vérifier » et « non précisée ».
+**Le dépôt est public** (constaté le 2026-12-27). Les lignes « à vérifier » et « non précisée » restent à régler, ou le dépôt à repasser en privé.
 
 Modifications locales (2026-12-25) : `infographie-brute/kit/brute.js`, le grain manquait sur la première image. Ajouts à la fin de `infographie-brute/SKILL.md` de `paint/reference.md` et de `take-one/references/styles/riso-pop.md` : leçons tirées des films.
 
