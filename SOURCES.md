@@ -28,9 +28,9 @@ Polices ajoutées le 2026-12-24 : Bowlby One (contours simplifiés, style `papie
 
 `projets/un-film-par-skill` (2026-12-25) : dessins, volumes et partitions originaux. Polices Anton et Roboto Condensed (SIL OFL 1.1), licences jointes ; GSAP repris du dossier de la Forge des Mots. `page.html` charge p5.js (LGPL 2.1) et deux polices depuis Internet, comme le modèle d'`algorithmic-art`. Outils non copiés : Rapier (Apache 2.0), Blender `bpy` (GPL). Règle des cellules de `myxo` d'après Jeff Jones (2010), écrite ici.
 
-`projets/pip` (2026-12-26) : dessins, animation, musique et sons originaux, aucun échantillon. **Le scénario et le personnage viennent d'un prompt transmis par l'utilisateur ; auteur à vérifier avant toute diffusion.** Polices Inter et Patrick Hand (SIL OFL 1.1), licences jointes. Moteur non copié : Remotion, gratuit pour une personne ou une entreprise de trois employés au plus, payant au-delà.
+`projets/pip` (2026-12-26) : dessins, animation, musique et sons originaux, aucun échantillon. **Le scénario et le personnage viennent d'un prompt partagé sur X par son auteur, qui en autorise l'usage** (indiqué par le propriétaire du dépôt le 2026-12-27 ; lien du post non noté). Polices Inter et Patrick Hand (SIL OFL 1.1), licences jointes. Moteur non copié : Remotion, gratuit pour une personne ou une entreprise de trois employés au plus, payant au-delà.
 
-**Le dépôt est public, par choix** (confirmé le 2026-12-27). Avant d'ajouter un élément : pas de donnée d'entreprise, pas de prompt ni d'image de quelqu'un d'autre sans son accord, et la licence jointe à toute copie. Reste à régler : l'auteur du prompt de `projets/pip`.
+**Le dépôt est public, par choix** (confirmé le 2026-12-27). Avant d'ajouter un élément : pas de donnée d'entreprise, pas de prompt ni d'image de quelqu'un d'autre sans son accord, et la licence jointe à toute copie. `projets/effet-papillon` cite des outils internes : le propriétaire du dépôt a confirmé le 2026-12-27 que c'est permis.
 
 **Ne pas réutiliser le personnage « haricot » de Huashu** (`huashu-art-motion/scripts/engine/lib/toon.js`) : son auteur l'exclut de la licence MIT dans `huashu-motion`. Aucun film d'ici ne s'en sert.
 

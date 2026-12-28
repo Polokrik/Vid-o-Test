@@ -54,4 +54,4 @@ Contrôles : `node scripts/images.mjs Film 620,905 essai .5` (images fixes), `py
 - Skills de la bibliothèque : `take-one` (fiche « court métrage d'animation », zoom continu de la révélation) et `rossark-motion-skill` (retard des membres, tenues vivantes, clignement quand la tête tourne).
 - Dessins, animation, musique et sons originaux, aucun échantillon. Polices Inter et Patrick Hand (SIL OFL 1.1).
 - **Remotion est gratuit pour une personne ou une entreprise de trois employés au plus.** Au-delà, il faut une licence : [remotion.dev/license](https://www.remotion.dev/license).
-- Le scénario et le personnage viennent d'un prompt transmis pour ce projet. S'il a été publié par quelqu'un d'autre, vérifier ses droits et le citer avant de diffuser le film.
+- Le scénario et le personnage viennent d'un prompt partagé sur X par son auteur, qui en autorise l'usage. Le citer en publiant le film.
